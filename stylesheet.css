@@ -1,0 +1,25 @@
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
+    color: #009c2a;
+}
+.section {
+    margin: 20px;
+    padding: 20px;
+    background-color: #bbb6b6;
+    border: 1px double #000000;
+    border-radius: 5px;
+    text-align: center;
+}
+a:hover {
+        color: #ff00bb;
+    }
+#site-footer {
+    background-color: #fefcfc;
+    color: #000000;
+    padding: 20px;
+    text-align: center;
+}
