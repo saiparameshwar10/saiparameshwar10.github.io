@@ -92,6 +92,10 @@ a{color:inherit;text-decoration:none}
 .sec h2{font-size:clamp(34px,5.6vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1;max-width:16ch}
 .sec h2 em{font-style:normal;color:#9a9a96}
 .lede{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--ink-2);max-width:60ch;margin-top:28px}
+.ab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.me{margin:0;border-radius:clamp(28px,3.5vw,48px);overflow:hidden;background:#d8d3cf;aspect-ratio:1188/1324}
+.me img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.33,1,.68,1)}
+.me:hover img{transform:scale(1.03)}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--rule)}
 .figs div{padding:22px 20px 0 0}
 .figs b{display:block;font-size:clamp(36px,4.6vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1}
@@ -134,6 +138,8 @@ a{color:inherit;text-decoration:none}
 .rise.on{opacity:1;transform:none}
 @media (max-width:900px){
   .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab{grid-template-columns:minmax(0,1fr)}
+  .me{max-width:440px}
   .cards{grid-template-columns:minmax(0,1fr)}
   .card{min-height:0}
   .duo{grid-template-columns:minmax(0,1fr)}
@@ -185,8 +191,13 @@ a{color:inherit;text-decoration:none}
 <section class="sec" id="about">
   <div class="in">
     <p class="lab rise">About</p>
+    <div class="ab">
+    <div>
     <h2 class="rise">I keep big systems running, <em>and build the tools that make them easier to use.</em></h2>
     <p class="lede rise">I spent two and a half years at a defense contractor on the Talent Technologies team, looking after the HR platforms that 30,000 employees rely on and building small apps around them. Before that I was at a fintech company. Now I'm back in school at UT Austin studying business, technology and AI, graduating in May 2027.</p>
+    </div>
+    <figure class="me rise"><img src="sai.jpg" width="1188" height="1324" alt="Portrait of Sai Parameshwar in a dark suit and tie, smiling" decoding="async"></figure>
+    </div>
     <div class="figs rise">
       <div><b>30k+</b><span>users on the platforms I supported</span></div>
       <div><b>95%</b><span>ticket resolution rating in ServiceNow</span></div>
