@@ -41,9 +41,9 @@ body{min-height:100svh;color:var(--ink);font:400 17px/1.5 var(--body);-webkit-fo
 .word>.mid{position:relative;width:var(--aw);height:var(--H);display:flex;align-items:center;justify-content:center}
 .a{opacity:0;transform:scale(.5);transition:opacity .3s ease,transform 1s var(--ease)}
 .pill{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);transform:translate(-50%,-50%);overflow:hidden;
-  background:var(--paper-2) url(../poster.jpg) 50% 20%/cover;border-radius:999px;clip-path:inset(0 round 999px);
+  background:var(--paper-2) url(../intro-tall.jpg) 50% 37%/cover;border-radius:999px;clip-path:inset(0 round 999px);
   transition:clip-path 1s var(--ease),opacity .3s ease}
-.pill video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;transition:opacity .3s ease}
+.pill video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 37%;opacity:0;transition:opacity .3s ease}
 .pill video.on{opacity:1}
 .closed .s,.closed .i{transform:none}
 .closed .a{opacity:1;transform:none}
@@ -73,7 +73,7 @@ a.btn.lead span{color:#dbe1ff}
 <h1 class="word" id="word" aria-label="Sai">
   <span class="s" aria-hidden="true">S</span>
   <span class="mid" aria-hidden="true">
-    <span class="pill"><video id="vid" src="../clip.mp4" muted loop playsinline preload="auto"></video></span>
+    <span class="pill"><video id="vid" src="../intro-tall.mp4" muted playsinline preload="auto"></video></span>
     <span class="a">A</span>
   </span>
   <span class="i" aria-hidden="true">I</span>
@@ -95,6 +95,8 @@ a.btn.lead span{color:#dbe1ff}
 
   /* the still picture stays up if the phone blocks autoplay, as Low Power Mode does */
   vid.addEventListener('playing', () => vid.classList.add('on'));
+  /* the clip's last half second dissolves into its first, so restarting there hides the seam */
+  vid.addEventListener('ended', () => { vid.currentTime = .5; vid.play().catch(() => {}); });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(() => {});
 
   /* fit the window between S and I, and find how far down the middle of the screen is */
