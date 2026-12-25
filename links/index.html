@@ -56,8 +56,7 @@ body{min-height:100svh;color:var(--ink);font:400 17px/1.5 var(--body);-webkit-fo
 .closed .pill{opacity:0;clip-path:inset(31% var(--side) round 999px)}
 
 main{width:var(--col);padding:20px 20px 0;text-align:center}
-.name{font:600 20px/1.25 var(--display);font-stretch:105%;letter-spacing:-.01em}
-ul{list-style:none;display:grid;gap:12px;margin-top:24px}
+ul{list-style:none;display:grid;gap:12px;margin-top:8px}
 a.btn{display:flex;flex-direction:column;justify-content:center;padding:14px 18px;min-height:60px;border-radius:999px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--rule);
   transition:transform .2s var(--ease),border-color .2s ease}
 a.btn:active{transform:scale(.98)}
@@ -69,8 +68,8 @@ a.btn.lead span{color:#dbe1ff}
 @media (hover:hover){a.btn:hover{border-color:var(--ink)}}
 
 /* links rise in one after another once the word is on its way up */
-.name,li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.45s + var(--n,0)*.07s)}
-.intro .name,.intro li{opacity:0;transform:translateY(18px);visibility:hidden}
+li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.45s + var(--n,0)*.07s)}
+.intro li{opacity:0;transform:translateY(18px);visibility:hidden}
 .measuring *{transition:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -85,7 +84,6 @@ a.btn.lead span{color:#dbe1ff}
   <span class="i" aria-hidden="true">I</span>
 </h1>
 <main>
-  <p class="name">Sai Parameshwar</p>
   <ul>
     <li><a class="btn lead" href="https://www.instagram.com/movingwithsai/"><strong>Fitness page</strong></a></li>
     <li><a class="btn" href="https://bit.ly/sai-strava"><strong>Strava</strong></a></li>
