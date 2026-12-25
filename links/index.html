@@ -9,7 +9,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%231d3fd8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap">
+<meta name="color-scheme" content="light">
+<!-- loads without holding up the first paint -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap"></noscript>
+<link rel="preload" as="image" href="../intro-tall.jpg">
 <script>
 /* Play the opening on a fresh visit; skip it when someone comes back from a link or prefers less motion.
    Without JavaScript the class is never added and the finished page shows straight away. */
@@ -20,6 +24,8 @@
 }
 </script>
 <style>
+/* just the letters S, A and I (Archivo, OFL), built in so the name never waits for a font */
+@font-face{font-family:"Sai Word";font-weight:900;src:url(data:font/woff2;base64,d09GMgABAAAAAAOMAA8AAAAABswAAAMzAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbdhwqBmA/U1RBVEwARBEICoIQggsBNgIkAxALCgAEIAWEUgcgG7QFIJ4DblsMzyG6aKILBZfja2hOuyKeGuO37+6+SjLEkkm3JN48ijfxRCIS0k806B4JnSETkvj9NZf/NkkJJAOGJrdHe8GCIlAAqEjW1agKWRbqo///c7sb+FvDSjBJnlQSh0TX0DTtN6JWTeKZRJ6USkiQsDbrP385vtv4D3A9kgM7szlxJtIG2YAJBha1aQtOTSiwogKSdFvUPvkSRhrLrqcVjAOKiCqCURtkoA7WNHWB93VWs4O3Br0Lck1U7OCKIJpiWAwrljDYIAmlAoAoojYiWK1RNlZuEsf42dyJVk41UwxS3vIieM6H0+SLnX4BBP6c40db6uHFPp3V/n8raEfQAQiUSeoerEGLGFYxj8Jm1B1BMyEE7lwyaQjkisZaUQBKMw0JGaXnQVWUBAIEFFTMowXzGNuBYcMK9qnX2Tv/mv6xPzsBEOndFKKBYTScAR4C0L7y7GEvptzD4oU9ezy7Bj16dubrtd28t1xaycmDYVcV7pbRyEFbQzx9ysTu982BG70UooxUNMbkjNG8bv8xi++t1GCXp5I0En5FdvnYeC4nqiVRT85B3NFpVjS0/XxRw+svb6ixZu1kFDerKRf6oxrokOPl7okzyahnTMy+SFOv+4hvX1Btenw+pyhSFzPnHJn6aUc7Pa+S7/nWLLcqEhPZRRCjlND3WN59gTUp8ems7iF87gPgNoRi/6+Ha7xHfYq+GSv9AZ//LR2Br6dXFv/6loFBJhEYVED4+3TgmYD995sACGe1soxDdQUjmQ9fohoSITSXOIHAtgkrqNLcgJeQQqxxB8WkT1Dt9TrcZDBgIZ4waE1ipEm7U9OCwHimAAhGs4i5U2teAKgDLHD3GxxAOExSYBITTZgMaUMepmsSE71yicenu2EGIkwbBWEm4mngdBpPKNQgrtg6jYOqQKpUEuzvSsdJwSNsUrWyscM4OlWyLpMcRKmbjo8/xC/qJLLBKhBWgg4iic6KpciQIk2adIVaNWtRr7CMfDLWM1ehwgi7MNbbYvvCZvdUOabkDlqKUqgnskpBKCSpWtVo0kt8dhU8JtA+WgUrFs+inoZlhfE6EDYsOxro1yUhAAA=) format("woff2")}
 :root{--paper:#f4f5f8;--paper-2:#e9ebf1;--ink:#161a29;--ink-2:#4a5068;--rule:#cfd3df;--cobalt:#1d3fd8;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.33,1,.68,1);--glide:cubic-bezier(.65,0,.2,1);
@@ -33,7 +39,7 @@ body{min-height:100svh;color:var(--ink);font:400 17px/1.5 var(--body);-webkit-fo
 /* the word: same window as the home page, with the open state as the resting state */
 .word{--aw:.8em;--W:1.45em;--H:1.45em;--gap:.06em;--side:calc((var(--W) - var(--aw))/2);
   position:relative;display:flex;align-items:center;justify-content:center;
-  font:900 var(--fs)/.8 var(--display);font-stretch:118%;letter-spacing:-.04em;user-select:none;-webkit-user-select:none;
+  font:900 var(--fs)/.8 "Sai Word",var(--display);font-stretch:118%;letter-spacing:-.04em;user-select:none;-webkit-user-select:none;
   transform:translateY(var(--drop,0px));transition:transform .95s var(--glide)}
 .word>span{display:block;white-space:nowrap;transition:transform 1s var(--ease)}
 .s{transform:translateX(calc(-1*(var(--side) + var(--gap))))}
@@ -115,7 +121,7 @@ a.btn.lead span{color:#dbe1ff}
   function land() { root.classList.remove('closed', 'intro'); word.style.setProperty('--drop', '0px'); }
 
   async function start() {
-    await Promise.race([document.fonts.load('900 100px Archivo', 'SAI').catch(() => {}), wait(1500)]);
+    await Promise.race([document.fonts.load('900 100px "Sai Word"', 'SAI').catch(() => {}), wait(1500)]);
     size();
     document.fonts.ready.then(size);
     addEventListener('resize', size);
