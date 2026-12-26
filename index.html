@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sai Parameshwar</title>
 <meta name="description" content="Sai Parameshwar builds AI systems businesses can trust. M.S. in Business Technology and Artificial Intelligence at UT Austin, May 2027.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%231d3fd8'/%3E%3C/svg%3E">
@@ -25,7 +25,7 @@
   --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
   --body:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --fs:min(19.6vh, 13.2vw);                 /* the big word */
-  --wrap:1360px; --gut:clamp(20px,4vw,56px);
+  --wrap:1360px; --gut:max(clamp(20px,4vw,56px),env(safe-area-inset-left),env(safe-area-inset-right));
   --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:clamp(96px,12vw,168px);
   --ease:cubic-bezier(.33,1,.68,1);
 }
@@ -43,7 +43,7 @@ h2{font:800 clamp(34px,4vw,56px)/1.04 var(--display);font-stretch:112%;letter-sp
 .bg{position:absolute;inset:0;z-index:-1;opacity:0}
 .bg svg{position:absolute;inset:-4%;width:108%;height:108%}
 .bg path{fill:none;stroke:#fff;stroke-linecap:round}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) var(--gut)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:max(var(--s3),env(safe-area-inset-top)) var(--gut) var(--s3)}
 .mark{font:700 17px/1 var(--display);font-stretch:112%;text-decoration:none;letter-spacing:-.01em}
 .nav ul{display:flex;gap:clamp(16px,3vw,36px);list-style:none;font-size:15px}
 .nav ul a{text-decoration:none;color:var(--ink-2);display:inline-flex;align-items:center;min-height:44px}
@@ -167,6 +167,16 @@ h2{font:800 clamp(34px,4vw,56px)/1.04 var(--display);font-stretch:112%;letter-sp
 /* leaving early shows the page at once, with nothing easing in */
 .skipped :is(.nav,.line,.replay,.word,.word *){transition:none!important}
 .playing .intro{display:block}
+/* iPhone: Safari paints its own top and bottom bars. A fixed layer stops short of them and they take its background
+   colour, so here the opening is an ordinary tall layer that runs on under the bottom bar. Any bar that Safari still
+   fills in itself gets the dark of the path, and the top of the picture eases into the same dark, so no edge shows. */
+@supports (-webkit-touch-callout:none){@media (max-aspect-ratio:9/10){
+  .intro{position:absolute;inset:0 0 auto;height:calc(100lvh + 120px);background-color:#170e11}
+  .intro::after{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#170e11,rgba(23,14,17,.55) 35%,rgba(23,14,17,0));transition:opacity .2s ease}
+  .landing .intro::after{opacity:0}
+  .playing:not(.landing),.playing:not(.landing) body{background:#170e11}
+  .skip{bottom:auto;top:calc(100svh - 72px)}
+}}
 .playing,.playing body{overflow:hidden}
 .nav,.line,.replay{transition:opacity .8s ease,transform .8s var(--ease)}
 .playing:not(.landing) :is(.nav,.line,.replay){opacity:0;transform:translateY(10px)}
