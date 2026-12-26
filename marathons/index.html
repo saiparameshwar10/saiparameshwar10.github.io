@@ -46,6 +46,6 @@ footer{color:var(--ink2);font-size:14px;padding:96px 0 48px}
 </div>
 <script>
 {const t=new Date(),d=Math.round((new Date(2027,1,14)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),e=document.getElementById('cd');
-if(d>13)e.innerHTML=Math.ceil(d/7)+'<small>weeks to go</small>';else if(d>1)e.innerHTML=d+'<small>days to go</small>';else if(d===1)e.innerHTML='1<small>day to go</small>';else if(d===0)e.innerHTML='Today<small>7:00 AM start</small>';else e.innerHTML='26.2<small>done</small>';}
+if(d>13)e.innerHTML=Math.round(d/7)+'<small>weeks to go</small>';else if(d>1)e.innerHTML=d+'<small>days to go</small>';else if(d===1)e.innerHTML='1<small>day to go</small>';else if(d===0)e.innerHTML='Today<small>7:00 AM start</small>';else e.innerHTML='26.2<small>done</small>';}
 </script>
 </body></html>
