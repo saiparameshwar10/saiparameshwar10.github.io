@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Search Copilot | Sai Parameshwar</title>
+<meta name="description" content="An AI agent that reads a resume, explores a knowledge graph of 8,700+ skills, and shows why someone fits a job.">
+<link rel="canonical" href="https://www.saiparameshwar.online/projects/talent-search-copilot/">
+<meta property="og:title" content="Talent Search Copilot">
+<meta property="og:description" content="An AI agent that reads a resume, explores a knowledge graph of 8,700+ skills, and shows why someone fits a job.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.saiparameshwar.online/projects/talent-search-copilot/">
+<meta property="og:image" content="https://www.saiparameshwar.online/projects/talent-search-copilot/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%231d3fd8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="/projects/projects.css">
+</head>
+<body>
+<header class="nav wrap"><a class="mark" href="/">Sai Parameshwar</a><nav aria-label="Main"><a href="/projects/">Projects</a><a href="/marathons/">Marathons</a><a href="/#contact">Contact</a></nav></header>
+<main>
+
+<div class="wrap top">
+  <h1>Talent Search Copilot</h1>
+  <p class="lede">You know Docker. The job wants Kubernetes. A keyword filter says no. We built an AI that knows better, and can show you why.</p>
+  <p class="meta">Team project for Unstructured Data and GenAI, UT Austin, fall 2026</p>
+</div>
+<div class="wrap story">
+  <div class="film">
+    <video controls playsinline preload="metadata" poster="poster.jpg" width="1080" height="1350" aria-label="One-minute explainer of Talent Search Copilot, with captions on screen"><source src="video.mp4" type="video/mp4"></video>
+    <details><summary>Read the transcript</summary><p>Okay, so say you know Docker, and the job wants Kubernetes. A keyword filter goes... nope. Rejected. Which is kinda dumb, right? Those two are basically cousins. So my team at UT built an AI that actually gets that. The brain is a knowledge graph. Think Google Maps, but for skills. Almost 9,000 of them, with 100,000 connections. So it knows Docker's right down the street from Kubernetes. Then we put an AI agent on top. You hand it a resume, and it goes and explores the map on its own. That's called GraphRAG. So it's not just guessing. It pulls the actual connections, and shows you the receipts. Keyword matching gave our test resume 28% on the must-have skills. Ours gave it 55%. Same person. Same resume. Smarter AI. And it doesn't stop at a score. It tells you which companies fit best, and what to learn next. Now, we tested it on simulated companies, so it's a prototype. But that's where this is going. AI shouldn't just tell you no. It should be able to tell you why.</p></details>
+  </div>
+  <div class="text">
+    <section><h2>Why I cared</h2>
+      <p>Before grad school I supported HR systems for 30,000+ people. Keyword screening has two problems. It misses people who describe the right skill in different words, and it can't tell a recruiter why one person ranks above another.</p>
+      <p>So we asked a simple question: what if the software understood how skills relate, and had to show its evidence?</p></section>
+    <section><h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>The graph comes from real job data</h3><p>We started with O*NET 31.0, the US Department of Labor's database of 1,016 occupations and the software each one uses. Every skill gets a profile of the occupations it appears in, weighted so rare skills count for more. Skills with similar profiles get linked (TF-IDF and cosine similarity). That gave us 8,753 skills and about 100,000 links, with no hand-written rules.</p></li>
+        <li><h3>Related skills earn partial credit</h3><p>Docker and Kubernetes look nothing alike as text, but they score 0.75 out of 1 on the graph because they show up in the same occupations. We discount that by 0.7, since related isn't the same as knowing it. Docker ends up worth about 0.53 of a Kubernetes requirement.</p></li>
+        <li><h3>Fit is more than skills</h3><p>The score has four parts: skill match (35%), similarity to people already at the company (35%), how well past roles transfer (15%), and experience and education (15%). It's then ranked against the people already in that role, because a raw score means little without a comparison.</p></li>
+        <li><h3>The agent retrieves, the code scores</h3><p>A small model (Claude Haiku) turns the resume into structured data and is told not to extract age, gender or ethnicity. A stronger one (Claude Sonnet) works as an agent with seven tools: it compares companies, pulls the evidence behind a fit, and plans which skills to learn. That's GraphRAG, where retrieval returns connected facts instead of chunks of text. Neither model sets the score. Plain code does, so it can be traced and repeated.</p></li>
+      </ol></section>
+  </div>
+</div>
+<section class="band"><div class="wrap">
+  <div><h2>Same resume, same job, twice the signal</h2>
+    <p>We ran a test resume against a role with 18 must-have skills. Five matched exactly. Nine more were close relatives that a keyword filter would have thrown away.</p></div>
+  <div class="vs">
+    <div><span>Exact keyword match<b>28%</b></span><i style="--v:28%"></i></div>
+    <div><span>With related skills counted<b>55%</b></span><i style="--v:55%"></i></div>
+  </div>
+</div></section>
+<div class="wrap end">
+  <section><h2>It can say no, too</h2><p>The resume's overall fit was 0.60, which sounds decent until you see it ranked below everyone already in that role. The agent called the match weak, then named the three skills to learn first: Terraform, Active Directory and Jenkins. Adding them would lift the score to 0.66.</p></section>
+  <section><h2>What isn't proven</h2><p>The O*NET data is real. The 20 companies and 3,000 employees were simulated, so this shows how the method behaves, not whether it predicts good hires. Testing on simulated people would be circular, because they were generated from the same data the scorer uses. The next step is real hiring outcomes, with a person making every decision.</p></section>
+  <section><h2>How we built it</h2><p>We were a team of five. We framed the problem, built the graph and the scoring engine, put the agent on top, and presented it to the class.</p><p class="fine">Python, NetworkX, Claude Sonnet and Haiku. Uses O*NET 31.0 data from USDOL/ETA under CC BY 4.0, modified. USDOL/ETA has not approved or endorsed this work.</p></section>
+</div>
+</main>
+<footer class="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>Always happy to talk AI or running.</p>
+  <div class="out"><a href="/#contact">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div>
+</div></footer>
+</body>
+</html>

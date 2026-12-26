@@ -131,6 +131,12 @@ h2{font:800 clamp(34px,4vw,56px)/1.04 var(--display);font-stretch:112%;letter-sp
 .item h3{font:700 clamp(21px,1.9vw,26px)/1.2 var(--display);font-stretch:105%;letter-spacing:-.01em}
 .item .org{color:var(--ink-2);margin-top:6px;font-size:15px}
 .item p{max-width:60ch}
+/* a row that opens a project page: the title link stretches over the whole row */
+.item.link{position:relative}
+.item.link h3 a{text-decoration:none;transition:color .2s ease}
+.item.link h3 a::after{content:"";position:absolute;inset:0}
+.item.link:hover h3 a{color:var(--cobalt)}
+.item .go{display:block;color:var(--cobalt);font-weight:600;margin-top:4px}
 .item .with{color:var(--ink-2);font-size:15px;margin-top:var(--s1)}
 .item .when{color:var(--ink-2);font-size:15px;text-align:right}
 .kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
@@ -228,7 +234,7 @@ document.querySelector('.reel img').src = STILL;
     <a class="mark" href="#top" id="top">Sai Parameshwar</a>
     <ul>
       <li class="x"><a href="#about">About</a></li>
-      <li class="x"><a href="#work">Projects</a></li>
+      <li class="x"><a href="/projects/">Projects</a></li>
       <li><a href="marathons/">Marathons</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -380,6 +386,7 @@ document.querySelector('.reel img').src = STILL;
 <section class="list" aria-labelledby="more-h">
   <div class="wrap">
     <h2 id="more-h">More projects</h2>
+    <article class="item link"><div><h3><a href="/projects/talent-search-copilot/">Talent Search Copilot</a></h3></div><div><p>An AI agent that explores a map of 8,700+ skills to see what a keyword filter misses, then explains the match. On our test resume, that doubled the credit for must-have skills.</p><p class="with">Team project for MIS 385N. GraphRAG, knowledge graphs, AI agents</p></div><p class="when">Fall 2026<span class="go">Watch the video</span></p></article>
     <article class="item"><div><h3>Did the three-point era break the model?</h3></div><div><p>An expected field-goal model for NBA shots. Logistic regression, XGBoost and a neural net with learned player embeddings compete on the same folds. Trained on 2014 and tested on 2024, every model broke, and about 3,000 new shots fixed it better than recalibration did.</p><p class="with">Team project for MIS 382N. XGBoost, neural networks, calibration</p></div><p class="when">Fall 2026</p></article>
     <article class="item"><div><h3>Serverless weather alerts</h3></div><div><p>Watches a weather API and alerts subscribers the moment conditions cross a threshold, with the whole stack deployed from code.</p><p class="with">AWS Lambda, SNS, Terraform</p></div><p class="when">2025</p></article>
     <article class="item"><div><h3>Career mobility explorer</h3></div><div><p>A Python app that maps how people move between roles inside a company of 30,000+. I built it and deployed it on AWS, so executive leadership could see it for themselves.</p><p class="with">Python, AWS Elastic Beanstalk, data visualization</p></div><p class="when">For a defense contractor</p></article>
