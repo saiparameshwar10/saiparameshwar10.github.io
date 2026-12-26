@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sai Parameshwar</title>
-<meta name="description" content="Sai Parameshwar builds AI systems businesses can trust. M.S. in Business Technology and Artificial Intelligence at UT Austin, May 2027.">
+<meta name="description" content="Sai Parameshwar builds agentic AI systems and runs the evals to see if they hold up. M.S. in Business Technology and Artificial Intelligence at UT Austin, May 2027.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%231d3fd8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,14 +35,12 @@ html{background:var(--paper);scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:4px}
+p,dd{text-wrap:pretty}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 h2{font:800 clamp(34px,4vw,56px)/1.04 var(--display);font-stretch:112%;letter-spacing:-.03em;overflow-wrap:break-word;min-width:0}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100svh;min-height:560px;display:grid;grid-template-rows:auto 1fr;isolation:isolate;overflow:hidden}
-.bg{position:absolute;inset:0;z-index:-1;opacity:0}
-.bg svg{position:absolute;inset:-4%;width:108%;height:108%}
-.bg path{fill:none;stroke:#fff;stroke-linecap:round}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:max(var(--s3),env(safe-area-inset-top)) var(--gut) var(--s3)}
 .mark{font:700 17px/1 var(--display);font-stretch:112%;text-decoration:none;letter-spacing:-.01em}
 .nav ul{display:flex;gap:clamp(16px,3vw,36px);list-style:none;font-size:15px}
@@ -74,7 +72,7 @@ h2{font:800 clamp(34px,4vw,56px)/1.04 var(--display);font-stretch:112%;letter-sp
 .word.open .pill video{transform:scale(1)}
 
 /* ---------- about ---------- */
-.about{padding:var(--s5) 0 var(--s6)}
+.about{padding:var(--s6) 0}
 .about .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .me{margin:0;border-radius:28px;overflow:hidden;background:var(--paper-2);aspect-ratio:1/1}
 .me img{display:block;width:100%;height:100%;object-fit:cover}
@@ -86,12 +84,35 @@ h2{font:800 clamp(34px,4vw,56px)/1.04 var(--display);font-stretch:112%;letter-sp
 
 /* ---------- case study: the one cobalt band ---------- */
 .case{background:var(--cobalt);color:var(--cobalt-ink);padding:var(--s6) 0}
-.case .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
-.case h2{max-width:16ch}
-.case p{color:#e3e8ff;max-width:52ch;margin-top:var(--s3)}
-.case p.meta{font-size:15px;color:var(--cobalt-soft);margin-top:var(--s4)}
+.pitch,.results{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,96px);align-items:start}
+.pitch h2{max-width:11ch;font-size:clamp(40px,5vw,72px)}
+.case p{color:#e3e8ff;max-width:60ch}
+.pitch p+p{margin-top:var(--s2)}
+.case p.meta{font-size:15px;color:var(--cobalt-soft);margin-top:var(--s3)}
+/* architecture diagram: solid white is an LLM agent, outline is plain code, dashed is a person */
+.diagram{margin-top:var(--s5)}
+.arch{display:block;width:100%;height:auto;overflow:visible;font-family:var(--body)}
+.arch.tall{display:none;max-width:460px;margin:0 auto}
+.arch text{fill:#fff}
+.arch g text{text-anchor:middle}
+.arch .t{font-size:16px;font-weight:600}
+.arch .u{font-size:13px;fill:#dbe1ff}
+.arch.tall .t{font-size:14px}.arch.tall .u{font-size:12px}
+.arch rect{fill:none;stroke:#fff;stroke-width:1.5}
+.arch .box{stroke:rgba(255,255,255,.35);fill:rgba(255,255,255,.07)}
+.arch .code rect{fill:var(--cobalt)}
+.arch .llm rect{fill:#fff}
+.arch .llm text{fill:var(--cobalt)}
+.arch .man rect{stroke-dasharray:5 4}
+.arch .src rect{stroke:none;fill:rgba(255,255,255,.16)}
+.arch .e{fill:none;stroke:#fff;stroke-width:1.5}
+.arch .soft,.arch .loop{stroke-dasharray:3 5;stroke-linecap:round}
+.results{grid-template-columns:minmax(0,7fr) minmax(0,5fr);margin-top:var(--s5)}
+.found>div{border-top:1px solid var(--cobalt-rule);padding:var(--s3) 0}
+.found dt{font:700 20px/1.3 var(--display);font-stretch:105%}
+.found dd{color:#e3e8ff;margin-top:6px;font-size:16px;max-width:44ch}
 .chart{border-top:1px solid var(--cobalt-rule)}
-.chart h3{font:700 20px/1.3 var(--display);font-stretch:105%;padding:var(--s3) 0 var(--s1)}
+.chart h3{font:700 20px/1.3 var(--display);font-stretch:105%;padding:var(--s3) 0 4px}
 .chart .sub{font-size:15px;color:var(--cobalt-soft);margin:0 0 var(--s3)}
 .rows{list-style:none}
 .rows li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 64px 64px;gap:var(--s2);align-items:center;padding:14px 0;border-top:1px solid var(--cobalt-rule);font-size:15px}
@@ -100,9 +121,6 @@ h2{font:800 clamp(34px,4vw,56px)/1.04 var(--display);font-stretch:112%;letter-sp
 .rows .bar i{display:block;height:100%;background:#fff;border-radius:99px}
 .rows .n{text-align:right;font-variant-numeric:tabular-nums}
 .rows li.best{font-weight:700}
-.takeaways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5)}
-.takeaways b{display:block;font:800 clamp(30px,2.8vw,42px)/1.05 var(--display);font-stretch:112%;letter-spacing:-.02em}
-.takeaways span{display:block;color:#e3e8ff;margin-top:var(--s1);max-width:32ch}
 
 /* ---------- lists: more work, experience, education ---------- */
 .list{padding:clamp(72px,8vw,120px) 0 0}
@@ -126,26 +144,29 @@ h2{font:800 clamp(34px,4vw,56px)/1.04 var(--display);font-stretch:112%;letter-sp
 .out a{color:#fff;text-underline-offset:5px;display:inline-flex;align-items:center;min-height:44px}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid #2a2f40;font-size:14px;color:var(--night-2)}
 
+@media (max-width:1080px){.arch.wide{display:none}.arch.tall{display:block}}
 @media (max-width:900px){
-  .about .wrap,.case .wrap{grid-template-columns:minmax(0,1fr)}
+  .about .wrap,.pitch,.results{grid-template-columns:minmax(0,1fr)}
   .me{max-width:260px;width:100%;margin-inline:auto}
   .item{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
   .item .when{text-align:left;order:-1}
   .kit,.facts{grid-template-columns:minmax(0,1fr)}
-  .takeaways{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
   :root{--fs:min(30vw,15vh)}
   .word{--H:1.45em}
   .nav ul li.x{display:none}
-  .rows li{grid-template-columns:minmax(0,1fr) 56px 56px}
-  .rows .bar{grid-column:1 / -1;grid-row:2}
-  .rows li.head span:nth-child(2){display:none}
+  /* no room for bars: show the citation share as a number */
+  .rows li{grid-template-columns:minmax(0,1fr) 60px 60px 48px;gap:10px}
+  .rows li.head{align-items:end}
+  .rows li span:nth-child(2){text-align:right}
+  .rows .bar{height:auto;background:none;font-variant-numeric:tabular-nums}
+  .rows .bar i{display:none}
+  .rows .bar::after{content:attr(aria-label)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .word *, .word>span{transition:none!important}
-  .bg{opacity:1}
 }
 
 /* ---------- opening: full screen video that shrinks into the name ---------- */
@@ -203,12 +224,11 @@ document.querySelector('.reel img').src = STILL;
 </script>
 
 <header class="hero">
-  <div class="bg" id="bg" aria-hidden="true"><svg viewBox="0 0 1440 960" preserveAspectRatio="none"><g id="lines"></g></svg></div>
   <nav class="nav" aria-label="Main">
     <a class="mark" href="#top" id="top">Sai Parameshwar</a>
     <ul>
-      <li class="x"><a href="#work">Work</a></li>
       <li class="x"><a href="#about">About</a></li>
+      <li class="x"><a href="#work">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -221,7 +241,7 @@ document.querySelector('.reel img').src = STILL;
       </span>
       <span class="i" aria-hidden="true">I</span>
     </h1>
-    <p class="line">I build AI that businesses can trust.</p>
+    <p class="line">I build agentic AI and test whether it holds up.</p>
     <button class="replay" id="replay" type="button"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.5L0 13z"/></svg><span id="hint">Click here to play the video</span></button>
   </div>
 </header>
@@ -231,8 +251,8 @@ document.querySelector('.reel img').src = STILL;
   <div class="wrap">
     <figure class="me"><img src="headshot.jpg" width="1254" height="1254" alt="Sai Parameshwar in a navy suit and burgundy tie, smiling"></figure>
     <div>
-      <p class="statement">I'm finishing a Master's in Business Technology and Artificial Intelligence at UT Austin, and I design agentic systems: LLM agents that reason only over evidence a company can check.</p>
-      <p class="more">I came to AI from the business side. For two and a half years I ran the enterprise platforms 30,000 people at a defense contractor used every day, and before that I worked at a fintech company. That's where I learned what new technology needs to survive inside a real organization. It has to be accurate, it has to be auditable, and it has to be worth what it costs.</p>
+      <p class="statement">I'm getting my Master's in Business Technology and Artificial Intelligence at UT Austin, where I focus on agentic AI: multi-agent orchestration, GraphRAG and LLM evals.</p>
+      <p class="more">Before grad school I spent two and a half years supporting HR systems for 30,000+ people at a defense contractor, so I think about the people using the tech as much as the tech itself.</p>
       <dl class="facts">
         <div><dt>Graduating</dt><dd>May 2027</dd></div>
         <div><dt>Based in</dt><dd>Austin, Texas</dd></div>
@@ -244,37 +264,124 @@ document.querySelector('.reel img').src = STILL;
 
 <section class="case" id="work" aria-labelledby="case-h">
   <div class="wrap">
-    <div>
-      <h2 id="case-h">An AI consulting team that shows its work</h2>
-      <p>A multi-agent system that advises a retailer whether to launch, pilot or pass on a new business model. Code builds the evidence first: document retrieval, a knowledge graph quoted line by line from the source, and financials traced to the exact spreadsheet cell. Strategy, finance and operations agents reason over it, a critic reconciles them, and a person signs off before anything is written.</p>
-      <p class="meta">Unstructured Data and GenAI, fall 2026. Built in Python with Claude Sonnet and Haiku.</p>
+    <div class="pitch">
+      <h2 id="case-h">An AI consulting firm in code</h2>
+      <div>
+        <p>My latest project is an agentic system that works a business case like a consulting team would. A planner orchestrates strategy, finance and operations agents, and a critic agent settles their conflicts. Anything it can't settle goes to a human before the recommendation is written.</p>
+        <p>The agents are grounded with GraphRAG. They can only cite a source passage, a spreadsheet cell or an edge in the knowledge graph I built, and code flags any citation that doesn't check out.</p>
+        <p class="meta">Built in Python with Claude Sonnet and Haiku for Unstructured Data and GenAI, fall 2026.</p>
+      </div>
     </div>
-    <div>
+
+    <div class="diagram" role="img" aria-label="Architecture diagram. Code turns the case brief and eight workbooks into a knowledge graph, a RAG index and a financial ledger. A planner picks from strategy, finance and operations agents, which share that evidence. Code checks their citations and numbers, and a critic agent settles conflicts or sends work back to the planner, up to three rounds. A human reviews what is unresolved, then a writer agent produces the recommendation.">
+<svg class="arch wide" viewBox="0 0 1248 466" aria-hidden="true"><defs><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#fff" stroke-width="1.6"/></marker></defs>
+<g class="src"><rect x="1" y="130" width="146" height="64" rx="12"/><text class="t" x="74.0" y="167.1">Case brief</text></g>
+<g class="src"><rect x="1" y="222" width="146" height="64" rx="12"/><text class="t" x="74.0" y="250.6">Workbooks</text><text class="u" x="74.0" y="269.6">8 financial files</text></g>
+<rect class="box" x="196" y="62" width="222" height="292" rx="20"/><g class="code"><rect x="212" y="84" width="190" height="64" rx="12"/><text class="t" x="307.0" y="112.6">Knowledge graph</text><text class="u" x="307.0" y="131.6">38 typed edges</text></g>
+<g class="code"><rect x="212" y="176" width="190" height="64" rx="12"/><text class="t" x="307.0" y="204.6">RAG index</text><text class="u" x="307.0" y="223.6">brief and workbook rows</text></g>
+<g class="code"><rect x="212" y="268" width="190" height="64" rx="12"/><text class="t" x="307.0" y="296.6">Financial ledger</text><text class="u" x="307.0" y="315.6">every number to its cell</text></g>
+<path class="e " d="M147 154C178.5 154 178.5 116 210 116" marker-end="url(#aw)"/>
+<path class="e " d="M147 168C178.5 168 178.5 200 210 200" marker-end="url(#aw)"/>
+<path class="e " d="M147 246C178.5 246 178.5 216 210 216" marker-end="url(#aw)"/>
+<path class="e " d="M147 262C178.5 262 178.5 300 210 300" marker-end="url(#aw)"/>
+<g class="llm"><rect x="476" y="176" width="140" height="64" rx="12"/><text class="t" x="546.0" y="204.6">Planner</text><text class="u" x="546.0" y="223.6">picks the agents</text></g>
+<path class="e " d="M418 208H474" marker-end="url(#aw)"/>
+<g class="llm"><rect x="686" y="84" width="176" height="64" rx="12"/><text class="t" x="774.0" y="112.6">Strategy agent</text><text class="u" x="774.0" y="131.6">fit and competitors</text></g>
+<path class="e " d="M616 208C650.0 208 650.0 116 684 116" marker-end="url(#aw)"/>
+<path class="e " d="M862 116C894.0 116 894.0 208 926 208" marker-end="url(#aw)"/>
+<g class="llm"><rect x="686" y="176" width="176" height="64" rx="12"/><text class="t" x="774.0" y="204.6">Finance agent</text><text class="u" x="774.0" y="223.6">growth and margins</text></g>
+<path class="e " d="M616 208C650.0 208 650.0 208 684 208" marker-end="url(#aw)"/>
+<path class="e " d="M862 208C894.0 208 894.0 208 926 208" marker-end="url(#aw)"/>
+<g class="llm"><rect x="686" y="268" width="176" height="64" rx="12"/><text class="t" x="774.0" y="296.6">Operations agent</text><text class="u" x="774.0" y="315.6">inventory and returns</text></g>
+<path class="e " d="M616 208C650.0 208 650.0 300 684 300" marker-end="url(#aw)"/>
+<path class="e " d="M862 300C894.0 300 894.0 208 926 208" marker-end="url(#aw)"/>
+<path class="e soft" d="M418 326H650C664 326 664 316 684 316" marker-end="url(#aw)"/>
+<text class="u" x="548" y="346" text-anchor="middle">shared evidence</text>
+<g class="code"><rect x="928" y="176" width="140" height="64" rx="12"/><text class="t" x="998.0" y="204.6">Code checks</text><text class="u" x="998.0" y="223.6">citations, numbers</text></g>
+<path class="e " d="M1068 208H1108" marker-end="url(#aw)"/>
+<g class="llm"><rect x="1110" y="176" width="137" height="64" rx="12"/><text class="t" x="1178.5" y="204.6">Critic agent</text><text class="u" x="1178.5" y="223.6">settles conflicts</text></g>
+<path class="e loop" d="M1178 176V40Q1178 24 1162 24H562Q546 24 546 40V174" marker-end="url(#aw)"/>
+<text class="u" x="862" y="14" text-anchor="middle">finds a gap: go again, up to three rounds</text>
+<path class="e " d="M1178 240V398" marker-end="url(#aw)"/>
+<g class="man"><rect x="1110" y="400" width="137" height="64" rx="12"/><text class="t" x="1178.5" y="428.6">Human review</text><text class="u" x="1178.5" y="447.6">what is unresolved</text></g>
+<path class="e " d="M1110 432H1070" marker-end="url(#aw)"/>
+<g class="llm"><rect x="928" y="400" width="140" height="64" rx="12"/><text class="t" x="998.0" y="428.6">Writer agent</text><text class="u" x="998.0" y="447.6">cites every claim</text></g>
+<path class="e " d="M928 432H864" marker-end="url(#aw)"/>
+<g class="src"><rect x="686" y="400" width="176" height="64" rx="12"/><text class="t" x="774.0" y="428.6">Recommendation</text><text class="u" x="774.0" y="447.6">go, pilot or pass</text></g>
+<g class="llm"><rect x="1" y="424" width="26" height="16" rx="5"/></g><text class="u" x="37" y="437" text-anchor="start">LLM agent</text>
+<g class="code"><rect x="123" y="424" width="26" height="16" rx="5"/></g><text class="u" x="159" y="437" text-anchor="start">Plain code</text>
+<g class="man"><rect x="245" y="424" width="26" height="16" rx="5"/></g><text class="u" x="281" y="437" text-anchor="start">Human</text>
+</svg>
+<svg class="arch tall" viewBox="0 0 350 858" aria-hidden="true"><defs><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#fff" stroke-width="1.6"/></marker></defs>
+<g class="src"><rect x="40" y="1" width="125" height="48" rx="12"/><text class="t" x="102.5" y="29.5">Case brief</text></g>
+<g class="src"><rect x="184" y="1" width="125" height="48" rx="12"/><text class="t" x="246.5" y="29.5">Workbooks</text></g>
+<g class="code"><rect x="24" y="96" width="94" height="56" rx="12"/><text class="t" x="71.0" y="120.1">Knowledge</text><text class="t" x="71.0" y="136.9">graph</text></g>
+<g class="code"><rect x="127" y="96" width="94" height="56" rx="12"/><text class="t" x="174.0" y="120.1">RAG</text><text class="t" x="174.0" y="136.9">index</text></g>
+<g class="code"><rect x="230" y="96" width="94" height="56" rx="12"/><text class="t" x="277.0" y="120.1">Financial</text><text class="t" x="277.0" y="136.9">ledger</text></g>
+<path class="e " d="M90 49C90 71.5 71 71.5 71 94" marker-end="url(#at)"/>
+<path class="e " d="M115 49C115 71.5 165 71.5 165 94" marker-end="url(#at)"/>
+<path class="e " d="M235 49C235 71.5 183 71.5 183 94" marker-end="url(#at)"/>
+<path class="e " d="M258 49C258 71.5 277 71.5 277 94" marker-end="url(#at)"/>
+<rect class="box" x="14" y="86" width="320" height="76" rx="18"/><path class="e " d="M174 162V200" marker-end="url(#at)"/>
+<g class="llm"><rect x="104" y="202" width="140" height="56" rx="12"/><text class="t" x="174.0" y="226.0">Planner</text><text class="u" x="174.0" y="245.0">picks the agents</text></g>
+<g class="llm"><rect x="24" y="314" width="94" height="48" rx="12"/><text class="t" x="71.0" y="342.5">Strategy</text></g>
+<path class="e " d="M174 258C174 285.0 71 285.0 71 312" marker-end="url(#at)"/>
+<g class="llm"><rect x="127" y="314" width="94" height="48" rx="12"/><text class="t" x="174.0" y="342.5">Finance</text></g>
+<path class="e " d="M174 258C174 285.0 174 285.0 174 312" marker-end="url(#at)"/>
+<g class="llm"><rect x="230" y="314" width="94" height="48" rx="12"/><text class="t" x="277.0" y="342.5">Operations</text></g>
+<path class="e " d="M174 258C174 285.0 277 285.0 277 312" marker-end="url(#at)"/>
+<path class="e soft" d="M40 162V312" marker-end="url(#at)"/>
+<text class="u" x="48" y="216" text-anchor="start">shared</text>
+<text class="u" x="48" y="232" text-anchor="start">evidence</text>
+<path class="e " d="M71 362C71 387.0 174 387.0 174 412" marker-end="url(#at)"/>
+<path class="e " d="M174 362C174 387.0 174 387.0 174 412" marker-end="url(#at)"/>
+<path class="e " d="M277 362C277 387.0 174 387.0 174 412" marker-end="url(#at)"/>
+<g class="code"><rect x="94" y="414" width="160" height="56" rx="12"/><text class="t" x="174.0" y="438.0">Code checks</text><text class="u" x="174.0" y="457.0">citations, numbers</text></g>
+<path class="e " d="M174 470V496" marker-end="url(#at)"/>
+<g class="llm"><rect x="94" y="498" width="160" height="56" rx="12"/><text class="t" x="174.0" y="522.0">Critic agent</text><text class="u" x="174.0" y="541.0">settles conflicts</text></g>
+<path class="e " d="M174 554V580" marker-end="url(#at)"/>
+<g class="man"><rect x="94" y="582" width="160" height="56" rx="12"/><text class="t" x="174.0" y="606.0">Human review</text><text class="u" x="174.0" y="625.0">what is unresolved</text></g>
+<path class="e " d="M174 638V664" marker-end="url(#at)"/>
+<g class="llm"><rect x="94" y="666" width="160" height="56" rx="12"/><text class="t" x="174.0" y="690.0">Writer agent</text><text class="u" x="174.0" y="709.0">cites every claim</text></g>
+<path class="e " d="M174 722V748" marker-end="url(#at)"/>
+<g class="src"><rect x="94" y="750" width="160" height="56" rx="12"/><text class="t" x="174.0" y="774.0">Recommendation</text><text class="u" x="174.0" y="793.0">go, pilot or pass</text></g>
+<path class="e loop" d="M254 526H328Q344 526 344 510V246Q344 230 328 230H246" marker-end="url(#at)"/>
+<text class="u" x="262" y="550" text-anchor="start">finds a gap:</text>
+<text class="u" x="262" y="566" text-anchor="start">go again, up</text>
+<text class="u" x="262" y="582" text-anchor="start">to 3 rounds</text>
+<g class="llm"><rect x="30" y="840" width="22" height="14" rx="4"/></g><text class="u" x="59" y="852" text-anchor="start">LLM agent</text>
+<g class="code"><rect x="142" y="840" width="22" height="14" rx="4"/></g><text class="u" x="171" y="852" text-anchor="start">Plain code</text>
+<g class="man"><rect x="254" y="840" width="22" height="14" rx="4"/></g><text class="u" x="283" y="852" text-anchor="start">Human</text>
+</svg>
+</div>
+
+    <div class="results">
       <div class="chart" role="figure" aria-labelledby="chart-h">
-        <h3 id="chart-h">I tested four designs against each other</h3>
-        <p class="sub">Share of citations that pointed to real evidence, with accuracy and cost per run. Six tasks, 24 runs.</p>
+        <h3 id="chart-h">Evals on four architectures</h3>
+        <p class="sub">Six tasks, 24 runs, scored by code with no LLM judge.</p>
         <ul class="rows">
-          <li class="head"><span>Design</span><span>Valid citations</span><span class="n">Accuracy</span><span class="n">Cost</span></li>
-          <li><span>One LLM call</span><span class="bar"><i style="width:72%"></i></span><span class="n">80%</span><span class="n">$0.03</span></li>
-          <li><span>Agents with retrieval</span><span class="bar"><i style="width:100%"></i></span><span class="n">97%</span><span class="n">$0.30</span></li>
-          <li><span>Agents with a knowledge graph</span><span class="bar"><i style="width:100%"></i></span><span class="n">97%</span><span class="n">$0.28</span></li>
-          <li class="best"><span>Agents, graph and a planner</span><span class="bar"><i style="width:100%"></i></span><span class="n">100%</span><span class="n">$0.27</span></li>
+          <li class="head"><span>Architecture</span><span>Valid citations</span><span class="n">Accuracy</span><span class="n">Per run</span></li>
+          <li><span>Single LLM call</span><span class="bar" role="img" aria-label="72%"><i style="width:72%"></i></span><span class="n">80%</span><span class="n">$0.03</span></li>
+          <li><span>Multi-agent RAG</span><span class="bar" role="img" aria-label="100%"><i style="width:100%"></i></span><span class="n">97%</span><span class="n">$0.30</span></li>
+          <li><span>Multi-agent GraphRAG</span><span class="bar" role="img" aria-label="100%"><i style="width:100%"></i></span><span class="n">97%</span><span class="n">$0.28</span></li>
+          <li class="best"><span>GraphRAG with a planner</span><span class="bar" role="img" aria-label="100%"><i style="width:100%"></i></span><span class="n">100%</span><span class="n">$0.27</span></li>
         </ul>
       </div>
-      <div class="takeaways">
-        <p><b>80 to 100%</b><span>accuracy, from a single LLM call to agents with a knowledge graph and a planner</span></p>
-        <p><b>45% cheaper</b><span>per run, by moving the specialist agents to a smaller model, with no loss in accuracy in testing</span></p>
-      </div>
+      <dl class="found">
+        <div><dt>GraphRAG</dt><dd>Took accuracy on the multi-hop task from 80% to 100%, because the facts it needed were spread across the source.</dd></div>
+        <div><dt>Model routing</dt><dd>Cut the cost per run by 45% by moving the specialist agents to a smaller model. Accuracy held in a two-task test.</dd></div>
+        <div><dt>Prompt caching</dt><dd>Brought a run from $0.59 down to $0.30 on the same two tasks.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
 <section class="list" aria-labelledby="more-h">
   <div class="wrap">
-    <h2 id="more-h">More work</h2>
+    <h2 id="more-h">More projects</h2>
     <article class="item"><div><h3>Did the three-point era break the model?</h3></div><div><p>An expected field-goal model for NBA shots. Logistic regression, XGBoost and a neural net with learned player embeddings compete on the same folds. Trained on 2014 and tested on 2024, every model broke, and about 3,000 new shots fixed it better than recalibration did.</p><p class="with">Team project for MIS 382N. XGBoost, neural networks, calibration</p></div><p class="when">Fall 2026</p></article>
     <article class="item"><div><h3>Serverless weather alerts</h3></div><div><p>Watches a weather API and alerts subscribers the moment conditions cross a threshold, with the whole stack deployed from code.</p><p class="with">AWS Lambda, SNS, Terraform</p></div><p class="when">2025</p></article>
-    <article class="item"><div><h3>Career mobility explorer</h3></div><div><p>A Python web app that turned internal mobility data into a view executives could act on.</p><p class="with">Python, AWS Elastic Beanstalk</p></div><p class="when">At work</p></article>
+    <article class="item"><div><h3>Career mobility explorer</h3></div><div><p>A Python app that maps how people move between roles inside a company of 30,000+. I built it and deployed it on AWS, so executive leadership could see it for themselves.</p><p class="with">Python, AWS Elastic Beanstalk, data visualization</p></div><p class="when">For a defense contractor</p></article>
   </div>
 </section>
 
@@ -294,7 +401,7 @@ document.querySelector('.reel img').src = STILL;
     <article class="item"><div><h3>The University of Texas at Austin</h3><p class="org">M.S., Business Technology and Artificial Intelligence</p></div><p>Coursework in unstructured data and generative AI, machine learning, and design methods.</p><p class="when">May 2027</p></article>
     <article class="item"><div><h3>The University of Texas at Dallas</h3><p class="org">B.S., Information Technology and Systems</p></div><p>3.73 GPA. Academic Excellence Scholar on a four-year full-tuition scholarship, and Dean's List.</p><p class="when">2023</p></article>
     <div class="kit">
-      <div><h3>AI and machine learning</h3><p>LLM agents, retrieval and GraphRAG, evaluation, prompt caching and model routing, XGBoost, neural networks</p></div>
+      <div><h3>AI and machine learning</h3><p>Agentic workflows, multi-agent orchestration, RAG and GraphRAG, LLM evals, model routing, prompt caching, XGBoost, neural networks</p></div>
       <div><h3>Data and cloud</h3><p>Python, SQL, AWS, Terraform, Power BI, Tableau</p></div>
       <div><h3>Business</h3><p>Enterprise SaaS, human-centered design, working between vendors, IT and leadership</p></div>
     </div>
@@ -304,8 +411,8 @@ document.querySelector('.reel img').src = STILL;
 
 <footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Hiring for AI?</h2>
-    <p>I'm looking for roles from 2027 where business sense matters as much as the model.</p>
+    <h2>Let's talk</h2>
+    <p>Always happy to talk AI or running.</p>
     <div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div>
     <div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div>
   </div>
@@ -314,21 +421,11 @@ document.querySelector('.reel img').src = STILL;
 <script>
 {
   const $ = id => document.getElementById(id);
-  const word = $('word'), vid = $('vid'), hint = $('hint'), bg = $('bg');
+  const word = $('word'), vid = $('vid'), hint = $('hint');
   const A = word.querySelector('.a'), S = word.querySelector('.s'), I = word.querySelector('.i');
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(hover: none)').matches;
   if (touch) hint.textContent = 'Tap here to play the video';
-
-  /* flowing white strokes behind the hero */
-  const g = $('lines');
-  for (let k = 0; k < 15; k++) {
-    const x = -260 + k * 118, p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', `M${x} 1010 C ${x + 160} 760, ${x + 40} 520, ${x + 330} 300 S ${x + 520} 40, ${x + 700} -60`);
-    p.setAttribute('stroke-width', 1.2 + (k % 4) * 0.9); p.setAttribute('opacity', 0.55 + (k % 3) * 0.15);
-    g.appendChild(p);
-  }
-  if (!RM) bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1400, delay: 200, fill: 'forwards', easing: 'ease-out' }); else bg.style.opacity = 1;
 
   /* measure the A and size the window; on phones the window fills the row between S and I */
   let open = false;
