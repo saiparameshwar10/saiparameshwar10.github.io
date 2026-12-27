@@ -50,7 +50,7 @@
 </div></div></section>
 </main>
 <footer id="contact"><section><div class="in"><div class="g end-c"><div><h2>Let's talk</h2><p>Always happy to talk AI or running.</p></div><div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></section></footer>
-<script src="/assets/site.js?v=2"></script>
+<script src="/assets/site.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -99,29 +99,39 @@ const $=id=>document.getElementById(id);
     } catch {}
   }, 2500);
 
-  /* on someone's first visit the window opens by itself, plays the clip once and closes */
+  /* the window opens by itself, plays the clip once and closes: on someone's first visit, and whenever they click the name in the menu */
   const SEEN = 'name-video-seen', wait = ms => new Promise(done => setTimeout(done, ms));
-  let mine = true;                                           /* false once the visitor opens or closes the window */
-  async function hello() {
-    try { if (localStorage.getItem(SEEN)) return; } catch {}
-    if (RM || location.hash) return;
+  const recall = (store, key) => { try { return window[store].getItem(key); } catch {} };
+  let turn = 0;                                              /* goes up when the visitor opens or closes the window, which ends the show */
+  async function show(delay) {
+    const me = ++turn;
     const ready = new Promise(done => vid.readyState > 2 ? done() : vid.addEventListener('canplay', done, { once: true }));
-    await Promise.all([wait(700), document.fonts.ready, Promise.race([ready, wait(3000)])]);
+    await Promise.all([wait(delay), document.fonts.ready, Promise.race([ready, wait(3000)])]);
     if (document.hidden) await new Promise(done => document.addEventListener('visibilitychange', done, { once: true }));
-    if (!mine) return;
+    if (me !== turn) return;
     try { localStorage.setItem(SEEN, '1'); } catch {}
-    set(true);
+    if (open) vid.currentTime = 0; else set(true);
     await wait(4000);
-    if (mine) set(false);
+    if (me === turn) set(false);
   }
+  document.querySelector('.mark').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    history.replaceState(null, '', '/');
+    scrollTo({ top: 0, behavior: RM ? 'instant' : 'smooth' });
+    show(scrollY > 100 ? 600 : 0);
+  });
+  const asked = recall('sessionStorage', 'play-name-video');   /* set by the name in the menu on the other pages */
+  if (asked) sessionStorage.removeItem('play-name-video');
 
   document.fonts.ready.then(size);
-  size(); hello();
-  word.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { mine = false; set(true); } });
+  size();
+  if (asked || (!recall('localStorage', SEEN) && !RM && !location.hash)) show(700);
+  word.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { turn++; set(true); } });
   word.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
-  word.addEventListener('click', e => { if (touch || e.pointerType !== 'mouse') { mine = false; set(!open); } });
-  word.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mine = false; set(!open); } });
-  document.addEventListener('pointerdown', e => { if (open && e.pointerType !== 'mouse' && !word.contains(e.target)) { mine = false; set(false); } });
+  word.addEventListener('click', e => { if (touch || e.pointerType !== 'mouse') { turn++; set(!open); } });
+  word.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn++; set(!open); } });
+  document.addEventListener('pointerdown', e => { if (open && e.pointerType !== 'mouse' && !word.contains(e.target)) { turn++; set(false); } });
   addEventListener('resize', size);
 }
 </script>

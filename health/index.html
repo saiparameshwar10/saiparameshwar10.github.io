@@ -10,7 +10,7 @@
 <script>if(/^#(trends|graph)$/.test(location.hash))location.replace('trends/index.html'+location.hash)</script></head><body>
 <!-- Made by the health dashboard on Sai's Mac. Edit it there: changes made here are overwritten. -->
 <div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
-<header class="bar g"><a class="mark" href="/">Sai Parameshwar</a><nav class="tabs" aria-label="Health pages"><a href="#today">Today</a><a href="#recovery">Recovery</a><a href="#running">Running</a><a href="trends/index.html#trends">Trends</a><a href="trends/index.html#graph">Graph</a></nav></header>
+<header class="bar g"><a class="mark" href="/" onclick="try{sessionStorage.setItem('play-name-video','1')}catch{}">Sai Parameshwar</a><nav class="tabs" aria-label="Health pages"><a href="#today">Today</a><a href="#recovery">Recovery</a><a href="#running">Running</a><a href="trends/index.html#trends">Trends</a><a href="trends/index.html#graph">Graph</a></nav></header>
 <div class="app"><div id="warn" hidden></div><span id="dot" hidden></span>
 <main id="top"><div class="mz tz"><header class="top"><div><p class="d" id="date"></p><h1><span id="rh" style="color:inherit"></span><br><span id="th"></span></h1></div>
 <div class="r"><p class="sync" id="sync"></p></div></header>
