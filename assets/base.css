@@ -1,28 +1,28 @@
-/* Every page: smoky glass over a mountain at dusk. Type is Geist. */
-:root{color-scheme:dark;--ink:#fff;--soft:rgba(255,255,255,.8);--line:rgba(255,255,255,.16);--navy:#26305c;
---g:#6fe3a4;--g2:#b9f6d4;--gold:#ffb057;--rose:#ff8fa3;--violet:#b3a8ff;--track:rgba(255,255,255,.17);--fill:rgba(27,33,66,.52);
+/* Every page: smoky glass over a mountain forest. Type is Geist. */
+:root{color-scheme:dark;--ink:#fff;--soft:rgba(255,255,255,.8);--line:rgba(255,255,255,.16);--navy:#17392d;
+--g:#6fe3a4;--g2:#b9f6d4;--gold:#ffb057;--rose:#ff8fa3;--violet:#b3a8ff;--track:rgba(255,255,255,.17);--fill:rgba(14,42,33,.52);
 --fs:min(28vh,15vw);--ease:cubic-bezier(.33,1,.68,1);--px:50%;--py:50%;--gap18:18px}
 *{box-sizing:border-box;min-width:0}
-html{background:#36447c;scroll-behavior:smooth;scroll-padding-top:96px}
+html{background:#3f6f6a;scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;color:var(--ink);font:400 16px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit}button{font:inherit;color:inherit}img{max-width:100%}
 p,dd{text-wrap:pretty}[hidden]{display:none!important}
 :focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:8px}
 
 /* the scene: one fixed picture behind every page, a little darker once you scroll into the reading */
-.scene{position:fixed;inset:0 0 auto;height:100lvh;z-index:-1;overflow:hidden;background:#36447c}
+.scene{position:fixed;inset:0 0 auto;height:100lvh;z-index:-1;overflow:hidden;background:#3f6f6a}
 .scene img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%}
-.scene:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(22,28,62,.42),rgba(22,28,62,.06) 45%,rgba(16,22,54,.22))}
-.scene:after{content:"";position:absolute;inset:0;z-index:1;background:rgba(24,31,72,.4);opacity:0;transition:opacity .6s}
+.scene:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,30,38,.42),rgba(8,30,38,.06) 45%,rgba(5,26,18,.22))}
+.scene:after{content:"";position:absolute;inset:0;z-index:1;background:rgba(8,34,28,.4);opacity:0;transition:opacity .6s}
 .deep .scene:after{opacity:1}
 .scene svg{display:none;position:absolute;left:0;right:0;bottom:0;width:100%;height:max(44vh,260px)}
 .to-main{position:absolute;left:16px;top:-80px;z-index:9;background:#fff;color:var(--navy);padding:12px 20px;border-radius:24px}.to-main:focus{top:12px}
 [data-v=austin] .scene img{height:178%}[data-v=austin] .scene svg{display:block}
 
 /* glass: blurred fill, a light top, and a rim that catches light at two corners */
-.g{position:relative;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%),var(--fill);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px rgba(10,14,40,.24)}
+.g{position:relative;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%),var(--fill);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px rgba(4,20,14,.24)}
 .g:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.14) 28%,rgba(255,255,255,.1) 68%,rgba(255,255,255,.42));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* follow the visitor's settings */
-@media(prefers-contrast:more){:root{--soft:#fff;--line:rgba(255,255,255,.5);--fill:rgba(20,26,58,.88)}}
-@media(prefers-reduced-transparency:reduce){.g{background:#28315a;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--soft:#fff;--line:rgba(255,255,255,.5);--fill:rgba(8,30,22,.88)}}
+@media(prefers-reduced-transparency:reduce){.g{background:#1a3a30;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene:after,.g{transition:none!important}}
