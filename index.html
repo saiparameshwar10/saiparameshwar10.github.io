@@ -9,9 +9,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%232f7d57'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
+<link rel="preload" as="image" href="/assets/name-tall.jpg" media="(max-aspect-ratio:9/10)" fetchpriority="high"><link rel="preload" as="image" href="/assets/name-wide.jpg" media="not all and (max-aspect-ratio:9/10)" fetchpriority="high">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/base.css?v=6">
 <link rel="stylesheet" href="/assets/glass.css?v=15">
+<style>
+/* what the name needs on the first paint: its three letters, and a tiny blurred first frame for the window */
+@font-face{font-family:"Sai Word";font-weight:200;src:url(data:font/woff2;base64,d09GMgABAAAAAAO0AA8AAAAABuwAAANZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgRQcKAZgP1NUQVREAEwRCAqCKIIGCwwAATYCJAMUBCAFhD4HIBu7BcgEHvj3yj83udkCygqehaZgunJmCuHL+utv/8yZrfwA5OevqffFzq9xwFO5/+/6bU23KAuKCsLWeWIDT3QCsqW1nWh7MR8DD5VyBNAf4ygICWp4D/QlgjRkTp6tmrG1i8w2Qjea9a10m+HsCCGH67+NotZ6s4PeqeJLJQq9EVGFgFG5NKJQWYH1i/Wb9TulhoSt92X4ajzZ06vs7FVLqtL/Taieh/HDDwWGnsEeqIxzKLlIyeBvtDZlszIFKI4Pi1lEiTScrqMoVrn4uKR2w16ZbeMCOlXqd/8/Iy0yQ3josPu2OEOVazyq0/cUBFIUhoeUT2ZBY5PzaCebnUab8EMwHHn6kPCnGiIkiI/kBs4yBXU+GUPiqCQBHFm3VUEnk0Kq4Bh5m/XRumCdt86tozmlAmFZDEpBq0X7wmNA5TowrwxVPP9KpJSytyoj+2mD5NwBWv+ZQa2BM1qCm/u19mvua+9fPX3AtH5aP2lsdrvt+Uddrn5benrEqktuu9vtFqt6evptcbk8c4653X03P2HlRVeNy+Vi5ZMnAdcGXPvG+/by27122u6vtw1ff3+97f56RqlXM+TV2PI3qeVvjEHjtm1g9rWoa+QNKp2fltsisqP9Yu1zojLjq70iMsJ9AmeFTx9ROtQIDc2Ni4+zN0YVlbamJtYFZg8OLa0JT6ueWZ7uP7TKxzZkzsi2pKDiyNT0ye3hAPyIAMSdu2visltmD0r5rbeqfgnw6WxDFcCnXwefthKs8D5esh/ggcKjUR93W585VsJ/s/t4zeh3PtGU6QQoCxjFD8xW5pHE34/zuMZCBjML7YEQnNXPyt71cIOyj44fEn1zTqDzNacwkJecShyn5mU/pzGWrZwHOm3sQOKIs8U+3iDGjWQ4Izk/+tMX/F+L71bSSTsGHRTixKCNZmrJZSFOTAxsNNNIE04mU0+J3+ikCwdJhCurk2Xr6aBBxTtwrkBqjQ7qCaMTk0L+bMuhVoeujux5EwfN/FedSMJIIIKI1DUZO5VkY5toLVQp08PzaMPAHOleh2wAyUWYtUadKCKIIoZb1RTVD6xQWI5JJy0UalU0k3m4EKCWgy0PwCjaSHNv6TzmEkYt7tFw5kMmWEFbfx8gHUsI/DVgu846QBQOAAAA)}
+.word{font-family:"Sai Word",Geist,"Helvetica Neue",Arial,sans-serif}
+.win{background:#a8546a url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADQAwCdASoUAAsAPpE4l0eloyIhMAgAsBIJaACsABh1UlbQWTLD6ggA/vpsDeoNVFxbjUzRwO3sND3toBLBBZfILh693U4h4IMeBE1fnIxNPRP13K3heiptK8QQUr4zdQYG/g8zfHK3y3Duj/QFDDrlkvyP2B0dR0BWuzggBbUzgw0xhJrYCf5SxnrzHrWioOIYAAAA) 50% 45%/cover}
+@media(max-aspect-ratio:9/10){.win{background-image:url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASoUABQAPpE+mkkloyKhKAqosBIJQBhQAYthfZzAioyBoi9a6Z9mHlGzOAAA/vpofL/E37A4WvUlPCCQgy6w/PSR6Izhj/mccLHHHLIH870r+gXtR3Ateea/AFVkdDaLJvqPjyhMsXv8P94Se7WtDgSmhT6YMZdbGb9A/zeZrfS9q2xu/d8ilFwPSkX31f6vYqPnG3M39QH4GI4fJCkXl4z6mtqLgQPQ+iiqAMusAqARaBkL0KAAAA==);background-position:50% 37%}}
+.word.now,.word.now *{transition:none!important}
+</style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -24,7 +33,102 @@
 <div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
 <nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai<span class="ln">&nbsp;Parameshwar</span></a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/#work">Projects</a></li><li><a href="/marathons/">Marathons</a></li><li><a href="/health/">Health</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
 <main id="main">
-<header class="hero" id="top"><div class="stage"><h1 class="word" id="word" tabindex="0" role="button" aria-expanded="false" aria-label="Sai. Open the window."><span class="s" aria-hidden="true">S</span><span class="mid" aria-hidden="true"><span class="win"><img alt=""><video id="vid" muted playsinline preload="auto"></video></span><span class="a">A</span></span><span class="i" aria-hidden="true">I</span></h1></div></header>
+<header class="hero" id="top"><div class="stage"><h1 class="word" id="word" tabindex="0" role="button" aria-expanded="false" aria-label="Sai. Open the window."><span class="s" aria-hidden="true">S</span><span class="mid" aria-hidden="true"><span class="win"><picture><source media="(max-aspect-ratio:9/10)" srcset="/assets/name-tall.jpg"><img src="/assets/name-wide.jpg" alt=""></picture><video id="vid" muted playsinline preload="auto"></video></span><span class="a">A</span></span><span class="i" aria-hidden="true">I</span></h1></div></header>
+<script>
+{
+const $=id=>document.getElementById(id);
+  const word = $('word'), vid = $('vid');
+  const A = word.querySelector('.a'), S = word.querySelector('.s'), I = word.querySelector('.i');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+
+  /* measure the A and size the window; on phones the window fills the row between S and I */
+  let open = false;
+  function size() {
+    const fs = parseFloat(getComputedStyle(word).fontSize);
+    const aw = A.offsetWidth / fs;                             /* not the drawn width: the A is shrunk while the window is open */
+    let W = 3.3, gap = .12;
+    if (innerWidth <= 720) {
+      gap = .08;
+      const sides = (S.getBoundingClientRect().width + I.getBoundingClientRect().width) / fs;
+      W = Math.max(1.4, (innerWidth - 40) / fs - sides - gap * 2);
+    }
+    word.style.setProperty('--aw', `${aw}em`);
+    word.style.setProperty('--W', `${W}em`);
+    word.style.setProperty('--gap', `${gap}em`);
+  }
+  function set(on) {
+    if (on === open) return;
+    open = on; word.classList.toggle('open', on); word.setAttribute('aria-expanded', on);
+    if (on) { if (vid.currentTime) vid.currentTime = 0; vid.play().catch(() => {}); rescue(); }
+  }
+
+  /* the video in the window */
+  const TALL = matchMedia('(max-aspect-ratio:9/10)').matches, FILM = TALL ? '/assets/name-tall.mp4' : '/assets/name-wide.mp4';
+  const root = document.documentElement, LOOP = .5;          /* the clip's last half second dissolves into its first */
+  root.style.setProperty('--py', TALL ? '37%' : '45%');
+  vid.addEventListener('playing', () => vid.classList.add('on'));
+  vid.addEventListener('ended', () => { vid.currentTime = LOOP; vid.play().catch(() => {}); });
+  vid.src = FILM;
+  /* Chrome can sit on a dead connection to the site for minutes. Asking without credentials uses a fresh one. */
+  let asking = false;
+  function rescue() {
+    if (asking) return;
+    asking = true;
+    setTimeout(async () => {
+      if (vid.readyState > 1 || vid.buffered.length) return;
+      try {
+        const res = await fetch(FILM, { credentials: 'omit' });
+        if (!res.ok) return;
+        const url = URL.createObjectURL(await res.blob());
+        if (vid.readyState < 2) { vid.src = url; if (open) vid.play().catch(() => {}); }
+      } catch {}
+    }, 2500);
+  }
+
+  /* the window opens by itself, plays the clip once and closes: on someone's first visit, and whenever they click the name in the menu */
+  const SEEN = 'name-video-seen', wait = ms => new Promise(done => setTimeout(done, ms));
+  const recall = (store, key) => { try { return window[store].getItem(key); } catch {} };
+  let turn = 0;                                              /* goes up when the visitor opens or closes the window, which ends the show */
+  async function show() {
+    const me = ++turn;
+    if (document.hidden) await new Promise(done => document.addEventListener('visibilitychange', done, { once: true }));
+    if (me !== turn) return;
+    /* open at once over the still, and start counting when the video really moves. If it never does (Low Power Mode, a dead connection), the still shows for a moment and the window closes. */
+    const moving = new Promise(done => vid.addEventListener('playing', () => done(true), { once: true }));
+    if (open) { vid.currentTime = 0; vid.play().catch(() => {}); } else set(true);
+    const blocked = vid.play().then(() => moving, e => e.name === 'NotAllowedError' ? wait(2500) : moving);
+    await Promise.race([blocked, wait(8000)]);
+    try { localStorage.setItem(SEEN, '1'); } catch {}
+    if (me !== turn) return;
+    if (!vid.paused) await Promise.race([new Promise(done => vid.addEventListener('ended', done, { once: true })), wait(7000)]);
+    if (me === turn) set(false);
+  }
+  document.querySelector('.mark').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    history.replaceState(null, '', '/');
+    scrollTo({ top: 0, behavior: RM ? 'instant' : 'smooth' });
+    show();
+  });
+  const asked = recall('sessionStorage', 'play-name-video');   /* set by the name in the menu on the other pages */
+  if (asked) sessionStorage.removeItem('play-name-video');
+
+  size();
+  document.fonts.load('200 100px "Sai Word"', 'SAI').then(size, () => {});
+  if (asked || (!recall('localStorage', SEEN) && !RM && !location.hash)) {
+    word.classList.add('now');                               /* already open on the first paint */
+    show();
+    setTimeout(() => word.classList.remove('now'), 300);
+  }
+  word.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { turn++; set(true); } });
+  word.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+  word.addEventListener('click', e => { if (touch || e.pointerType !== 'mouse') { turn++; set(!open); } });
+  word.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn++; set(!open); } });
+  document.addEventListener('pointerdown', e => { if (open && e.pointerType !== 'mouse' && !word.contains(e.target)) { turn++; set(false); } });
+  addEventListener('resize', size);
+}
+</script>
 
 <section id="about" aria-label="About"><div class="in grid">
 <figure class="g me s4"><img src="headshot.jpg" width="900" height="900" alt="Sai Parameshwar in a navy suit and burgundy tie, smiling"></figure>
@@ -51,90 +155,6 @@
 </main>
 <footer id="contact"><section><div class="in"><div class="g end-c"><div><h2>Let's talk</h2><p>Always happy to talk AI or running.</p></div><div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></section></footer>
 <script src="/assets/site.js?v=3"></script>
-<script>
-{
-const $=id=>document.getElementById(id);
-  const word = $('word'), vid = $('vid');
-  const A = word.querySelector('.a'), S = word.querySelector('.s'), I = word.querySelector('.i');
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const touch = matchMedia('(hover: none)').matches;
-
-  /* measure the A and size the window; on phones the window fills the row between S and I */
-  let open = false;
-  function size() {
-    const fs = parseFloat(getComputedStyle(word).fontSize);
-    const aw = A.getBoundingClientRect().width / fs;
-    let W = 3.3, gap = .12;
-    if (innerWidth <= 720) {
-      gap = .08;
-      const sides = (S.getBoundingClientRect().width + I.getBoundingClientRect().width) / fs;
-      W = Math.max(1.4, (innerWidth - 40) / fs - sides - gap * 2);
-    }
-    word.style.setProperty('--aw', `${aw}em`);
-    word.style.setProperty('--W', `${W}em`);
-    word.style.setProperty('--gap', `${gap}em`);
-  }
-  function set(on) {
-    if (on === open) return;
-    open = on; word.classList.toggle('open', on); word.setAttribute('aria-expanded', on);
-    if (on) { vid.currentTime = 0; vid.play().catch(() => {}); }
-  }
-
-  /* the video in the window */
-  const TALL = innerWidth / innerHeight < .9, FILM = TALL ? '/intro-tall.mp4' : '/intro-wide.mp4';
-  const root = document.documentElement, LOOP = .5;          /* the clip's last half second dissolves into its first */
-  root.style.setProperty('--py', TALL ? '37%' : '45%');
-  word.querySelector('.win img').src = TALL ? '/assets/intro-tall.jpg' : '/assets/intro-wide.jpg';
-  vid.addEventListener('playing', () => vid.classList.add('on'));
-  vid.addEventListener('ended', () => { vid.currentTime = LOOP; vid.play().catch(() => {}); });
-  vid.src = FILM;
-  /* Chrome can sit on a dead connection to the site for minutes. Asking without credentials uses a fresh one. */
-  setTimeout(async () => {
-    if (vid.readyState > 1) return;
-    try {
-      const res = await fetch(FILM, { credentials: 'omit' });
-      if (!res.ok) return;
-      const url = URL.createObjectURL(await res.blob());
-      if (vid.readyState < 2) { vid.src = url; if (open) vid.play().catch(() => {}); }
-    } catch {}
-  }, 2500);
-
-  /* the window opens by itself, plays the clip once and closes: on someone's first visit, and whenever they click the name in the menu */
-  const SEEN = 'name-video-seen', wait = ms => new Promise(done => setTimeout(done, ms));
-  const recall = (store, key) => { try { return window[store].getItem(key); } catch {} };
-  let turn = 0;                                              /* goes up when the visitor opens or closes the window, which ends the show */
-  async function show(delay) {
-    const me = ++turn;
-    const ready = new Promise(done => vid.readyState > 2 ? done() : vid.addEventListener('canplay', done, { once: true }));
-    await Promise.all([wait(delay), document.fonts.ready, Promise.race([ready, wait(3000)])]);
-    if (document.hidden) await new Promise(done => document.addEventListener('visibilitychange', done, { once: true }));
-    if (me !== turn) return;
-    try { localStorage.setItem(SEEN, '1'); } catch {}
-    if (open) vid.currentTime = 0; else set(true);
-    await wait(4000);
-    if (me === turn) set(false);
-  }
-  document.querySelector('.mark').addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    history.replaceState(null, '', '/');
-    scrollTo({ top: 0, behavior: RM ? 'instant' : 'smooth' });
-    show(scrollY > 100 ? 600 : 0);
-  });
-  const asked = recall('sessionStorage', 'play-name-video');   /* set by the name in the menu on the other pages */
-  if (asked) sessionStorage.removeItem('play-name-video');
-
-  document.fonts.ready.then(size);
-  size();
-  if (asked || (!recall('localStorage', SEEN) && !RM && !location.hash)) show(700);
-  word.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { turn++; set(true); } });
-  word.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
-  word.addEventListener('click', e => { if (touch || e.pointerType !== 'mouse') { turn++; set(!open); } });
-  word.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn++; set(!open); } });
-  document.addEventListener('pointerdown', e => { if (open && e.pointerType !== 'mouse' && !word.contains(e.target)) { turn++; set(false); } });
-  addEventListener('resize', size);
-}
-</script>
 <script>
 /* the projects page is the source for the Projects section: bring over the cards marked data-home, minus any dates */
 fetch('/projects/').then(r => r.ok ? r.text() : '').then(html => {
