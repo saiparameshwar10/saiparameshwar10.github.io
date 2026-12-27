@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Talent Search Copilot | Sai Parameshwar</title>
-<meta name="description" content="A tool that helps recruiters match candidates to jobs and shows the reason behind every match. One resume, one job, and the 9 skills a keyword search missed.">
+<meta name="description" content="Talent Search Copilot helps recruiters find qualified people a keyword search skips, and shows the reason behind every match.">
 <link rel="canonical" href="https://www.saiparameshwar.online/projects/talent-search-copilot/">
 <meta property="og:title" content="Talent Search Copilot">
-<meta property="og:description" content="A tool that helps recruiters match candidates to jobs and shows the reason behind every match. One resume, one job, and the 9 skills a keyword search missed.">
+<meta property="og:description" content="Talent Search Copilot helps recruiters find qualified people a keyword search skips, and shows the reason behind every match.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.saiparameshwar.online/projects/talent-search-copilot/">
 <meta property="og:image" content="https://www.saiparameshwar.online/projects/talent-search-copilot/share-match.jpg">
@@ -27,8 +27,8 @@
 
 <div class="wrap top">
   <h1>Talent Search Copilot</h1>
-  <p class="lede">A tool that helps recruiters match candidates to jobs, and shows the reason behind every match.</p>
-  <p class="meta">Team project, fall 2026</p>
+  <p class="lede">Helps recruiters find the qualified people a keyword search skips, and shows the reason behind every match.</p>
+  <p class="meta">Working prototype, 2026</p>
 </div>
 <div class="wrap story">
   <figure class="fig">
@@ -36,15 +36,15 @@
     <figcaption>Output from our test run. Select the image to see it full size.</figcaption>
   </figure>
   <div class="text">
-    <section><h2>One resume, one job</h2>
-      <p>The job has 18 must-have skills. The candidate is a software engineer with three years of experience. Should a recruiter call them?</p>
-      <p>I supported HR systems for 30,000+ people before grad school, and a lot rides on how software answers that question.</p></section>
-    <section><h2>What a keyword search sees</h2>
-      <p>Five matches: Docker, AWS, Azure, Python and Bash. That's 28% of what the job needs, so this resume probably lands near the bottom of the pile.</p></section>
-    <section><h2>What it misses</h2>
-      <p>Nine more skills are close to something already on the resume. Docker alone sits near Kubernetes, CloudFormation, Ansible and GitHub, because people use them in the same jobs. Give those partial credit and coverage goes to 55%.</p></section>
-    <section><h2>What's really missing</h2>
-      <p>Jira, Active Directory, Terraform and Jenkins. The graph found nothing on the resume close to them. The recruiter now has four specific things to ask about, and the candidate knows what to learn.</p></section>
+    <section><h2>The problem</h2>
+      <p>Most hiring searches look for exact words. If a job asks for Kubernetes and a resume says Docker, that person can get skipped, even though people use the two together all the time.</p>
+      <p>Candidates miss out on jobs they could do, and recruiters never find out who they missed. A recruiter who hires across many fields can't be expected to know how every skill relates. I supported HR systems for 30,000+ people, so this is a problem I care about fixing.</p></section>
+    <section><h2>How it helps recruiters</h2>
+      <p>Give it a resume and it compares the person to a role, including skills that are close to what the job asks for. Every match comes with a reason you can check, so you can explain a decision to a hiring manager or a candidate. It also lists what's missing, which gives you a head start on interview questions.</p></section>
+    <section><h2>How it helps candidates</h2>
+      <p>People get credit for what they know, even when they use different words for it. When they fall short, the tool names the skills that would help most, so a "no" comes with a next step.</p></section>
+    <section><h2>What that looks like</h2>
+      <p>The picture shows one resume against a job with 18 must-have skills. Exact words found 5. The tool found 9 more that were closely related, and flagged 4 with no match: Jira, Active Directory, Terraform and Jenkins. Those 4 are what a recruiter would ask about first.</p></section>
   </div>
 </div>
 <section class="band"><div class="wrap">
@@ -65,9 +65,9 @@
       </ol>
 </div>
 <div class="wrap end">
-  <section><h2>So, should they call?</h2><p>For this role, the tool said it was a weak match. The overall fit was 0.60, which sounds decent until you see it ranked below everyone already in that job. Learning Terraform, Active Directory and Jenkins would lift it to 0.66. The recruiter still makes the call, but now they can see why.</p></section>
-  <section><h2>Where it falls short</h2><p>It only knows skills that O*NET lists. The resume also had GitHub Actions, which got no match and may have cost it credit toward Jenkins.</p><p>The O*NET data is real, but the 20 companies and 3,000 employees were simulated, so this shows how the method behaves, not whether it predicts good hires. Testing on simulated people would be circular, because they were generated from the same data the scorer uses. The next step is real hiring outcomes, with a person making every decision.</p></section>
-  <section><h2>How we built it</h2><p>We were a team of five. We framed the problem, built the graph and the scoring engine, and put the agent on top.</p><p class="fine">Python, NetworkX, Claude Sonnet and Haiku. Uses O*NET 31.0 data from USDOL/ETA under CC BY 4.0, modified. USDOL/ETA has not approved or endorsed this work.</p></section>
+  <section><h2>It can say no</h2><p>In that example, the tool called the candidate a weak match. The overall fit was 0.60, which sounds decent until you see it ranked below everyone already in that job. Learning Terraform, Active Directory and Jenkins would lift it to 0.66. The recruiter makes the decision, with the reasons in front of them.</p></section>
+  <section><h2>Where it stands today</h2><p>It's a prototype. The skills data is real, but the 20 companies and 3,000 employees we tested with were simulated, so we can't say yet whether it picks better hires. That takes real hiring outcomes, and it's the next step.</p><p>It also only knows skills that O*NET lists. The example resume had GitHub Actions, which got no match and may have cost it credit toward Jenkins.</p></section>
+  <section><h2>What it's built with</h2><p>Built by a team of five with Python, NetworkX, Claude Sonnet and Haiku.</p><p class="fine">Uses O*NET 31.0 data from USDOL/ETA under CC BY 4.0, modified. USDOL/ETA has not approved or endorsed this work.</p></section>
 </div>
 </main>
 <footer class="contact"><div class="wrap">
