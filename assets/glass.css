@@ -90,6 +90,10 @@ a.g{transition:transform .35s var(--ease)}a.g:hover{transform:translateY(-3px)}a
 /* marathons */
 a.race{display:flex;flex-direction:column;min-height:430px;overflow:hidden;text-decoration:none}.race h2{font-size:clamp(28px,3vw,38px);text-shadow:none;margin-top:18px}.race .n{font-size:clamp(64px,8vw,104px);margin-top:auto;padding-top:32px;position:relative}.race .n small{display:block;margin:10px 0 0;font-size:16px;color:#fff}
 .race .mini{position:absolute;left:0;right:0;bottom:0;height:52%;width:100%;opacity:.72;border-radius:0 0 28px 28px}.race>*:not(.mini){position:relative}
+/* Dallas: the route line sits between the title and the time, with the lake loop up beside the title */
+.race>.route{position:absolute;right:28px;top:76px;width:min(310px,64%);height:auto}
+@media(min-width:861px){a.race{min-height:500px}}
+@media(max-width:620px){.race>.route{right:22px;top:66px;width:min(232px,64%)}}
 /* austin */
 .ahero{min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding-bottom:36px}.ahero h1{margin-top:12px}.ahero h1 span{color:rgba(255,255,255,.76)}
 .cd{display:flex;align-items:flex-end;gap:16px;margin-top:28px}.cd b{font-weight:200;font-size:clamp(96px,15vw,190px);line-height:.8;letter-spacing:-.07em}.cd span{font-size:18px;max-width:10.5em;line-height:1.3}
