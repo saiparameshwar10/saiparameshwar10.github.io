@@ -36,16 +36,7 @@ h3{font-weight:500;font-size:20px;line-height:1.25;letter-spacing:-.015em}
 .word.open .s{transform:translateX(calc(-1*(var(--side) + var(--gap))))}.word.open .i{transform:translateX(calc(var(--side) + var(--gap)))}
 .word.open .a{opacity:0;transform:scale(.5);transition:opacity .3s ease,transform 1s var(--ease)}
 .word.open .win{opacity:1;clip-path:inset(0 round 999px);transition:clip-path 1s var(--ease),opacity .3s ease}.word.open .win :is(video,img){transform:none}
-
-/* opening */
-.intro{display:none;position:fixed;inset:0;z-index:20;background:#a8546a}.playing .intro{display:block}
-.reel{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
-.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--fx,50%) 50%}
-.reel video,.win video{opacity:0}.reel video.on,.win video.on{opacity:1}
-.skip{position:absolute;right:20px;bottom:max(24px,env(safe-area-inset-bottom));padding:12px 22px;border-radius:24px;opacity:0;font-weight:500}.skippable .skip{opacity:1}.landing .skip{opacity:0}
-.playing,.playing body{overflow:hidden}.nav{transition:opacity .8s ease,transform .8s var(--ease)}
-.playing:not(.landing) .nav{opacity:0;transform:translateY(10px)}
-.playing .word,.playing .word *{transition:none!important}.skipped :is(.nav,.word,.word *){transition:none!important}
+.win video{opacity:0}.win video.on{opacity:1}
 
 /* about */
 .me{padding:10px}.me img{display:block;width:100%;height:100%;object-fit:cover;border-radius:19px;aspect-ratio:1}
