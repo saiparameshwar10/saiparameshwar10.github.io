@@ -20,6 +20,7 @@ button,input,summary{font:400 15px/20px Geist,"Helvetica Neue",Arial,sans-serif;
 :focus-visible{outline:2px solid var(--up);outline-offset:4px;border-radius:6px}.scroll{overflow-x:auto}
 @media(max-width:959px){.wrap{padding:40px 24px 64px}}@media(max-width:599px){.wrap{padding:32px 16px 56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.home{display:none}@media(max-width:640px){.home{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 6px;color:#fff;text-decoration:none;font-size:15px;font-weight:500}.home svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
 </style></head><body>
 <div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
 <div class="wrap">
@@ -89,6 +90,7 @@ section{margin-top:88px;padding-top:0}.st{background:var(--line)}.st i,.wk i{bac
 .nav nav{overflow-x:auto;scrollbar-width:none;border-radius:22px}.nav nav a{flex:none}@media(max-width:640px){.nav h1{display:none}.nav{padding:0 8px!important}.nav nav{width:100%;justify-content:space-between}.nav nav a{padding:0 9px!important}}
 @media(prefers-reduced-transparency:reduce){:is(.hero>div,.vit>div,.act>div,.hab,.two>div,.gl,.sm>div,#rank,.main>div,#p,.gaps>div,details){background:#1a3a30;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+<a class="home mark" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Sai Parameshwar</a>
 <header class="nav g"><h1><a href="/" style="color:inherit">Sai Parameshwar</a></h1><nav aria-label="Health pages"><a href="../index.html#today">Today</a><a href="../index.html#recovery">Recovery</a><a href="../index.html#running">Running</a><a href="#trends">Trends</a><a href="#graph">Graph</a></nav></header>
 
 <main class="view" id="v-trends"><h2 class="vh">Month by month</h2><p class="mut" style="margin-top:16px">The large number is December, through the 25th. Pace is outdoors at 145 to 165 bpm.</p><div class="sm" id="sm"></div><details><summary>See every month</summary><div class="scroll"><table class="mt" id="mt"></table></div></details>

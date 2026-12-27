@@ -110,3 +110,5 @@ a.race{display:flex;flex-direction:column;min-height:430px;overflow:hidden;text-
 .word{--H:1.35em}
 .ev.c{padding:18px 16px}.ring b{font-size:42px}.ev .ring{width:118px}.rows>div{font-size:14px}.say{padding:26px 22px;gap:18px}.say .mut{font-size:16px}.fact dd{font-size:clamp(19px,5.4vw,21px)}.vs .ring{width:132px}.vs .ring b{font-size:42px}.stats>div{padding:0 22px}.pj{grid-template-rows:220px auto}.cd{gap:12px}.day{grid-template-columns:62px minmax(0,1fr) auto;gap:12px}.bars{height:200px}.bx{font-size:11px}.wk{grid-template-columns:1fr 1fr}.wk>div:first-child{grid-column:1}.end-c .out,.end-c .out a{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+@media(max-width:430px){.nav{padding-left:16px}.nav .mark{font-size:14px}.nav ul{gap:0}.nav ul a{padding:0 8px}}
+@media(max-width:385px){.nav .mark{font-size:15px}.mark .ln{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav ul a{padding:0 11px}}

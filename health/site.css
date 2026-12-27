@@ -12,5 +12,6 @@ h1,.foot{text-shadow:0 1px 24px rgba(8,30,22,.45)}.c{border-radius:28px}
 #mb:hover{background-color:rgba(44,92,72,.6)}.mz{min-height:max(690px,calc(100vh - 168px))}
 @media(max-width:1120px){.app{padding-bottom:32px}}
 @media(max-width:640px){.bar .mark{display:none}.bar{padding:0 8px}.tabs{width:100%;justify-content:space-between}.tabs a{padding:0 9px;font-size:14px}.app{padding-top:20px}}
+.home{display:none}@media(max-width:640px){.home{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:6px 16px -10px;color:#fff;text-decoration:none;font-size:15px;font-weight:500}.home svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
 @media(prefers-contrast:more){:root{--soft:#fff;--line:rgba(255,255,255,.5);--glass:rgba(8,30,22,.88)}}
 @media(prefers-reduced-transparency:reduce){.g{background:#1a3a30;-webkit-backdrop-filter:none;backdrop-filter:none}}

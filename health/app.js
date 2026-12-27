@@ -36,11 +36,6 @@ if(T){$('lu').style.left=T[0]/top*100+'%';$('lu').style.width=(T[1]-T[0])/top*10
 $('li').style.width=(L??0)/top*100+'%';$('li').hidden=!L;
 $('lt').textContent=L==null?'Today\'s workouts haven\'t synced.':!T?'The target needs today\'s readiness.':L>T[1]?`${L-T[1]} past the range. You're done for today.`:L>=T[0]?(L?`In range. You can add up to ${T[1]-L}.`:`Keep it to ${T[1]} or less. Rest is fine.`):`Add ${T[0]-L} to ${T[1]-L} more to land in range.`}
 
-// Bedtime
-{const tm=m=>{m=(m+1440)%1440;const h=Math.floor(m/60);return[(h%12||12)+':'+pad(m%60),h<12?'AM':'PM']},wk=$('wk');
-const bed=()=>{const[a,b]=tm(+wk.value-465);$('bt').innerHTML=`${a}<small>${b}</small>`;$('wp').textContent='Up at '+tm(+wk.value).join(' ')};
-try{wk.value=localStorage.wake||510}catch{}wk.oninput=()=>{bed();try{localStorage.wake=wk.value}catch{}};bed()}
-
 // HRV and resting HR, 31 days; the band is the usual range
 const tip=(e,t)=>{const q=$('tip');q.textContent=t;q.style.opacity=1;q.style.left=Math.min(innerWidth-170,e.clientX+12)+'px';q.style.top=e.clientY-38+'px'};
 const S={hrv:['ms','nights','h'],rhr:['bpm','days','r']};
