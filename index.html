@@ -25,7 +25,9 @@
   .intro .skip{bottom:auto;top:calc(100svh - 72px)}
 }}
 </style>
-<script>if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('playing')</script>
+<script>/* the opening plays once per browser */
+{let seen=false;try{seen=localStorage.getItem('opening-seen')}catch{}
+if(!seen&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('playing')}</script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -133,6 +135,7 @@ const $=id=>document.getElementById(id);
     run++; anims.forEach(a => a.cancel()); anims = [];
     film.pause(); intro.style.clipPath = reel.style.cssText = ''; root.classList.remove('playing', 'landing', 'skippable');
   }
+  const saw = () => { try { localStorage.setItem('opening-seen', '1'); } catch {} };   /* later visits go straight to the page */
   async function opening(replay) {
     if (!root.classList.contains('playing') && !replay) return;
     finish(); const me = run;
@@ -145,6 +148,7 @@ const $=id=>document.getElementById(id);
     const started = new Promise(done => film.addEventListener('playing', done, { once: true }));
     await Promise.race([started, film.play().catch(() => {}), wait(LATE)]); if (me !== run) return;
     await wait(HOLD); if (me !== run) return;
+    saw();
 
     /* open the window behind the film, then shrink the film onto it */
     const W = intro.clientWidth, H = intro.clientHeight, a = cover(W, H, pos.full);
@@ -176,6 +180,7 @@ const $=id=>document.getElementById(id);
   /* Leaving early. A click, tap or Escape works at any time. Scrolling, swiping and other keys work from
      halfway through the video, and one that comes sooner is remembered and counts then. */
   function skip() {
+    saw();
     root.classList.add('skipped');
     finish(); set(false);
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('skipped')));

@@ -15,11 +15,13 @@
 <link rel="stylesheet" href="/assets/base.css?v=6">
 <link rel="preload" as="image" href="../intro-tall.jpg">
 <script>
-/* Play the opening on a fresh visit; skip it when someone comes back from a link or prefers less motion.
+/* Play the opening once per browser; skip it when someone comes back from a link or prefers less motion.
    Without JavaScript the class is never added and the finished page shows straight away. */
 {
   const nav = performance.getEntriesByType('navigation')[0];
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && nav?.type !== 'back_forward')
+  let seen = false;
+  try { seen = localStorage.getItem('links-opening-seen'); } catch {}
+  if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches && nav?.type !== 'back_forward')
     document.documentElement.classList.add('intro', 'closed');
 }
 </script>
@@ -114,7 +116,10 @@ li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.
     word.getBoundingClientRect();
     root.classList.remove('measuring');
   }
-  function land() { root.classList.remove('closed', 'intro'); word.style.setProperty('--drop', '0px'); }
+  function land() {
+    try { localStorage.setItem('links-opening-seen', '1'); } catch {}
+    root.classList.remove('closed', 'intro'); word.style.setProperty('--drop', '0px');
+  }
 
   async function start() {
     await Promise.race([document.fonts.load('200 100px Geist', 'SAI').catch(() => {}), wait(1500)]);
