@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model that predicts which GoFundMes raise more | Sai Parameshwar</title>
+<meta name="description" content="A team project on 1,000 medical campaigns: does the photo or the story say more about how much a campaign raises?">
+<link rel="canonical" href="https://www.saiparameshwar.online/projects/gofundme-model/">
+<meta property="og:title" content="Model that predicts which GoFundMes raise more">
+<meta property="og:description" content="A team project on 1,000 medical campaigns: does the photo or the story say more about how much a campaign raises?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.saiparameshwar.online/projects/gofundme-model/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#24506a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%232f7d57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/base.css?v=6">
+<link rel="stylesheet" href="/assets/glass.css?v=14">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zzq87vl5n3");
+</script>
+</head><body>
+<a class="to-main" href="#main">Skip to content</a>
+<div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
+<nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai<span class="ln">&nbsp;Parameshwar</span></a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/#work" aria-current="true">Projects</a></li><li><a href="/marathons/">Marathons</a></li><li><a href="/health/">Health</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
+<main id="main">
+<div class="in top"><h1>Model that predicts which GoFundMes raise more</h1><p class="lede">Does the photo or the story say more about how much a medical campaign raises? We checked 1,000 of them.</p><p class="meta">Team project, UT Austin, fall 2026</p></div>
+<div class="in grid story"><figure class="g c s5 fig"><h2>The basics beat the photo and the story</h2><dl class="hb half"><div><dt>Coin flip</dt><dd>50%</dd><i style="--w:50.0%"></i></div><div><dt>AI photo description</dt><dd>53.5%</dd><i style="--w:53.5%"></i></div><div><dt>Photo labels</dt><dd>55.5%</dd><i style="--w:55.5%"></i></div><div><dt>Story</dt><dd>58%</dd><i style="--w:58.0%"></i></div><div><dt>Story and AI photo description</dt><dd>60%</dd><i style="--w:60.0%"></i></div><div><dt>Story and photo labels</dt><dd>61%</dd><i style="--w:61.0%"></i></div><div><dt>Just the basics</dt><dd>70.5%</dd><i style="--w:70.5%;--k:var(--g)"></i></div></dl><figcaption class="sm">How often each model was right about 200 campaigns it hadn't seen. The basics are goal size, story and title length, number of photos and launch year.</figcaption></figure>
+<div class="s7 text">
+<div class="g c"><h2>The question</h2><p>Half of the campaigns in our sample raised more than $8,187.50 and half raised less. Using only what is known on launch day, can a model tell which half a campaign lands in?</p></div>
+<div class="g c"><h2>What the photo adds</h2><p>Not much that we could measure. Adding photo labels to the story moved accuracy from 58% to 61%, and a gap that size can happen by chance with 200 test campaigns (p = 0.29). For the most part the photo shows what the story already says.</p></div>
+<div class="g c"><h2>What the basics tell you</h2><p>Goal size, length and timing were right 70.5% of the time with no story text at all. Adding the text on top didn't improve on that.</p></div>
+<div class="g c"><h2>What we would tell an organizer</h2><p>Set a realistic goal and itemize it. Name the condition, the treatment and what the money pays for, since words like "treatment" and "transplant" went with campaigns that raised more.</p></div>
+</div></div>
+<section><div class="in"><h2>What the campaigns were about</h2><p class="sub">Share of each group that raised more than the median. We found the groups with topic modeling.</p><div class="grid"><div class="g c s4 ev tp"><h3>Cancer, treatment and surgery</h3><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="var(--g)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="55 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px var(--g))"/></svg><div><b>55<small>%</small></b>beat the median</div></div><p class="sm">545 campaigns</p></div><div class="g c s4 ev tp"><h3>Hospital stays and living costs</h3><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="46 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px #fff)"/></svg><div><b>46<small>%</small></b>beat the median</div></div><p class="sm">407 campaigns</p></div><div class="g c s4 ev tp"><h3>Written in Spanish</h3><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="var(--gold)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="31 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px var(--gold))"/></svg><div><b>31<small>%</small></b>beat the median</div></div><p class="sm">48 campaigns</p></div></div></div></section>
+<section><div class="in"><h2>How it works</h2><ol class="grid how">
+<li class="g c s6"><h3>It starts with a fair sample</h3><p>The public MDCC dataset has about 15,000 GoFundMe campaigns. We kept the medical ones with a story, a goal and a cover photo, then drew 1,000 at random. Every campaign we removed is logged with a reason.</p></li>
+<li class="g c s6"><h3>It turns each photo into words</h3><p>Google Cloud Vision listed what was in the photo. Claude Haiku also wrote a short description, with orders to stick to what is visible and never guess at illnesses, names or emotions.</p></li>
+<li class="g c s6"><h3>It compares like with like</h3><p>Every text model is the same simple word-count model, trained on 800 campaigns and tested on the same 200. We checked the gaps with significance tests, so a lucky point or two does not count as a finding.</p></li>
+<li class="g c s6"><h3>It looks for themes</h3><p>We ran two topic models, LDA and BERTopic. BERTopic scored better on paper but put 95% of campaigns in one group, so we used LDA, which split them into themes someone could act on.</p></li>
+</ol></div></section>
+<section><div class="in grid end">
+<div class="g c s4"><h2>What we would not claim</h2><p>These are patterns, not causes. Spanish-language campaigns raised less, and that may have more to do with who sees them than with how they're written.</p></div>
+<div class="g c s4"><h2>What limits it</h2><p>The dataset blurs photos with faces to protect people, so photos may matter more than we could measure. And with 200 test campaigns, small differences can't be trusted.</p></div>
+<div class="g c s4"><h2>What it's built with</h2><p>Built by a team of five with Python, scikit-learn, BERTopic, Google Cloud Vision and Claude Haiku.</p><p>Data: <a href="https://zenodo.org/records/8287320" target="_blank" rel="noopener">MDCC</a> (Xu, Li and Zhou, 2023).</p></div>
+</div></section>
+</main>
+<footer id="contact"><section><div class="in"><div class="g end-c"><div><h2>Let's talk</h2><p>Always happy to talk AI or running.</p></div><div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></section></footer>
+<script src="/assets/site.js?v=3"></script>
+<script data-goatcounter="https://saiparameshwar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

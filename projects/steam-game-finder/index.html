@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI that finds Steam games you'd like | Sai Parameshwar</title>
+<meta name="description" content="A team project that turns a plain-English request into game picks, using 9,395 Steam reviews and four versions of the same recommender.">
+<link rel="canonical" href="https://www.saiparameshwar.online/projects/steam-game-finder/">
+<meta property="og:title" content="AI that finds Steam games you'd like">
+<meta property="og:description" content="A team project that turns a plain-English request into game picks, using 9,395 Steam reviews and four versions of the same recommender.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.saiparameshwar.online/projects/steam-game-finder/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#24506a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%232f7d57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/base.css?v=6">
+<link rel="stylesheet" href="/assets/glass.css?v=14">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zzq87vl5n3");
+</script>
+</head><body>
+<a class="to-main" href="#main">Skip to content</a>
+<div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
+<nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai<span class="ln">&nbsp;Parameshwar</span></a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/#work" aria-current="true">Projects</a></li><li><a href="/marathons/">Marathons</a></li><li><a href="/health/">Health</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
+<main id="main">
+<div class="in top"><h1>AI that finds Steam games you'd like</h1><p class="lede">Say what you want in plain English, and it finds the games whose reviews match.</p><p class="meta">Team project, UT Austin, fall 2026</p></div>
+<div class="in"><div class="g vs one"><div><h2>"A really immersive world and a strong story"</h2><p>That's part of the request we gave all four versions. It also asked for exploration and challenging combat, and nothing "repetitive or grindy".</p></div></div>
+<div class="mid-h"><h3>One request, four versions</h3><p>Each version adds a step. These are the top three picks out of 250 games.</p></div>
+<div class="grid"><div class="g c s3 ev pk"><h3>Word matching</h3><ol><li>Hollow Knight</li><li>Assassin's Creed Origins</li><li>Rise of the Tomb Raider</li></ol><p class="sm">Counts the words a review shares with the request.</p></div><div class="g c s3 ev pk"><h3>General word meanings</h3><ol><li>Stray</li><li>Hollow Knight</li><li>Red Dead Redemption 2</li></ol><p class="sm">Knows "difficult" is close to "challenging", from everyday English.</p></div><div class="g c s3 ev pk"><h3>Gamer word meanings</h3><ol><li>Hollow Knight</li><li>Stray</li><li>Hades</li></ol><p class="sm">Learned what words mean from our own reviews.</p></div><div class="g c s3 ev pk on"><h3>AI and gamer meanings</h3><ol><li>Rise of the Tomb Raider</li><li>Stray</li><li>Split Fiction</li></ol><p class="sm">Claude works out what to look for and what to avoid first.</p></div></div></div>
+<section><div class="in"><h2>How it works</h2><ol class="grid how">
+<li class="g c s6"><h3>It listens to players</h3><p>We collected 9,395 reviews of 250 popular games from Steam's public review feed, cleaned them, and split them into 36,359 sentences.</p></li>
+<li class="g c s6"><h3>The AI reads the request</h3><p>Claude Haiku turns it into a list of things to seek, things to avoid and things you don't care about, each with an importance. It never sees the list of games and never picks one.</p></li>
+<li class="g c s6"><h3>It finds what reviewers say about each thing</h3><p>For every item on the list, it pulls the sentences that talk about it and scores how positive they are. A game with bad performance can still get credit for a great story.</p></li>
+<li class="g c s6"><h3>Code does the ranking</h3><p>A game gains points when players praise what you want and loses points when they complain about what you want to avoid. The same request can be traced back to the sentences behind it.</p></li>
+</ol></div></section>
+<section><div class="in"><h2>What each step added</h2><div class="grid how">
+<div class="g c s6"><h3>It learned to avoid things</h3><p>Word matching sees "grindy" in the request and goes looking for reviews that say "grindy". In its top three, 9% of reviews talk about repetition. In the AI version's top three, none do.</p></div>
+<div class="g c s6"><h3>It understands "I don't care"</h3><p>Told "I don't care about multiplayer at all", the AI version marked multiplayer as neutral. The other three have no way to tell that apart from asking for it.</p></div>
+<div class="g c s6"><h3>It reads between the lines</h3><p>From "I'm playing on an old laptop and only have about 30 minutes a night", it worked out light hardware needs and short sessions, which the request never says directly.</p></div>
+<div class="g c s6"><h3>Popular isn't the same as right for you</h3><p>Stardew Valley has the best rating of all 250 games. Here is where each version ranked it for this request.</p><dl class="rows"><div><dt>Word matching</dt><dd>153rd</dd></div><div><dt>General word meanings</dt><dd>85th</dd></div><div><dt>Gamer word meanings</dt><dd>78th</dd></div><div><dt>AI and gamer meanings</dt><dd>20th</dd></div></dl></div></div></div></section>
+<section><div class="in grid end">
+<div class="g c s4"><h2>What we can't prove</h2><p>There's no answer key for the right game, so we compared versions by reading the evidence. They disagree a lot: any two top 20 lists share only 7 to 12 games.</p></div>
+<div class="g c s4"><h2>Where it slips</h2><p>Our word meanings put "singleplayer" right next to "multiplayer", so asking for one can pull in reviews about the other. The AI step also failed on two of our extra test requests.</p></div>
+<div class="g c s4"><h2>What it's built with</h2><p>Built by a team of five with Python, spaCy, Gensim and Claude Haiku.</p><p>Reviews from Steam's public API. Not affiliated with Valve.</p></div>
+</div></section>
+</main>
+<footer id="contact"><section><div class="in"><div class="g end-c"><div><h2>Let's talk</h2><p>Always happy to talk AI or running.</p></div><div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></section></footer>
+<script src="/assets/site.js?v=3"></script>
+<script data-goatcounter="https://saiparameshwar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
