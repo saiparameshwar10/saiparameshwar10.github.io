@@ -16,7 +16,7 @@ else if(k=='offline')say('The last sync couldn\'t reach Garmin. It tries again e
 else if(k=='pause')say('Garmin asked for a pause. The next hourly sync tries again.');
 else if(k)say('The last sync stopped with an error. Details are in sync.log.');
 const n=H.problems.reduce((a,p)=>a+p.n,0),stuck=H.problems.reduce((a,p)=>a+p.stuck,0);
-if(n)say(`${and(H.problems.map(p=>`${p.n} ${({hrv:'HRV',summary:'resting HR'})[p.type]??p.type} day${p.n==1?'':'s'}`))} didn't load. ${stuck==n?'Garmin failed five times, so I stopped trying.':'They retry once a day.'}`);
+if(n)say(`${and(H.problems.map(p=>`${p.n} ${({hrv:'HRV',summary:'resting HR',vo2:'VO2 max'})[p.type]??p.type} day${p.n==1?'':'s'}`))} didn't load. ${stuck==n?'Garmin failed five times, so I stopped trying.':'They retry once a day.'}`);
 if(H.site)w.length=0;$('warn').hidden=!w.length;$('warn').append(...w);$('dot').classList.toggle('bad',!!w.length);
 $('sync').textContent=H.sync.ok?`Synced ${local(new Date(H.sync.ok))==local(now)?'':new Date(H.sync.ok).toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '}${clock(new Date(H.sync.ok))}`:''}
 
