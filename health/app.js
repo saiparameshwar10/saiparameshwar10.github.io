@@ -25,7 +25,7 @@ const R=H.ready,sign=(v,u='')=>v?(v>0?'+':'−')+Math.abs(v)+u:'usual',hm=h=>{co
 $('date').textContent=date(H.today??local(now),{weekday:'long',month:'long',day:'numeric'});
 if(R.score==null){$('rb').textContent=R.few==null?'Waiting':'Not enough data';$('rv').textContent='–';$('ro').textContent='';$('ra').style.display='none';$('rh').textContent=R.few==null?'No readiness yet.':'Readiness needs more nights.'}
 else{document.body.classList.add('b-'+R.band);$('rb').textContent=R.band;$('rv').textContent=R.score;$('ra').setAttribute('stroke-dasharray',R.score+' 100');$('rh').textContent=`Readiness is ${R.score}.`}
-$('rw').textContent=R.missing?`Still waiting for ${R.missing[0]=='data'?'your data':'today\'s '+and(R.missing)}. ${H.site?'':'Sync your watch with Garmin Connect.'}`:R.few!=null?`It needs 14 nights of HRV and resting HR in the last 30 days. You have ${R.few}.`:'Compared with your last 30 days.';
+$('rw').textContent=R.missing?`Still waiting for ${R.missing[0]=='data'?(H.site?'data':'your data'):'today\'s '+and(R.missing)}. ${H.site?'':'Sync your watch with Garmin Connect.'}`:R.few!=null?`It needs 14 nights of HRV and resting HR in the last 30 days. So far there are ${R.few}.`:`Compared with ${H.site?'my':'your'} last 30 days.`;
 {const row=(k,v,u,d)=>`<div><dt>${k}</dt><dd>${v==null?'–':v+u}${d?` <em>${d}</em>`:''}</dd></div>`,diff=x=>x.today!=null&&x.usual?sign(Math.round(x.today-x.usual.mean)):'',s=H.sleep;
 $('rd').innerHTML=row('HRV',H.hrv.today,' ms',diff(H.hrv))+row('Resting HR',H.rhr.today,' bpm',diff(H.rhr))+row('Sleep',s.today==null?null:hm(s.today),'',s.today!=null&&s.usual?(d=>Math.abs(d)<60?sign(d,'m'):(d>0?'+':'−')+hm(Math.abs(d)/60))(Math.round((s.today-s.usual.mean)*60)):'')}
 
@@ -34,7 +34,7 @@ $('rd').innerHTML=row('HRV',H.hrv.today,' ms',diff(H.hrv))+row('Resting HR',H.rh
 $('lp').textContent=T?T.join(' to '):'No target yet';$('lv').innerHTML=(L??'–')+'<small>so far today</small>';
 if(T){$('lu').style.left=T[0]/top*100+'%';$('lu').style.width=(T[1]-T[0])/top*100+'%'}else $('lu').hidden=true;
 $('li').style.width=(L??0)/top*100+'%';$('li').hidden=!L;
-$('lt').textContent=L==null?'Today\'s workouts haven\'t synced.':!T?'The target needs today\'s readiness.':L>T[1]?`${L-T[1]} past the range. You're done for today.`:L>=T[0]?(L?`In range. You can add up to ${T[1]-L}.`:`Keep it to ${T[1]} or less. Rest is fine.`):`Add ${T[0]-L} to ${T[1]-L} more to land in range.`}
+$('lt').textContent=L==null?'Today\'s workouts haven\'t synced.':!T?'The target needs today\'s readiness.':L>T[1]?`${L-T[1]} past the range. Done for today.`:L>=T[0]?(L?`In range, with room for ${T[1]-L} more.`:`${T[1]} or less today. Rest is fine.`):`${T[0]-L} to ${T[1]-L} more to land in range.`}
 
 // HRV and resting HR, 31 days; the band is the usual range
 const tip=(e,t)=>{const q=$('tip');q.textContent=t;q.style.opacity=1;q.style.left=Math.min(innerWidth-170,e.clientX+12)+'px';q.style.top=e.clientY-38+'px'};
