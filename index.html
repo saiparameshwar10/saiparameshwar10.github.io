@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/base.css?v=6">
-<link rel="stylesheet" href="/assets/glass.css?v=8">
+<link rel="stylesheet" href="/assets/glass.css?v=9">
 <style>
 /* a tiny blurred first frame paints with the page; the sharp still and the video land on top of it */
 .intro{background:#a8546a url(data:image/jpeg;base64,/9j//gAQTGF2YzYwLjMxLjEwMgD/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xAB8AAEBAQADAQAAAAAAAAAAAAAGBQQBAgMHAQADAQEAAAAAAAAAAAAAAAAAAwIFARAAAgEDAgQEBgMBAQAAAAAAAQIRIQADQQRRBRIxkXEyE6EUgWEiscFy8FIzEQABAwQDAAMBAAAAAAAAAAABABECMSESA0FhUSKhsVL/wAARCAAcADADASIAAhEAAxEA/9oADAMBAAIRAxEAPwD4kHFJHYRT/d7U8r6fdSVAZZYONVgz9bI62j5ducW3/wDSZAJH/PnTW5dP1n5Byye7fce+T+MDuK3SsFsN8RkagiDE0+Atl81jTEmVz6xQLWuotk5UMRY/q0dExMHI0uTwy91xKrMyiC3qI1szu+Wp61yLtkWZZSeozx4mfhac7vDiX3D0NEfiTx4gGbI8z32HcsqrAEEkAELWmtpjIyLMQPe/EbjrjatnCBKGyMi9+wnh5m02PlTJiOYsKV6Zow8wf5uNtQApbUeF7fntx0HGGhTEgDuOBsLmiz9eAfIE2LNwVrxLD0Gh/V2cuRDtsOMGqE+BmyebdZGIEhf60n7m+jbrKYMiY4fvS7JBx6LrkZ4ZD+g326u7tQuHG9epwZAmlYr9LPhD0saDzIE+JF8NkYzJ+95GdukiaXKSv//Z) 50% 50%/cover}
@@ -45,8 +45,7 @@ document.querySelector('.reel img').src=STILL;document.getElementById('film').sr
 <div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
 <nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai Parameshwar</a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/projects/">Projects</a></li><li><a href="/marathons/">Marathons</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
 <main id="main">
-<header class="hero" id="top"><div class="stage"><h1 class="word" id="word" tabindex="0" role="button" aria-expanded="false" aria-label="Sai. Open the window."><span class="s" aria-hidden="true">S</span><span class="mid" aria-hidden="true"><span class="win"><img alt=""><video id="vid" muted playsinline preload="auto"></video></span><span class="a">A</span></span><span class="i" aria-hidden="true">I</span></h1></div>
-<button class="replay g" id="replay" type="button"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0l11 6.500L0 13z"/></svg>Play the video</button></header>
+<header class="hero" id="top"><div class="stage"><h1 class="word" id="word" tabindex="0" role="button" aria-expanded="false" aria-label="Sai. Open the window."><span class="s" aria-hidden="true">S</span><span class="mid" aria-hidden="true"><span class="win"><img alt=""><video id="vid" muted playsinline preload="auto"></video></span><span class="a">A</span></span><span class="i" aria-hidden="true">I</span></h1></div></header>
 
 <section id="about" aria-label="About"><div class="in grid">
 <figure class="g me s4"><img src="headshot.jpg" width="900" height="900" alt="Sai Parameshwar in a navy suit and burgundy tie, smiling"></figure>
@@ -54,7 +53,12 @@ document.querySelector('.reel img').src=STILL;document.getElementById('film').sr
 <dl class="g c s4 fact"><dt>Graduating</dt><dd>May 2027</dd></dl><dl class="g c s4 fact"><dt>Based in</dt><dd>Austin, Texas</dd></dl><dl class="g c s4 fact"><dt>Certified, Associate level</dt><dd>AWS Solutions Architect</dd></dl>
 </div></section>
 
-<section id="work" aria-labelledby="more-h"><div class="in"><h2 id="more-h">Projects</h2><div class="grid"><div class="s6"><a class="g c job" href="/projects/ai-consulting-firm/"><div class="hd"><h3>An AI consulting firm in code</h3><span class="pill">Fall 2026</span></div><p>Strategy, finance and operations agents argue over evidence, and a critic checks every citation. In evals of four architectures, GraphRAG with a planner reached 100% accuracy at $0.27 a run.</p><span class="more">Read more</span><p class="sm">Python, Claude Sonnet and Haiku, GraphRAG</p></a></div><div class="s6"><a class="g c job" href="/projects/talent-search-copilot/"><div class="hd"><h3>Talent Search Copilot</h3><span class="pill">Fall 2026</span></div><p>Matches candidates to jobs and shows recruiters the reason behind every match, including related skills a keyword search misses. On our test run, exact keywords found 5 of 18 must-have skills. We found 9 more that were related.</p><span class="more">Read more</span><p class="sm">GraphRAG, knowledge graphs, AI agents</p></a></div><div class="s4"><div class="g c job"><div class="hd"><h3>Did the three-point era break the model?</h3><span class="pill">Fall 2026</span></div><p>An expected field-goal model for NBA shots. Logistic regression, XGBoost and a neural net with learned player embeddings compete on the same folds. Trained on 2014 and tested on 2024, every model broke, and about 3,000 new shots fixed it better than recalibration did.</p><p class="sm">Team project for MIS 382N. XGBoost, neural networks, calibration</p></div></div><div class="s4"><div class="g c job"><div class="hd"><h3>Serverless weather alerts</h3><span class="pill">2025</span></div><p>Watches a weather API and alerts subscribers the moment conditions cross a threshold, with the whole stack deployed from code.</p><p class="sm">AWS Lambda, SNS, Terraform</p></div></div><div class="s4"><div class="g c job"><div class="hd"><h3>Career mobility explorer</h3><span class="pill">For a defense contractor</span></div><p>A Python app that maps how people move between roles inside a company of 30,000+. I built it and deployed it on AWS, so executive leadership could see it for themselves.</p><p class="sm">Python, AWS Elastic Beanstalk, data visualization</p></div></div></div></div></section>
+<section id="work" aria-labelledby="more-h"><div class="in"><h2 id="more-h">Projects</h2>
+<!-- A copy of the cards on /projects/. The script at the end of this page swaps in the current ones, so edit them there. -->
+<div class="grid" id="projects">
+<div class="s6"><a class="g pj" href="/projects/talent-search-copilot/"><div class="pic"><svg class="match" viewBox="0 0 660 522" role="img" aria-label="A resume on the left and an 18-skill job on the right. Five exact matches: Docker, AWS, Azure, Python and Bash. Nine related skills: Docker to Kubernetes, CloudFormation, Ansible and GitHub, AWS to PowerShell, Python to C++ and SQL, Java to JavaScript and Linux. Jira, Active Directory, Terraform and Jenkins have no line."><path d="M20 66C330 66 330 14 640 14" stroke="#fff"/><circle cx="640" cy="14" r="4.500" fill="#fff"/><path d="M20 66C330 66 330 40 640 40" stroke="var(--gold)"/><circle cx="640" cy="40" r="4.500" fill="var(--gold)"/><path d="M20 66C330 66 330 66 640 66" stroke="var(--gold)"/><circle cx="640" cy="66" r="4.500" fill="var(--gold)"/><path d="M20 66C330 66 330 92 640 92" stroke="var(--gold)"/><circle cx="640" cy="92" r="4.500" fill="var(--gold)"/><path d="M20 66C330 66 330 118 640 118" stroke="var(--gold)"/><circle cx="640" cy="118" r="4.500" fill="var(--gold)"/><circle cx="20" cy="66" r="5.500" fill="#fff"/><path d="M20 165C330 165 330 152 640 152" stroke="#fff"/><circle cx="640" cy="152" r="4.500" fill="#fff"/><path d="M20 165C330 165 330 178 640 178" stroke="var(--gold)"/><circle cx="640" cy="178" r="4.500" fill="var(--gold)"/><circle cx="20" cy="165" r="5.500" fill="#fff"/><path d="M20 212C330 212 330 212 640 212" stroke="#fff"/><circle cx="640" cy="212" r="4.500" fill="#fff"/><circle cx="20" cy="212" r="5.500" fill="#fff"/><path d="M20 272C330 272 330 246 640 246" stroke="#fff"/><circle cx="640" cy="246" r="4.500" fill="#fff"/><path d="M20 272C330 272 330 272 640 272" stroke="var(--gold)"/><circle cx="640" cy="272" r="4.500" fill="var(--gold)"/><path d="M20 272C330 272 330 298 640 298" stroke="var(--gold)"/><circle cx="640" cy="298" r="4.500" fill="var(--gold)"/><circle cx="20" cy="272" r="5.500" fill="#fff"/><path d="M20 345C330 345 330 332 640 332" stroke="var(--gold)"/><circle cx="640" cy="332" r="4.500" fill="var(--gold)"/><path d="M20 345C330 345 330 358 640 358" stroke="var(--gold)"/><circle cx="640" cy="358" r="4.500" fill="var(--gold)"/><circle cx="20" cy="345" r="5.500" fill="#fff"/><path d="M20 392C330 392 330 392 640 392" stroke="#fff"/><circle cx="640" cy="392" r="4.500" fill="#fff"/><circle cx="20" cy="392" r="5.500" fill="#fff"/><circle cx="640" cy="426" r="4.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500"/><circle cx="640" cy="452" r="4.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500"/><circle cx="640" cy="478" r="4.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500"/><circle cx="640" cy="504" r="4.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500"/></svg></div><div class="bd"><h3>Talent Search Copilot</h3><p>Matches candidates to jobs and shows recruiters the reason behind every match, including related skills a keyword search misses.</p><span class="more">Read more</span></div></a></div>
+<div class="s6"><a class="g pj" href="/projects/ai-consulting-firm/"><div class="pic"><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="var(--g)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px var(--g))"/></svg><div><b>100<small>%</small></b>accuracy</div></div></div><div class="bd"><h3>An AI consulting firm in code</h3><p>Strategy, finance and operations agents argue over evidence, and a critic checks every citation.</p><span class="more">Read more</span></div></a></div>
+</div></div></section>
 
 <section aria-labelledby="exp-h"><div class="in"><h2 id="exp-h">Experience</h2><ul class="g c xp"><li><div><h3>Talent Technologies Associate</h3><p class="org">Defense contractor</p></div><p>Ran the HR platforms behind 30,000+ employees on FedRAMP and AWS GovCloud, built internal apps on top of them, and kept a 95% ticket resolution rating.</p><p class="when">2024 to 2026</p></li><li><div><h3>Data Analytics Intern</h3><p class="org">Defense contractor</p></div><p>Built Power BI dashboards and automated four data pipelines with Power Automate and Alteryx.</p><p class="when">Summer 2023</p></li><li><div><h3>Fintech Sales Intern</h3><p class="org">Fintech company</p></div><p>Finished first of all national sales interns and co-presented the technical case for a major bank partnership.</p><p class="when">Summer 2022</p></li><li><div><h3>Vice President</h3><p class="org">IT and Systems Leadership Council, UT Dallas</p></div><p>Grew membership 300% and mentored underclassmen, 60 of whom landed internships.</p><p class="when">2022 to 2023</p></li></ul></div></section>
 
@@ -136,8 +140,8 @@ const $=id=>document.getElementById(id);
     film.pause(); intro.style.clipPath = reel.style.cssText = ''; root.classList.remove('playing', 'landing', 'skippable');
   }
   const saw = () => { try { localStorage.setItem('opening-seen', '1'); } catch {} };   /* later visits go straight to the page */
-  async function opening(replay) {
-    if (!root.classList.contains('playing') && !replay) return;
+  async function opening() {
+    if (!root.classList.contains('playing')) return;
     finish(); const me = run;
     scrollTo({ top: 0, behavior: 'instant' });
     root.classList.add('playing');
@@ -197,8 +201,6 @@ const $=id=>document.getElementById(id);
     if (e.key === 'Escape') skip();
     else if (['Enter', ' ', 'ArrowDown', 'PageDown', 'End', 'Tab'].includes(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); leave(); }
   }, true);
-  $('replay').addEventListener('click', () => opening(true));
-
   /* fonts only matter when the film lands on the name, so the opening doesn't wait for them */
   document.fonts.ready.then(size);
   size(); opening();
@@ -209,6 +211,16 @@ const $=id=>document.getElementById(id);
   document.addEventListener('pointerdown', e => { if (open && !root.classList.contains('playing') && e.pointerType !== 'mouse' && !word.contains(e.target)) set(false); });
   addEventListener('resize', size);
 }
+</script>
+<script>
+/* the projects page is the source for the Projects section: bring over its cards, minus any dates */
+fetch('/projects/').then(r => r.ok ? r.text() : '').then(html => {
+  const src = new DOMParser().parseFromString(html, 'text/html').getElementById('projects'), here = document.getElementById('projects');
+  if (!src?.querySelector('.pj')) return;
+  src.querySelectorAll('.pill, time').forEach(e => e.remove());
+  src.querySelectorAll('h2').forEach(h => { const t = document.createElement('h3'); t.innerHTML = h.innerHTML; h.replaceWith(t); });
+  if (src.innerHTML.trim() !== here.innerHTML.trim()) here.innerHTML = src.innerHTML;
+}).catch(() => {});
 </script>
 <script data-goatcounter="https://saiparameshwar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
