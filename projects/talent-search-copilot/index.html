@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Talent Search Copilot | Sai Parameshwar</title>
@@ -14,66 +13,38 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%231d3fd8'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2b3566">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%233f56a8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="/projects/projects.css?v=4">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="nav wrap"><a class="mark" href="/">Sai Parameshwar</a><nav aria-label="Main"><a href="/projects/" aria-current="true">Projects</a><a href="/marathons/">Marathons</a><a href="/#contact">Contact</a></nav></div></header>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/base.css?v=2">
+<link rel="stylesheet" href="/assets/glass.css?v=2">
+</head><body>
+<a class="to-main" href="#main">Skip to content</a>
+<div class="scene" aria-hidden="true"><img src="/assets/scene.webp" alt=""></div>
+<nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai Parameshwar</a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/projects/" aria-current="true">Projects</a></li><li><a href="/marathons/">Marathons</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
 <main id="main">
-
-<div class="wrap top">
-  <h1>Talent Search Copilot</h1>
-  <p class="lede">Helps recruiters find the qualified people a keyword search skips, and shows the reason behind every match.</p>
-  <p class="meta">Working prototype, 2026</p>
-</div>
-<div class="wrap story">
-  <figure class="fig">
-    <a href="match.jpg"><img src="match.jpg" width="2160" height="2700" alt="A resume on the left and an 18-skill job on the right. White lines show 5 exact matches: Docker, AWS, Azure, Python and Bash. Yellow lines show 9 related skills: Docker to Kubernetes, CloudFormation, Ansible and GitHub, AWS to PowerShell, Python to C++ and SQL, Java to JavaScript and Linux. Jira, Active Directory, Terraform and Jenkins have no line."></a>
-    <figcaption>Output from our test run. Select the image to see it full size.</figcaption>
-  </figure>
-  <div class="text">
-    <section><h2>The problem</h2>
-      <p>Most hiring searches look for exact words. If a job asks for Kubernetes and a resume says Docker, that person can get skipped, even though people use the two together all the time.</p>
-      <p>Candidates miss out on jobs they could do, and recruiters never find out who they missed. A recruiter who hires across many fields can't be expected to know how every skill relates. I supported HR systems for 30,000+ people, so this is a problem I care about fixing.</p></section>
-    <section><h2>How it helps recruiters</h2>
-      <p>Give it a resume and it compares the person to a role, including skills that are close to what the job asks for. Every match comes with a reason you can check, so you can explain a decision to a hiring manager or a candidate. It also lists what's missing, which gives you a head start on interview questions.</p></section>
-    <section><h2>How it helps candidates</h2>
-      <p>People get credit for what they know, even when they use different words for it. When they fall short, the tool names the skills that would help most, so a "no" comes with a next step.</p></section>
-    <section><h2>What that looks like</h2>
-      <p>The picture shows one resume against a job with 18 must-have skills. Exact words found 5. The tool found 9 more that were closely related, and flagged 4 with no match: Jira, Active Directory, Terraform and Jenkins. Those 4 are what a recruiter would ask about first.</p></section>
-  </div>
-</div>
-<section class="band"><div class="wrap">
-  <div><h2>The resume didn't change. The reading did.</h2>
-    <p>Related skills count for about half. Knowing Docker makes Kubernetes easier to pick up, but a recruiter shouldn't treat them as the same thing.</p></div>
-  <div class="vs">
-    <div><span>Exact keyword match<b>28%</b></span><i style="--v:28%"></i></div>
-    <div><span>With related skills counted<b>55%</b></span><i style="--v:55%"></i></div>
-  </div>
-</div></section>
-<div class="wrap how">
-  <h2>How it works</h2>
-<ol class="steps">
-        <li><h3>It learns which skills go together</h3><p>We built a knowledge graph from O*NET 31.0, the US Department of Labor's database of 1,016 occupations and the software each one uses. Every skill gets a profile of the occupations it appears in, weighted so rare skills count for more. Skills with similar profiles get linked (TF-IDF and cosine similarity). That gave us 8,753 skills and about 100,000 links, with no hand-written rules.</p></li>
-        <li><h3>It decides how much a related skill is worth</h3><p>Docker and Kubernetes look nothing alike as text, but they score 0.75 out of 1 on the graph because they show up in the same occupations. We discount that by 0.7, since related isn't the same as knowing it. Docker ends up worth about 0.53 of a Kubernetes requirement.</p></li>
-        <li><h3>It looks past skills</h3><p>The score has four parts: skill match (35%), similarity to people already at the company (35%), how well past roles transfer (15%), and experience and education (15%). It's then ranked against the people already in that role, because a raw score means little without a comparison.</p></li>
-        <li><h3>The AI explains, and code keeps score</h3><p>A small model (Claude Haiku) turns the resume into structured data and is told not to extract age, gender or ethnicity. A stronger one (Claude Sonnet) works as an agent with seven tools: it compares companies, pulls the evidence behind a fit, and plans which skills to learn. That's GraphRAG, where retrieval returns connected facts instead of chunks of text. Neither model sets the score. Plain code does, so it can be traced and repeated.</p></li>
-      </ol>
-</div>
-<div class="wrap end">
-  <section><h2>It can say no</h2><p>In that example, the tool called the candidate a weak match. The overall fit was 0.60, which sounds decent until you see it ranked below everyone already in that job. Learning Terraform, Active Directory and Jenkins would lift it to 0.66. The recruiter makes the decision, with the reasons in front of them.</p></section>
-  <section><h2>Where it stands today</h2><p>It's a prototype. The skills data is real, but the 20 companies and 3,000 employees we tested with were simulated, so we can't say yet whether it picks better hires. That takes real hiring outcomes, and it's the next step.</p><p>It also only knows skills that O*NET lists. The example resume had GitHub Actions, which got no match and may have cost it credit toward Jenkins.</p></section>
-  <section><h2>What it's built with</h2><p>Built by a team of five with Python, NetworkX, Claude Sonnet and Haiku.</p><p class="fine">Uses O*NET 31.0 data from USDOL/ETA under CC BY 4.0, modified. USDOL/ETA has not approved or endorsed this work.</p></section>
-</div>
+<div class="in top"><h1>Talent Search Copilot</h1><p class="lede">Helps recruiters find the qualified people a keyword search skips, and shows the reason behind every match.</p><p class="meta">Working prototype, 2026</p></div>
+<div class="in grid story"><figure class="g c s5 fig"><h2>A keyword filter finds 5 matches. We found 9 more.</h2><svg class="match" viewBox="0 0 400 564" role="img" aria-label="A resume on the left and an 18-skill job on the right. Five exact matches: Docker, AWS, Azure, Python and Bash. Nine related skills: Docker to Kubernetes, CloudFormation, Ansible and GitHub, AWS to PowerShell, Python to C++ and SQL, Java to JavaScript and Linux. Jira, Active Directory, Terraform and Jenkins have no line."><text class="h" x="98" y="16" text-anchor="end">The resume</text><text class="h" x="276" y="16">The job needs</text><path d="M112 96C187 96 187 44 262 44" stroke="#fff"/><circle cx="262" cy="44" r="4.500" fill="#fff"/><text x="276" y="49.5">Docker</text><path d="M112 96C187 96 187 70 262 70" stroke="var(--gold)"/><circle cx="262" cy="70" r="4.500" fill="var(--gold)"/><text x="276" y="75.5">Kubernetes</text><path d="M112 96C187 96 187 96 262 96" stroke="var(--gold)"/><circle cx="262" cy="96" r="4.500" fill="var(--gold)"/><text x="276" y="101.5">CloudFormation</text><path d="M112 96C187 96 187 122 262 122" stroke="var(--gold)"/><circle cx="262" cy="122" r="4.500" fill="var(--gold)"/><text x="276" y="127.5">Ansible</text><path d="M112 96C187 96 187 148 262 148" stroke="var(--gold)"/><circle cx="262" cy="148" r="4.500" fill="var(--gold)"/><text x="276" y="153.5">GitHub</text><circle cx="112" cy="96" r="5.500" fill="#fff"/><text class="l" x="98" y="102" text-anchor="end">Docker</text><path d="M112 197C187 197 187 184 262 184" stroke="#fff"/><circle cx="262" cy="184" r="4.500" fill="#fff"/><text x="276" y="189.5">AWS</text><path d="M112 197C187 197 187 210 262 210" stroke="var(--gold)"/><circle cx="262" cy="210" r="4.500" fill="var(--gold)"/><text x="276" y="215.5">PowerShell</text><circle cx="112" cy="197" r="5.500" fill="#fff"/><text class="l" x="98" y="203" text-anchor="end">AWS</text><path d="M112 246C187 246 187 246 262 246" stroke="#fff"/><circle cx="262" cy="246" r="4.500" fill="#fff"/><text x="276" y="251.5">Azure</text><circle cx="112" cy="246" r="5.500" fill="#fff"/><text class="l" x="98" y="252" text-anchor="end">Azure</text><path d="M112 308C187 308 187 282 262 282" stroke="#fff"/><circle cx="262" cy="282" r="4.500" fill="#fff"/><text x="276" y="287.5">Python</text><path d="M112 308C187 308 187 308 262 308" stroke="var(--gold)"/><circle cx="262" cy="308" r="4.500" fill="var(--gold)"/><text x="276" y="313.5">C++</text><path d="M112 308C187 308 187 334 262 334" stroke="var(--gold)"/><circle cx="262" cy="334" r="4.500" fill="var(--gold)"/><text x="276" y="339.5">SQL</text><circle cx="112" cy="308" r="5.500" fill="#fff"/><text class="l" x="98" y="314" text-anchor="end">Python</text><path d="M112 383C187 383 187 370 262 370" stroke="var(--gold)"/><circle cx="262" cy="370" r="4.500" fill="var(--gold)"/><text x="276" y="375.5">JavaScript</text><path d="M112 383C187 383 187 396 262 396" stroke="var(--gold)"/><circle cx="262" cy="396" r="4.500" fill="var(--gold)"/><text x="276" y="401.5">Linux</text><circle cx="112" cy="383" r="5.500" fill="#fff"/><text class="l" x="98" y="389" text-anchor="end">Java</text><path d="M112 432C187 432 187 432 262 432" stroke="#fff"/><circle cx="262" cy="432" r="4.500" fill="#fff"/><text x="276" y="437.5">Bash</text><circle cx="112" cy="432" r="5.500" fill="#fff"/><text class="l" x="98" y="438" text-anchor="end">Bash</text><circle cx="262" cy="468" r="4.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500"/><text class="off" x="276" y="473.5">Jira</text><circle cx="262" cy="494" r="4.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500"/><text class="off" x="276" y="499.5">Active Directory</text><circle cx="262" cy="520" r="4.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500"/><text class="off" x="276" y="525.5">Terraform</text><circle cx="262" cy="546" r="4.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.500"/><text class="off" x="276" y="551.5">Jenkins</text></svg><div class="key"><span style="--k:#fff">Exact match</span><span style="--k:var(--gold)">Related skill</span><span class="o">Missing</span></div><figcaption class="sm">Output from our test run. One test resume, 18 must-have skills, simulated employer.</figcaption></figure>
+<div class="s7 text">
+<div class="g c"><h2>The problem</h2><p>Most hiring searches look for exact words. If a job asks for Kubernetes and a resume says Docker, that person can get skipped, even though people use the two together all the time.</p>
+      <p>Candidates miss out on jobs they could do, and recruiters never find out who they missed. A recruiter who hires across many fields can't be expected to know how every skill relates. I supported HR systems for 30,000+ people, so this is a problem I care about fixing.</p></div>
+<div class="g c"><h2>How it helps recruiters</h2><p>Give it a resume and it compares the person to a role, including skills that are close to what the job asks for. Every match comes with a reason you can check, so you can explain a decision to a hiring manager or a candidate. It also lists what's missing, which gives you a head start on interview questions.</p></div>
+<div class="g c"><h2>How it helps candidates</h2><p>People get credit for what they know, even when they use different words for it. When they fall short, the tool names the skills that would help most, so a "no" comes with a next step.</p></div>
+<div class="g c"><h2>What that looks like</h2><p>The picture shows one resume against a job with 18 must-have skills. Exact words found 5. The tool found 9 more that were closely related, and flagged 4 with no match: Jira, Active Directory, Terraform and Jenkins. Those 4 are what a recruiter would ask about first.</p></div></div></div>
+<div class="in" style="margin-top:18px"><div class="g vs"><div><h2>The resume didn't change. The reading did.</h2><p>Related skills count for about half. Knowing Docker makes Kubernetes easier to pick up, but a recruiter shouldn't treat them as the same thing.</p></div><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="28 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px #fff)"/></svg><div><b>28<small>%</small></b>exact keywords</div></div><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="var(--gold)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="55 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px var(--gold))"/></svg><div><b>55<small>%</small></b>with related</div></div></div></div>
+<section><div class="in"><h2>How it works</h2><ol class="grid how">
+<li class="g c s6"><h3>It learns which skills go together</h3><p>We built a knowledge graph from O*NET 31.0, the US Department of Labor's database of 1,016 occupations and the software each one uses. Every skill gets a profile of the occupations it appears in, weighted so rare skills count for more. Skills with similar profiles get linked (TF-IDF and cosine similarity). That gave us 8,753 skills and about 100,000 links, with no hand-written rules.</p></li>
+<li class="g c s6"><h3>It decides how much a related skill is worth</h3><p>Docker and Kubernetes look nothing alike as text, but they score 0.75 out of 1 on the graph because they show up in the same occupations. We discount that by 0.7, since related isn't the same as knowing it. Docker ends up worth about 0.53 of a Kubernetes requirement.</p></li>
+<li class="g c s6"><h3>It looks past skills</h3><p>The score has four parts: skill match (35%), similarity to people already at the company (35%), how well past roles transfer (15%), and experience and education (15%). It's then ranked against the people already in that role, because a raw score means little without a comparison.</p></li>
+<li class="g c s6"><h3>The AI explains, and code keeps score</h3><p>A small model (Claude Haiku) turns the resume into structured data and is told not to extract age, gender or ethnicity. A stronger one (Claude Sonnet) works as an agent with seven tools: it compares companies, pulls the evidence behind a fit, and plans which skills to learn. That's GraphRAG, where retrieval returns connected facts instead of chunks of text. Neither model sets the score. Plain code does, so it can be traced and repeated.</p></li></ol></div></section>
+<section><div class="in grid end">
+<div class="g c s4"><h2>It can say no</h2><p>In that example, the tool called the candidate a weak match. The overall fit was 0.60, which sounds decent until you see it ranked below everyone already in that job. Learning Terraform, Active Directory and Jenkins would lift it to 0.66. The recruiter makes the decision, with the reasons in front of them.</p></div>
+<div class="g c s4"><h2>Where it stands today</h2><p>It's a prototype. The skills data is real, but the 20 companies and 3,000 employees we tested with were simulated, so we can't say yet whether it picks better hires. That takes real hiring outcomes, and it's the next step.</p><p>It also only knows skills that O*NET lists. The example resume had GitHub Actions, which got no match and may have cost it credit toward Jenkins.</p></div>
+<div class="g c s4"><h2>What it's built with</h2><p>Built by a team of five with Python, NetworkX, Claude Sonnet and Haiku.</p><p class="fine">Uses O*NET 31.0 data from USDOL/ETA under CC BY 4.0, modified. USDOL/ETA has not approved or endorsed this work.</p></div></div></section>
 </main>
-<footer class="contact"><div class="wrap">
-  <h2>Let's talk</h2>
-  <p>Always happy to talk AI or running.</p>
-  <div class="out"><a href="/#contact">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div>
-</div></footer>
-</body>
-</html>
+<footer id="contact"><section><div class="in"><div class="g end-c"><div><h2>Let's talk</h2><p>Always happy to talk AI or running.</p></div><div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></section></footer>
+<script src="/assets/site.js?v=2"></script>
+</body></html>

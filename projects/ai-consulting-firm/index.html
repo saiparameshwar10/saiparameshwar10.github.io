@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An AI consulting firm in code | Sai Parameshwar</title>
+<meta name="description" content="An agentic system that works a business case like a consulting team would, with evals on four architectures.">
+<link rel="canonical" href="https://www.saiparameshwar.online/projects/ai-consulting-firm/">
+<meta property="og:title" content="An AI consulting firm in code">
+<meta property="og:description" content="An agentic system that works a business case like a consulting team would, with evals on four architectures.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.saiparameshwar.online/projects/ai-consulting-firm/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2b3566">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%233f56a8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/base.css?v=2">
+<link rel="stylesheet" href="/assets/glass.css?v=2">
+</head><body>
+<a class="to-main" href="#main">Skip to content</a>
+<div class="scene" aria-hidden="true"><img src="/assets/scene.webp" alt=""></div>
+<nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai Parameshwar</a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/projects/" aria-current="true">Projects</a></li><li><a href="/marathons/">Marathons</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
+<main id="main">
+<div class="in top"><h1>An AI consulting firm in code</h1><p class="lede">Strategy, finance and operations agents argue over evidence, and a critic checks every citation.</p><p class="meta">Built in Python with Claude Sonnet and Haiku, fall 2026</p></div>
+<div class="in"><div class="g pitch"><p>My latest project is an agentic system that works a business case like a consulting team would. A planner orchestrates strategy, finance and operations agents, and a critic agent settles their conflicts. Anything it can't settle goes to a human before the recommendation is written.</p><p>The agents are grounded with GraphRAG. They can only cite a source passage, a spreadsheet cell or an edge in the knowledge graph I built, and code flags any citation that doesn't check out.</p></div>
+<div class="g diagram" role="img" aria-label="Architecture diagram. Code turns the case brief and eight workbooks into a knowledge graph, a RAG index and a financial ledger. A planner picks from strategy, finance and operations agents, which share that evidence. Code checks their citations and numbers, and a critic agent settles conflicts or sends work back to the planner, up to three rounds. A human reviews what is unresolved, then a writer agent produces the recommendation."><svg class="arch wide" viewBox="0 0 1248 466" aria-hidden="true"><defs><marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#fff" stroke-width="1.6"/></marker></defs>
+<g class="src"><rect x="1" y="130" width="146" height="64" rx="12"/><text class="t" x="74.0" y="167.1">Case brief</text></g>
+<g class="src"><rect x="1" y="222" width="146" height="64" rx="12"/><text class="t" x="74.0" y="250.6">Workbooks</text><text class="u" x="74.0" y="269.6">8 financial files</text></g>
+<rect class="box" x="196" y="62" width="222" height="292" rx="20"/><g class="code"><rect x="212" y="84" width="190" height="64" rx="12"/><text class="t" x="307.0" y="112.6">Knowledge graph</text><text class="u" x="307.0" y="131.6">38 typed edges</text></g>
+<g class="code"><rect x="212" y="176" width="190" height="64" rx="12"/><text class="t" x="307.0" y="204.6">RAG index</text><text class="u" x="307.0" y="223.6">brief and workbook rows</text></g>
+<g class="code"><rect x="212" y="268" width="190" height="64" rx="12"/><text class="t" x="307.0" y="296.6">Financial ledger</text><text class="u" x="307.0" y="315.6">every number to its cell</text></g>
+<path class="e " d="M147 154C178.5 154 178.5 116 210 116" marker-end="url(#aw)"/>
+<path class="e " d="M147 168C178.5 168 178.5 200 210 200" marker-end="url(#aw)"/>
+<path class="e " d="M147 246C178.5 246 178.5 216 210 216" marker-end="url(#aw)"/>
+<path class="e " d="M147 262C178.5 262 178.5 300 210 300" marker-end="url(#aw)"/>
+<g class="llm"><rect x="476" y="176" width="140" height="64" rx="12"/><text class="t" x="546.0" y="204.6">Planner</text><text class="u" x="546.0" y="223.6">picks the agents</text></g>
+<path class="e " d="M418 208H474" marker-end="url(#aw)"/>
+<g class="llm"><rect x="686" y="84" width="176" height="64" rx="12"/><text class="t" x="774.0" y="112.6">Strategy agent</text><text class="u" x="774.0" y="131.6">fit and competitors</text></g>
+<path class="e " d="M616 208C650.0 208 650.0 116 684 116" marker-end="url(#aw)"/>
+<path class="e " d="M862 116C894.0 116 894.0 208 926 208" marker-end="url(#aw)"/>
+<g class="llm"><rect x="686" y="176" width="176" height="64" rx="12"/><text class="t" x="774.0" y="204.6">Finance agent</text><text class="u" x="774.0" y="223.6">growth and margins</text></g>
+<path class="e " d="M616 208C650.0 208 650.0 208 684 208" marker-end="url(#aw)"/>
+<path class="e " d="M862 208C894.0 208 894.0 208 926 208" marker-end="url(#aw)"/>
+<g class="llm"><rect x="686" y="268" width="176" height="64" rx="12"/><text class="t" x="774.0" y="296.6">Operations agent</text><text class="u" x="774.0" y="315.6">inventory and returns</text></g>
+<path class="e " d="M616 208C650.0 208 650.0 300 684 300" marker-end="url(#aw)"/>
+<path class="e " d="M862 300C894.0 300 894.0 208 926 208" marker-end="url(#aw)"/>
+<path class="e soft" d="M418 326H650C664 326 664 316 684 316" marker-end="url(#aw)"/>
+<text class="u" x="548" y="346" text-anchor="middle">shared evidence</text>
+<g class="code"><rect x="928" y="176" width="140" height="64" rx="12"/><text class="t" x="998.0" y="204.6">Code checks</text><text class="u" x="998.0" y="223.6">citations, numbers</text></g>
+<path class="e " d="M1068 208H1108" marker-end="url(#aw)"/>
+<g class="llm"><rect x="1110" y="176" width="137" height="64" rx="12"/><text class="t" x="1178.5" y="204.6">Critic agent</text><text class="u" x="1178.5" y="223.6">settles conflicts</text></g>
+<path class="e loop" d="M1178 176V40Q1178 24 1162 24H562Q546 24 546 40V174" marker-end="url(#aw)"/>
+<text class="u" x="862" y="14" text-anchor="middle">finds a gap: go again, up to three rounds</text>
+<path class="e " d="M1178 240V398" marker-end="url(#aw)"/>
+<g class="man"><rect x="1110" y="400" width="137" height="64" rx="12"/><text class="t" x="1178.5" y="428.6">Human review</text><text class="u" x="1178.5" y="447.6">what is unresolved</text></g>
+<path class="e " d="M1110 432H1070" marker-end="url(#aw)"/>
+<g class="llm"><rect x="928" y="400" width="140" height="64" rx="12"/><text class="t" x="998.0" y="428.6">Writer agent</text><text class="u" x="998.0" y="447.6">cites every claim</text></g>
+<path class="e " d="M928 432H864" marker-end="url(#aw)"/>
+<g class="src"><rect x="686" y="400" width="176" height="64" rx="12"/><text class="t" x="774.0" y="428.6">Recommendation</text><text class="u" x="774.0" y="447.6">go, pilot or pass</text></g>
+<g class="llm"><rect x="1" y="424" width="26" height="16" rx="5"/></g><text class="u" x="37" y="437" text-anchor="start">LLM agent</text>
+<g class="code"><rect x="123" y="424" width="26" height="16" rx="5"/></g><text class="u" x="159" y="437" text-anchor="start">Plain code</text>
+<g class="man"><rect x="245" y="424" width="26" height="16" rx="5"/></g><text class="u" x="281" y="437" text-anchor="start">Human</text>
+</svg>
+<svg class="arch tall" viewBox="0 0 350 858" aria-hidden="true"><defs><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4" fill="none" stroke="#fff" stroke-width="1.6"/></marker></defs>
+<g class="src"><rect x="40" y="1" width="125" height="48" rx="12"/><text class="t" x="102.5" y="29.5">Case brief</text></g>
+<g class="src"><rect x="184" y="1" width="125" height="48" rx="12"/><text class="t" x="246.5" y="29.5">Workbooks</text></g>
+<g class="code"><rect x="24" y="96" width="94" height="56" rx="12"/><text class="t" x="71.0" y="120.1">Knowledge</text><text class="t" x="71.0" y="136.9">graph</text></g>
+<g class="code"><rect x="127" y="96" width="94" height="56" rx="12"/><text class="t" x="174.0" y="120.1">RAG</text><text class="t" x="174.0" y="136.9">index</text></g>
+<g class="code"><rect x="230" y="96" width="94" height="56" rx="12"/><text class="t" x="277.0" y="120.1">Financial</text><text class="t" x="277.0" y="136.9">ledger</text></g>
+<path class="e " d="M90 49C90 71.5 71 71.5 71 94" marker-end="url(#at)"/>
+<path class="e " d="M115 49C115 71.5 165 71.5 165 94" marker-end="url(#at)"/>
+<path class="e " d="M235 49C235 71.5 183 71.5 183 94" marker-end="url(#at)"/>
+<path class="e " d="M258 49C258 71.5 277 71.5 277 94" marker-end="url(#at)"/>
+<rect class="box" x="14" y="86" width="320" height="76" rx="18"/><path class="e " d="M174 162V200" marker-end="url(#at)"/>
+<g class="llm"><rect x="104" y="202" width="140" height="56" rx="12"/><text class="t" x="174.0" y="226.0">Planner</text><text class="u" x="174.0" y="245.0">picks the agents</text></g>
+<g class="llm"><rect x="24" y="314" width="94" height="48" rx="12"/><text class="t" x="71.0" y="342.5">Strategy</text></g>
+<path class="e " d="M174 258C174 285.0 71 285.0 71 312" marker-end="url(#at)"/>
+<g class="llm"><rect x="127" y="314" width="94" height="48" rx="12"/><text class="t" x="174.0" y="342.5">Finance</text></g>
+<path class="e " d="M174 258C174 285.0 174 285.0 174 312" marker-end="url(#at)"/>
+<g class="llm"><rect x="230" y="314" width="94" height="48" rx="12"/><text class="t" x="277.0" y="342.5">Operations</text></g>
+<path class="e " d="M174 258C174 285.0 277 285.0 277 312" marker-end="url(#at)"/>
+<path class="e soft" d="M40 162V312" marker-end="url(#at)"/>
+<text class="u" x="48" y="216" text-anchor="start">shared</text>
+<text class="u" x="48" y="232" text-anchor="start">evidence</text>
+<path class="e " d="M71 362C71 387.0 174 387.0 174 412" marker-end="url(#at)"/>
+<path class="e " d="M174 362C174 387.0 174 387.0 174 412" marker-end="url(#at)"/>
+<path class="e " d="M277 362C277 387.0 174 387.0 174 412" marker-end="url(#at)"/>
+<g class="code"><rect x="94" y="414" width="160" height="56" rx="12"/><text class="t" x="174.0" y="438.0">Code checks</text><text class="u" x="174.0" y="457.0">citations, numbers</text></g>
+<path class="e " d="M174 470V496" marker-end="url(#at)"/>
+<g class="llm"><rect x="94" y="498" width="160" height="56" rx="12"/><text class="t" x="174.0" y="522.0">Critic agent</text><text class="u" x="174.0" y="541.0">settles conflicts</text></g>
+<path class="e " d="M174 554V580" marker-end="url(#at)"/>
+<g class="man"><rect x="94" y="582" width="160" height="56" rx="12"/><text class="t" x="174.0" y="606.0">Human review</text><text class="u" x="174.0" y="625.0">what is unresolved</text></g>
+<path class="e " d="M174 638V664" marker-end="url(#at)"/>
+<g class="llm"><rect x="94" y="666" width="160" height="56" rx="12"/><text class="t" x="174.0" y="690.0">Writer agent</text><text class="u" x="174.0" y="709.0">cites every claim</text></g>
+<path class="e " d="M174 722V748" marker-end="url(#at)"/>
+<g class="src"><rect x="94" y="750" width="160" height="56" rx="12"/><text class="t" x="174.0" y="774.0">Recommendation</text><text class="u" x="174.0" y="793.0">go, pilot or pass</text></g>
+<path class="e loop" d="M254 526H328Q344 526 344 510V246Q344 230 328 230H246" marker-end="url(#at)"/>
+<text class="u" x="262" y="550" text-anchor="start">finds a gap:</text>
+<text class="u" x="262" y="566" text-anchor="start">go again, up</text>
+<text class="u" x="262" y="582" text-anchor="start">to 3 rounds</text>
+<g class="llm"><rect x="30" y="840" width="22" height="14" rx="4"/></g><text class="u" x="59" y="852" text-anchor="start">LLM agent</text>
+<g class="code"><rect x="142" y="840" width="22" height="14" rx="4"/></g><text class="u" x="171" y="852" text-anchor="start">Plain code</text>
+<g class="man"><rect x="254" y="840" width="22" height="14" rx="4"/></g><text class="u" x="283" y="852" text-anchor="start">Human</text>
+</svg></div>
+<div class="mid-h"><h3>Evals on four architectures</h3><p>Six tasks, 24 runs, scored by code with no LLM judge.</p></div>
+<div class="grid"><div class="g c s3 ev"><h3>Single LLM call</h3><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="var(--gold)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="80 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px var(--gold))"/></svg><div><b>80<small>%</small></b>accuracy</div></div><dl class="rows"><div><dt>Valid citations</dt><dd>72%</dd></div><div><dt>Per run</dt><dd>$0.03</dd></div></dl></div><div class="g c s3 ev"><h3>Multi-agent RAG</h3><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="97 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px #fff)"/></svg><div><b>97<small>%</small></b>accuracy</div></div><dl class="rows"><div><dt>Valid citations</dt><dd>100%</dd></div><div><dt>Per run</dt><dd>$0.30</dd></div></dl></div><div class="g c s3 ev"><h3>Multi-agent GraphRAG</h3><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="97 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px #fff)"/></svg><div><b>97<small>%</small></b>accuracy</div></div><dl class="rows"><div><dt>Valid citations</dt><dd>100%</dd></div><div><dt>Per run</dt><dd>$0.28</dd></div></dl></div><div class="g c s3 ev"><h3>GraphRAG with a planner</h3><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="92" fill="none" stroke="var(--track)" stroke-width="11"/><circle cx="102" cy="102" r="92" fill="none" stroke="var(--g)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 8px var(--g))"/></svg><div><b>100<small>%</small></b>accuracy</div></div><dl class="rows"><div><dt>Valid citations</dt><dd>100%</dd></div><div><dt>Per run</dt><dd>$0.27</dd></div></dl></div></div>
+<div class="grid got" style="margin-top:18px">
+<div class="g c s4"><h3>GraphRAG</h3><p class="n">80<span> to </span>100%</p><p class="sm">Took accuracy on the multi-hop task from 80% to 100%, because the facts it needed were spread across the source.</p></div>
+<div class="g c s4"><h3>Model routing</h3><p class="n">45%<small>cheaper</small></p><p class="sm">Cut the cost per run by 45% by moving the specialist agents to a smaller model. Accuracy held in a two-task test.</p></div>
+<div class="g c s4"><h3>Prompt caching</h3><p class="n">$0.30<small>from $0.59</small></p><p class="sm">Brought a run from $0.59 down to $0.30 on the same two tasks.</p></div></div>
+</div>
+</main>
+<footer id="contact"><section><div class="in"><div class="g end-c"><div><h2>Let's talk</h2><p>Always happy to talk AI or running.</p></div><div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></section></footer>
+<script src="/assets/site.js?v=2"></script>
+</body></html>

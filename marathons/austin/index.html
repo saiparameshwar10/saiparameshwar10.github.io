@@ -1,204 +1,46 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Austin Marathon</title>
-<meta name="claude:search" content="A seven-week training plan for the Austin Marathon on February 14, 2027, from post-race recovery through a two-week taper. It shows a live countdown, this week's runs, weekly mileage bars, target paces and race weekend timing. Dark, airy design with a downtown Austin skyline at night and green accents, in the style of a fitness app.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%233ee08f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap">
-<style>
-:root{color-scheme:dark;--bg:#07090b;--ink:#f4f5f7;--ink2:#9ba1ac;--line:#1f2427;--soft:#11161a;--g:#3ee08f;--g2:#b9f6d4;--gd:#1d6b47;--gold:#f6b13d}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--g);outline-offset:4px;border-radius:6px}
-.in{max-width:1240px;margin:auto;padding:0 48px}
-.mut{color:var(--ink2)}
-h2{font-weight:500;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.03em}
-h3{font-weight:500;font-size:14px;line-height:20px;color:var(--ink2)}
-section{padding:112px 0 0}
-section>.in>p.mut{max-width:62ch;margin-top:14px;font-size:17px}
-
-/* hero */
-.hero{position:relative;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;
- background:radial-gradient(120% 70% at 60% 100%,oklch(0.38 0.11 158 / .55),transparent 60%),radial-gradient(60% 40% at 20% 92%,oklch(0.45 0.13 155 / .35),transparent 70%),linear-gradient(#07090b 30%,#0a1411)}
-.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 34% 9%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 58% 22%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 77% 12%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 91% 30%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 46% 33%,#fff4 50%,transparent 51%);pointer-events:none}
-.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:max(42dvh,300px);display:block}
-.hero>.in{width:100%}
-.sky .lit{animation:tw 6s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.55}to{opacity:1}}
-nav.top{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 28px;padding-top:28px;padding-bottom:8px}
-nav.top>a{font-weight:500;font-size:17px;text-decoration:none;line-height:44px;letter-spacing:-.01em}
-nav.top div{display:flex;gap:26px}nav.top div a{color:var(--ink2);text-decoration:none;line-height:44px}nav.top div a:hover{color:var(--ink)}
-.hgrid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px 72px;align-content:start;padding-top:clamp(40px,9vh,104px);padding-bottom:max(36dvh,260px)}
-.kick{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--g2)}
-.kick i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 6px oklch(0.8 0.17 155 / .16)}
-.hero h1{font-weight:500;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.045em;margin-top:18px}
-.cd{display:flex;align-items:baseline;gap:18px;margin-top:28px}
-.cd b{font-weight:300;font-size:clamp(96px,13vw,176px);line-height:.85;letter-spacing:-.07em;color:var(--g);font-variant-numeric:tabular-nums}
-.cd span{font-size:19px;line-height:1.35;color:var(--ink2);max-width:12ch}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;align-self:end;padding:28px;border-radius:24px;background:rgb(10 14 13 / .55);border:1px solid rgb(255 255 255 / .08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.stats .n{font-weight:300;font-size:44px;line-height:1;letter-spacing:-.04em;margin-top:8px}
-.stats .n small{font-size:16px;letter-spacing:0;color:var(--ink2);font-weight:400;margin-left:4px}
-
-/* this week */
-.now{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px 72px;align-items:start;margin-top:48px}
-.now .big{font-weight:300;font-size:clamp(64px,8vw,104px);line-height:.9;letter-spacing:-.06em;margin-top:12px}
-.now .big small{font-size:20px;letter-spacing:0;color:var(--ink2);margin-left:6px}
-.phase{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:6px 14px;border-radius:999px;background:var(--soft);font-size:14px}
-.phase i{width:8px;height:8px;border-radius:50%}
-.days{display:grid;gap:0}
-.day{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
-.day:first-child{border:0}
-.day .d{font-size:14px;color:var(--ink2);line-height:1.3}.day .d b{display:block;color:var(--ink);font-weight:500;font-size:16px}
-.day .w b{font-weight:500}.day .w p{font-size:15px;color:var(--ink2);line-height:1.45;margin-top:2px}
-.day .mi{text-align:right;font-weight:300;font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.day.done{opacity:.42}
-.day.today{position:relative;background:linear-gradient(90deg,oklch(0.8 0.17 155 / .12),transparent 70%);border-radius:16px;border-color:transparent;padding-left:16px;margin-left:-16px}
-.day.today .d b{color:var(--g)}
-.day.today+.day{border-color:transparent}
-.tag{font-size:12px;line-height:20px;padding:0 8px;border-radius:999px;background:var(--g);color:#04130b;font-weight:500;margin-left:8px;vertical-align:2px}
-
-/* bars */
-.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;align-items:end;height:300px;margin-top:56px}
-.bar{display:flex;flex-direction:column;justify-content:end;height:100%;gap:10px;text-align:center}
-.bar .v{font-weight:300;font-size:26px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.bar i{display:block;border-radius:12px;background:#1b2421;transition:height .6s cubic-bezier(.2,.8,.2,1)}
-.bar.cur i{background:linear-gradient(oklch(0.86 0.16 155),oklch(0.66 0.16 157))}
-.bar.cur .v{color:var(--g)}
-.bar.race i{background:repeating-linear-gradient(135deg,#2a2618 0 8px,#221f15 8px 16px);outline:1px solid #f6b13d55}
-.bx{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:14px;text-align:center;font-size:14px;color:var(--ink2);line-height:1.35}
-.bx b{display:block;color:var(--ink);font-weight:500}
-
-/* weeks */
-.wks{margin-top:48px}
-.wk{display:grid;grid-template-columns:minmax(0,3fr) 90px repeat(4,minmax(0,2fr));gap:24px;padding:28px 0;border-top:1px solid var(--line);align-items:start}
-.wk:first-child{border:0}
-.wk h4{margin:0;font-weight:500;font-size:19px;letter-spacing:-.01em}
-.wk .dt{font-size:14px;color:var(--ink2);margin-top:2px}
-.wk .tot{font-weight:300;font-size:34px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.wk .tot small{display:block;font-size:13px;color:var(--ink2);letter-spacing:0;margin-top:6px}
-.wk .r{font-size:15px;line-height:1.45}.wk .r span{display:block;font-size:13px;color:var(--ink2)}.wk .r b{font-weight:500}
-.wk.cur{background:linear-gradient(90deg,oklch(0.8 0.17 155 / .1),transparent 80%);border-radius:20px;border-color:transparent;padding-left:20px;margin-left:-20px;padding-right:20px;margin-right:-20px}
-.wk.cur+.wk{border-color:transparent}
-.wk .phase{margin-top:12px}
-
-/* paces */
-.pace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
-.pc{padding:32px;border-radius:24px;background:var(--soft);border:1px solid rgb(255 255 255 / .05)}
-.pc .n{font-weight:300;font-size:clamp(44px,5vw,60px);line-height:1;letter-spacing:-.05em;margin:14px 0 14px;font-variant-numeric:tabular-nums}
-.pc .n small{font-size:17px;letter-spacing:0;color:var(--ink2);font-weight:400;margin-left:4px}
-.pc p{font-size:15px;line-height:1.5}
-.pc.gp{background:linear-gradient(160deg,oklch(0.36 0.09 158),oklch(0.22 0.05 160));border-color:oklch(0.6 0.14 157 / .35)}
-.pc.gp .n{color:var(--g2)}.pc.gp p,.pc.gp h3{color:#cfe9db}
-
-/* notes */
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 64px;margin-top:48px}
-.notes h3{color:var(--ink);font-size:18px;line-height:26px}
-.notes ul{margin-top:14px;display:grid;gap:12px;font-size:15px;line-height:1.5;color:var(--ink2)}
-.notes li{padding-left:18px;position:relative}.notes li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gd)}
-
-/* race weekend */
-.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
-.tl:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--line),var(--g) 70%,var(--gold))}
-.tl li{padding-right:32px;position:relative}
-.tl li:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--g);margin-bottom:22px;position:relative}
-.tl li:last-child:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 8px #f6b13d26}
-.tl b{display:block;font-weight:500;font-size:19px;letter-spacing:-.01em}
-.tl .t{font-weight:300;font-size:36px;letter-spacing:-.04em;line-height:1.1;margin:6px 0 8px}
-.tl p{font-size:15px;line-height:1.5;color:var(--ink2);max-width:30ch}
-
-footer{margin-top:128px;padding:32px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
-
-@media(max-width:959px){.in{padding:0 24px}.hgrid{grid-template-columns:minmax(0,1fr);padding-bottom:max(30dvh,220px)}.sky{height:max(34dvh,240px)}.now{grid-template-columns:minmax(0,1fr)}.pace,.notes{grid-template-columns:minmax(0,1fr)}
- .wk{grid-template-columns:minmax(0,1fr) 80px;gap:14px 16px}.wk .r{grid-column:1/-1;display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px}.wk .r span{font-size:14px}
- .tl{grid-template-columns:minmax(0,1fr);gap:36px}.tl:before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(var(--line),var(--g) 70%,var(--gold))}.tl li{padding-left:44px}.tl li:before{position:absolute;left:0;top:4px;margin:0}
- section{padding-top:88px}}
-@media(max-width:599px){.in{padding:0 16px}.stats{padding:22px;gap:26px 20px}.stats .n{font-size:36px}.bars{gap:6px;height:220px}.bx{gap:6px;font-size:12px}.bar .v{font-size:18px}.day{grid-template-columns:72px minmax(0,1fr) 44px;gap:12px}.day .mi{font-size:22px}nav.top div{gap:18px}.cd{gap:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
-
-<header class="hero">
-<nav class="top in" aria-label="Sections"><a href="https://www.saiparameshwar.online/">Sai Parameshwar</a><div><a href="https://www.saiparameshwar.online/marathons/">All marathons</a><a href="#week">This week</a><a href="#plan">Plan</a><a href="#race">Race day</a></div></nav>
-<div class="hgrid in">
-<div>
-<p class="kick"><i></i>Ascension Seton Austin Marathon</p>
-<h1>Austin, February 14.<br><span class="mut">26.2 through the city.</span></h1>
-<div class="cd"><b id="cd">50</b><span id="cdt">days to the 7:00 AM start</span></div>
-</div>
-<div class="stats" aria-label="Plan at a glance">
-<div><h3>Weeks</h3><div class="n">7</div></div>
-<div><h3>Peak week</h3><div class="n">37<small>mi</small></div></div>
-<div><h3>Longest run</h3><div class="n">18<small>mi</small></div></div>
-<div><h3>Goal pace</h3><div class="n">9:45<small>/mi</small></div></div>
-</div>
-</div>
-<svg class="sky" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#2b3566">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%233f56a8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/base.css?v=2">
+<link rel="stylesheet" href="/assets/glass.css?v=2">
+</head><body data-v="austin">
+<a class="to-main" href="#main">Skip to content</a>
+<div class="scene" aria-hidden="true"><img src="/assets/scene.webp" alt=""><svg class="sky" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><pattern id="win" width="9" height="13" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#fff4d6" opacity=".13"/></pattern>
-<pattern id="win2" width="31" height="47" patternUnits="userSpaceOnUse" patternTransform="translate(4 6)"><rect x="2" y="3" width="3" height="4" fill="#3ee08f" opacity=".75"/></pattern>
-<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#07090b" stop-opacity=".9"/></linearGradient></defs>
-<g fill="#0f1a16"><rect x="-10" y="191" width="42" height="229"/><rect x="36" y="209" width="50" height="211"/><rect x="102" y="327" width="30" height="93"/><rect x="142" y="189" width="50" height="231"/><rect x="196" y="210" width="42" height="210"/><rect x="254" y="229" width="64" height="191"/><rect x="334" y="271" width="42" height="149"/><rect x="392" y="197" width="42" height="223"/><rect x="444" y="314" width="30" height="106"/><rect x="478" y="253" width="30" height="167"/><rect x="512" y="209" width="50" height="211"/><rect x="578" y="221" width="64" height="199"/><rect x="652" y="296" width="64" height="124"/><rect x="726" y="321" width="30" height="99"/><rect x="760" y="275" width="64" height="145"/><rect x="834" y="253" width="64" height="167"/><rect x="908" y="184" width="64" height="236"/><rect x="982" y="181" width="64" height="239"/><rect x="1050" y="323" width="50" height="97"/><rect x="1110" y="247" width="42" height="173"/><rect x="1168" y="276" width="30" height="144"/><rect x="1214" y="258" width="50" height="162"/><rect x="1268" y="207" width="30" height="213"/><rect x="1314" y="308" width="64" height="112"/><rect x="1388" y="225" width="30" height="195"/><rect x="1422" y="255" width="30" height="165"/></g>
-<g fill="#040605"><g id="city"><rect x="0" y="282" width="26" height="138"/><rect x="28" y="266" width="40" height="154"/><rect x="72" y="267" width="40" height="153"/><rect x="112" y="322" width="48" height="98"/><rect x="166" y="310" width="48" height="110"/><rect x="214" y="332" width="40" height="88"/><rect x="258" y="257" width="40" height="163"/><rect x="302" y="258" width="40" height="162"/><rect x="344" y="290" width="34" height="130"/><rect x="382" y="359" width="34" height="61"/><rect x="416" y="284" width="26" height="136"/><rect x="446" y="350" width="26" height="70"/><rect x="476" y="251" width="34" height="169"/><rect x="516" y="286" width="48" height="134"/><rect x="570" y="348" width="56" height="72"/><rect x="626" y="285" width="56" height="135"/><rect x="686" y="250" width="34" height="170"/><rect x="720" y="295" width="48" height="125"/><rect x="770" y="303" width="40" height="117"/><rect x="812" y="258" width="48" height="162"/><rect x="864" y="328" width="56" height="92"/><rect x="920" y="256" width="26" height="164"/><rect x="946" y="325" width="40" height="95"/><rect x="986" y="340" width="26" height="80"/><rect x="1018" y="273" width="26" height="147"/><rect x="1044" y="299" width="48" height="121"/><rect x="1094" y="311" width="56" height="109"/><rect x="1156" y="298" width="40" height="122"/><rect x="1202" y="307" width="48" height="113"/><rect x="1250" y="300" width="40" height="120"/><rect x="1296" y="303" width="34" height="117"/><rect x="1336" y="288" width="26" height="132"/><rect x="1364" y="270" width="48" height="150"/><rect x="1416" y="304" width="56" height="116"/><path d="M190 420V350H240V328H360V350H410V420Z"/><path d="M262 328V292H338V328Z"/><path d="M264 292C264 244 286 224 300 222C314 224 336 244 336 292Z"/><path d="M293 224V206H307V224Z"/><path d="M298.5 206V188H301.5V206Z"/><rect x="470" y="210" width="54" height="210"/><rect x="530" y="170" width="44" height="250"/><rect x="600" y="190" width="58" height="230"/><rect x="780" y="180" width="52" height="240"/><rect x="1060" y="200" width="60" height="220"/><rect x="1130" y="150" width="46" height="270"/><rect x="1190" y="220" width="58" height="200"/><rect x="1270" y="240" width="50" height="180"/><path d="M690 420V170L698 158V144L708 130V116L721.0 98L734 116V130L744 144V158L752 170V420Z"/><path d="M719.8 98V68H722.2V98Z"/><path d="M860 420V88Q860 70 885.0 70Q910 70 910 88V420Z"/><path d="M960 420V360H1034V420Z"/><path d="M960 360V314H1034V360Z"/><path d="M972 314V268H1046V314Z"/><path d="M954 268V222H1028V268Z"/><path d="M976 222V176H1050V222Z"/><path d="M962 176V130H1036V176Z"/><path d="M974 130V84H1048V130Z"/><path d="M1235 220V110M1180 120H1300M1235 110L1180 120M1235 110L1300 120" fill="none" stroke="#040605" stroke-width="2"/></g></g>
+<pattern id="win2" width="31" height="47" patternUnits="userSpaceOnUse" patternTransform="translate(4 6)"><rect x="2" y="3" width="3" height="4" fill="#ffd79a" opacity=".75"/></pattern>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#141b44" stop-opacity=".9"/></linearGradient></defs>
+<g fill="#3d4b86"><rect x="-10" y="191" width="42" height="229"/><rect x="36" y="209" width="50" height="211"/><rect x="102" y="327" width="30" height="93"/><rect x="142" y="189" width="50" height="231"/><rect x="196" y="210" width="42" height="210"/><rect x="254" y="229" width="64" height="191"/><rect x="334" y="271" width="42" height="149"/><rect x="392" y="197" width="42" height="223"/><rect x="444" y="314" width="30" height="106"/><rect x="478" y="253" width="30" height="167"/><rect x="512" y="209" width="50" height="211"/><rect x="578" y="221" width="64" height="199"/><rect x="652" y="296" width="64" height="124"/><rect x="726" y="321" width="30" height="99"/><rect x="760" y="275" width="64" height="145"/><rect x="834" y="253" width="64" height="167"/><rect x="908" y="184" width="64" height="236"/><rect x="982" y="181" width="64" height="239"/><rect x="1050" y="323" width="50" height="97"/><rect x="1110" y="247" width="42" height="173"/><rect x="1168" y="276" width="30" height="144"/><rect x="1214" y="258" width="50" height="162"/><rect x="1268" y="207" width="30" height="213"/><rect x="1314" y="308" width="64" height="112"/><rect x="1388" y="225" width="30" height="195"/><rect x="1422" y="255" width="30" height="165"/></g>
+<g fill="#1a2352"><g id="city"><rect x="0" y="282" width="26" height="138"/><rect x="28" y="266" width="40" height="154"/><rect x="72" y="267" width="40" height="153"/><rect x="112" y="322" width="48" height="98"/><rect x="166" y="310" width="48" height="110"/><rect x="214" y="332" width="40" height="88"/><rect x="258" y="257" width="40" height="163"/><rect x="302" y="258" width="40" height="162"/><rect x="344" y="290" width="34" height="130"/><rect x="382" y="359" width="34" height="61"/><rect x="416" y="284" width="26" height="136"/><rect x="446" y="350" width="26" height="70"/><rect x="476" y="251" width="34" height="169"/><rect x="516" y="286" width="48" height="134"/><rect x="570" y="348" width="56" height="72"/><rect x="626" y="285" width="56" height="135"/><rect x="686" y="250" width="34" height="170"/><rect x="720" y="295" width="48" height="125"/><rect x="770" y="303" width="40" height="117"/><rect x="812" y="258" width="48" height="162"/><rect x="864" y="328" width="56" height="92"/><rect x="920" y="256" width="26" height="164"/><rect x="946" y="325" width="40" height="95"/><rect x="986" y="340" width="26" height="80"/><rect x="1018" y="273" width="26" height="147"/><rect x="1044" y="299" width="48" height="121"/><rect x="1094" y="311" width="56" height="109"/><rect x="1156" y="298" width="40" height="122"/><rect x="1202" y="307" width="48" height="113"/><rect x="1250" y="300" width="40" height="120"/><rect x="1296" y="303" width="34" height="117"/><rect x="1336" y="288" width="26" height="132"/><rect x="1364" y="270" width="48" height="150"/><rect x="1416" y="304" width="56" height="116"/><path d="M190 420V350H240V328H360V350H410V420Z"/><path d="M262 328V292H338V328Z"/><path d="M264 292C264 244 286 224 300 222C314 224 336 244 336 292Z"/><path d="M293 224V206H307V224Z"/><path d="M298.5 206V188H301.5V206Z"/><rect x="470" y="210" width="54" height="210"/><rect x="530" y="170" width="44" height="250"/><rect x="600" y="190" width="58" height="230"/><rect x="780" y="180" width="52" height="240"/><rect x="1060" y="200" width="60" height="220"/><rect x="1130" y="150" width="46" height="270"/><rect x="1190" y="220" width="58" height="200"/><rect x="1270" y="240" width="50" height="180"/><path d="M690 420V170L698 158V144L708 130V116L721.0 98L734 116V130L744 144V158L752 170V420Z"/><path d="M719.8 98V68H722.2V98Z"/><path d="M860 420V88Q860 70 885.0 70Q910 70 910 88V420Z"/><path d="M960 420V360H1034V420Z"/><path d="M960 360V314H1034V360Z"/><path d="M972 314V268H1046V314Z"/><path d="M954 268V222H1028V268Z"/><path d="M976 222V176H1050V222Z"/><path d="M962 176V130H1036V176Z"/><path d="M974 130V84H1048V130Z"/><path d="M1235 220V110M1180 120H1300M1235 110L1180 120M1235 110L1300 120" fill="none" stroke="#1a2352" stroke-width="2"/></g></g>
 <use href="#city" fill="url(#win)" stroke="none"/>
 <use href="#city" fill="url(#win2)" stroke="none" class="lit"/>
 <rect y="380" width="1440" height="40" fill="url(#fade)"/>
-</svg>
-
-</header>
-
-<main>
-<section id="week"><div class="in">
-<h2 id="nowh">This week</h2>
-<p class="mut" id="nows">Four runs: easy Monday, a workout Wednesday, easy Thursday, long run Sunday. Tuesday is off.</p>
-<div class="now">
-<div><h3 id="nowl">Week 1 of 7</h3><div class="big" id="nowt">21<small>mi</small></div><p class="phase" id="nowp"><i style="background:var(--g2)"></i>Recover</p></div>
-<ol class="days" id="days"></ol>
-</div>
-</div></section>
-
-<section id="plan"><div class="in">
-<h2>Back to your Dallas peak, then sharp for Austin</h2>
-<p class="mut">Dallas left you the base. Seven weeks is enough to finish recovering, build back to about 37 miles with one 18-miler, and taper fresh.</p>
-<div class="bars" id="bars" role="img" aria-label="Weekly miles: 21, 27, 31, 37, 33, 25, then race week"></div>
-<div class="bx" id="bx"></div>
-<div class="wks" id="wks"></div>
-</div></section>
-
-<section id="paces"><div class="in">
-<h2>Three paces do all the work</h2>
-<p class="mut">You entered 9:30 on your registration. Your Dallas pace was 10:06, so 9:45 to 10:00 is the honest target, with 9:30 as the stretch if the 18 feels easy.</p>
-<div class="pace">
-<div class="pc"><h3>Easy</h3><div class="n">10:45<small>/mi or slower</small></div><p class="mut">Under 153 bpm outside, 11:20 or slower on the treadmill. Most of your miles live here.</p></div>
-<div class="pc"><h3>Tempo</h3><div class="n">8:40<small>to 8:50</small></div><p class="mut">Just under your 8:24 threshold. Wednesday workouts in weeks 3, 4 and 6.</p></div>
-<div class="pc gp"><h3>Goal pace</h3><div class="n">9:45<small>to 10:00</small></div><p>A 4:16 to 4:22 finish. Practised in the week 4 and 5 long runs.</p></div>
-</div>
-</div></section>
-
-<section id="around"><div class="in">
-<h2>Around the runs</h2>
-<div class="notes">
-<div><h3>Lifting</h3><ul><li>Keep the upper and lower split through week 5, with leg sets 1 to 2 reps short of failure.</li><li>Week 6: one lighter lower day on Monday.</li><li>Race week: light upper on Monday only, nothing Thursday to Saturday.</li></ul></div>
-<div><h3>Around classes</h3><ul><li>Weeks 1 and 2 land before spring classes, so they're the easiest to nail.</li><li>Weekday runs go early, before class.</li><li>Keep 48 hours between Sunday's long run and the workout. If Wednesday is packed, move it to Thursday.</li></ul></div>
-<div><h3>Long runs</h3><ul><li>From 14 miles up, rehearse race morning: coffee, banana, PB&amp;J, a gel every 40 to 45 minutes.</li><li>The course rolls in the first half, so put hills in the week 4 and 5 long runs.</li><li>Keep fountain stops short on the 18.</li></ul></div>
-<div><h3>If the legs say no</h3><ul><li>Still heavy or sore in week 1: repeat it before moving on.</li><li>Missed a long run: skip it, and jump at most 3 miles the next Sunday.</li><li>The 18 felt rough: set goal pace to 10:00.</li></ul></div>
-</div>
-</div></section>
-
-<section id="race"><div class="in">
-<h2>Race weekend</h2>
-<p class="mut">There's no race-morning packet pickup, so get your bib at the expo.</p>
-<ol class="tl">
-<li><b>Friday, Feb 12</b><div class="t">11 AM to 7 PM</div><p>Expo opens. Pick up your bib Friday so Saturday is feet up. Keep the night early.</p></li>
-<li><b>Saturday, Feb 13</b><div class="t">9 AM to 6 PM</div><p>Expo's last day. A 2-mile shakeout, carb-heavy meals, gear laid out.</p></li>
-<li><b>Sunday, Feb 14</b><div class="t">7:00 AM</div><p>First wave. Run the first 3 miles at 10:00 to 10:15, then settle into goal pace.</p></li>
-</ol>
-</div></section>
+</svg></div>
+<nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai Parameshwar</a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/projects/">Projects</a></li><li><a href="/marathons/" aria-current="true">Marathons</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
+<main id="main">
+<header class="in ahero"><div class="top"><p>Ascension Seton Austin Marathon</p><h1>Austin, February 14.<br><span>26.2 through the city.</span></h1><div class="cd"><b id="cd">50</b><span id="cdt">days to the 7:00 AM start</span></div></div>
+<div class="g stats" aria-label="Plan at a glance"><div><h3>Weeks</h3><div class="n">7</div></div><div><h3>Peak week</h3><div class="n">37<small>mi</small></div></div><div><h3>Longest run</h3><div class="n">18<small>mi</small></div></div><div><h3>Goal pace</h3><div class="n">9:45<small>/mi</small></div></div></div></header>
+<section id="week"><div class="in"><h2 id="nowh">This week</h2><p class="sub" id="nows">Four runs: easy Monday, a workout Wednesday, easy Thursday, long run Sunday. Tuesday is off.</p><div class="grid"><div class="g c s4"><h3 id="nowl">Week 1 of 7</h3><div class="n" id="nowt" style="font-size:104px;margin-top:26px">21<small>mi</small></div><p class="phase" id="nowp"></p></div><ol class="g c s8" id="days"></ol></div></div></section>
+<section id="plan"><div class="in"><h2>Back to your Dallas peak, then sharp for Austin</h2><p class="sub">Dallas left you the base. Seven weeks is enough to finish recovering, build back to about 37 miles with one 18-miler, and taper fresh.</p><div class="g c"><div class="bars" id="bars" role="img" aria-label="Weekly miles: 21, 27, 31, 37, 33, 25, then race week"></div><div class="bx" id="bx"></div></div><div class="g c wks" id="wks"></div></div></section>
+<section id="paces"><div class="in"><h2>Three paces do all the work</h2><p class="sub">You entered 9:30 on your registration. Your Dallas pace was 10:06, so 9:45 to 10:00 is the honest target, with 9:30 as the stretch if the 18 feels easy.</p><div class="grid"><div class="g c pc s4"><h3>Easy</h3><div class="n">10:45<small>/mi or slower</small></div><p class="sm">Under 153 bpm outside, 11:20 or slower on the treadmill. Most of your miles live here.</p></div><div class="g c pc s4"><h3>Tempo</h3><div class="n">8:40<small>to 8:50</small></div><p class="sm">Just under your 8:24 threshold. Wednesday workouts in weeks 3, 4 and 6.</p></div><div class="g c pc gp s4"><h3>Goal pace</h3><div class="n">9:45<small>to 10:00</small></div><p class="sm">A 4:16 to 4:22 finish. Practised in the week 4 and 5 long runs.</p></div></div></div></section>
+<section id="around"><div class="in"><h2>Around the runs</h2><div class="grid notes">
+<div class="g c s6"><h3>Lifting</h3><ul><li>Keep the upper and lower split through week 5, with leg sets 1 to 2 reps short of failure.</li><li>Week 6: one lighter lower day on Monday.</li><li>Race week: light upper on Monday only, nothing Thursday to Saturday.</li></ul></div>
+<div class="g c s6"><h3>Around classes</h3><ul><li>Weeks 1 and 2 land before spring classes, so they're the easiest to nail.</li><li>Weekday runs go early, before class.</li><li>Keep 48 hours between Sunday's long run and the workout. If Wednesday is packed, move it to Thursday.</li></ul></div>
+<div class="g c s6"><h3>Long runs</h3><ul><li>From 14 miles up, rehearse race morning: coffee, banana, PB&amp;J, a gel every 40 to 45 minutes.</li><li>The course rolls in the first half, so put hills in the week 4 and 5 long runs.</li><li>Keep fountain stops short on the 18.</li></ul></div>
+<div class="g c s6"><h3>If the legs say no</h3><ul><li>Still heavy or sore in week 1: repeat it before moving on.</li><li>Missed a long run: skip it, and jump at most 3 miles the next Sunday.</li><li>The 18 felt rough: set goal pace to 10:00.</li></ul></div>
+</div></div></section>
+<section id="race"><div class="in"><h2>Race weekend</h2><p class="sub">There's no race-morning packet pickup, so get your bib at the expo.</p><ol class="grid tl"><li class="g c s4"><h3>Friday, Feb 12</h3><div class="t">11 AM to 7 PM</div><p>Expo opens. Pick up your bib Friday so Saturday is feet up. Keep the night early.</p></li><li class="g c s4"><h3>Saturday, Feb 13</h3><div class="t">9 AM to 6 PM</div><p>Expo's last day. A 2-mile shakeout, carb-heavy meals, gear laid out.</p></li><li class="g c s4 gp"><h3>Sunday, Feb 14</h3><div class="t">7:00 AM</div><p>First wave. Run the first 3 miles at 10:00 to 10:15, then settle into goal pace.</p></li></ol><p class="sm mut" style="margin-top:20px">Plan written December 26, 2026. Weekdays move once spring classes are set. Race times from the race's 2027 weekend schedule.</p></div></section>
 </main>
-
-<footer><div class="in"><span>Plan written December 26, 2026. Weekdays move once spring classes are set.</span><span>Race times from the race's 2027 weekend schedule.</span></div></footer>
-
+<footer id="contact"><section><div class="in"><div class="g end-c"><div><h2>Let's talk</h2><p>Always happy to talk AI or running.</p></div><div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></section></footer>
+<script src="/assets/site.js?v=2"></script>
 <script>
 {
 const W=[
