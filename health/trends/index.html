@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/base.css?v=6">
+<link rel="stylesheet" href="/assets/base.css?v=6"><link rel="stylesheet" href="/assets/health-nav.css?v=1">
 <style>
 :root{color-scheme:dark;--bg:#0a0b0d;--ink:#f4f5f7;--ink2:#9ba1ac;--line:#22252b;--soft:#14161a;--up:#86a8ff;--down:#ff8f6b;--hi:#4fe0a6;--mid:#ffcf66;--lo:#ff6f61;
 --c-me:var(--ink);--c-rec:#2fd19c;--c-run:#5b85ff;--c-race:#f6b13d;--c-body:#a294ff;--c-str:#ff7a55}
@@ -20,9 +20,10 @@ button,input,summary{font:400 15px/20px Geist,"Helvetica Neue",Arial,sans-serif;
 :focus-visible{outline:2px solid var(--up);outline-offset:4px;border-radius:6px}.scroll{overflow-x:auto}
 @media(max-width:959px){.wrap{padding:40px 24px 64px}}@media(max-width:599px){.wrap{padding:32px 16px 56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.home{display:none}@media(max-width:640px){.home{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 6px;color:#fff;text-decoration:none;font-size:15px;font-weight:500}.home svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}}
 </style></head><body>
 <div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
+<nav class="site-nav g" aria-label="Main"><a class="mark" href="/" onclick="try{sessionStorage.setItem('play-name-video','1')}catch{}">Sai<span class="surname">&nbsp;Parameshwar</span></a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/#work">Projects</a></li><li><a href="/marathons/">Marathons</a></li><li><a href="/health/" aria-current="true">Health</a></li><li class="x"><a href="/#contact">Contact</a></li></ul></nav>
+<div class="health-nav g"><nav aria-label="Health pages"><a href="../index.html#today">Today</a><a href="../index.html#recovery">Recovery</a><a href="../index.html#running">Running</a><a href="#trends">Trends</a><a href="#graph">Graph</a></nav></div>
 <div class="wrap">
 <style>
 .top{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:end;justify-content:space-between}.top p{max-width:52ch;margin-top:16px}
@@ -55,7 +56,6 @@ details{margin-top:48px}summary{color:var(--up);min-height:44px;display:inline-f
 @media(max-width:899px){section{margin-top:80px}.rk{grid-template-columns:minmax(0,1fr) 48px;gap:8px 16px}.rk .mut{grid-column:1/-1;grid-row:3}.rk .bar{grid-column:1/-1}.rk .val{grid-column:2;grid-row:1}}
 </style>
 <style>
-.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-bottom:72px}.nav h1{font-size:18px;letter-spacing:-.01em;line-height:44px}.nav nav{display:flex;gap:28px}.nav a{color:var(--ink2);text-decoration:none;line-height:44px}.nav a[aria-current]{color:var(--ink);font-weight:500}
 .view[hidden]{display:none}.view>h2:first-child,.vh{font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.035em}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:end}.score{font-weight:300;font-size:clamp(130px,17vw,216px);line-height:.82;letter-spacing:-.07em;margin:28px 0 28px -8px}.band{font-weight:500;font-size:22px;letter-spacing:-.015em}.hero p.say{font-size:19px;line-height:1.5;max-width:40ch;margin-top:8px;color:var(--ink2)}
 .days{display:flex;align-items:end;gap:4px;height:230px}.days i{flex:1;border-radius:4px;opacity:.55;min-height:4px}.days i:last-child{opacity:1}.ax2{display:flex;justify-content:space-between;color:var(--ink2);font-size:14px;margin-top:12px}
@@ -70,13 +70,12 @@ details{margin-top:48px}summary{color:var(--up);min-height:44px;display:inline-f
 .pc{display:grid;gap:28px;margin-top:36px}.pc .n{font-weight:300;font-size:36px;letter-spacing:-.035em;line-height:1.1}
 .goals{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.goals h3{color:var(--ink);font-size:18px;line-height:26px}.goals .n{font-weight:200;font-size:clamp(40px,4.2vw,56px);letter-spacing:-.045em;line-height:1.1;margin:36px 0 8px;white-space:nowrap}@media(max-width:899px){.goals{grid-template-columns:minmax(0,1fr);gap:12px}.goals .n{margin-top:20px}}.g1{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,6fr);gap:40px;padding:32px 0;border-top:1px solid var(--line);align-items:start}.g1:first-child{border:0}.g1 h3{color:var(--ink);font-size:18px;line-height:26px}.g1 .n{font-weight:300;font-size:36px;letter-spacing:-.035em;line-height:1.1}
 .n small{letter-spacing:0!important;font-size:15px!important;line-height:20px}
-@media(max-width:899px){.nav{margin-bottom:40px}.hero,.vit,.act,.two{grid-template-columns:minmax(0,1fr);gap:48px}.vit{margin-top:64px;gap:36px}.hb{grid-template-columns:minmax(0,1fr) 60px;gap:10px 16px}.hb .tr{grid-column:1/-1;grid-row:2;margin:6px 0}.g1{grid-template-columns:minmax(0,1fr);gap:10px}.days{height:150px;gap:2px}.wk{gap:6px}}
+@media(max-width:899px){.hero,.vit,.act,.two{grid-template-columns:minmax(0,1fr);gap:48px}.vit{margin-top:64px;gap:36px}.hb{grid-template-columns:minmax(0,1fr) 60px;gap:10px 16px}.hb .tr{grid-column:1/-1;grid-row:2;margin:6px 0}.g1{grid-template-columns:minmax(0,1fr);gap:10px}.days{height:150px;gap:2px}.wk{gap:6px}}
 </style>
 <style>
 /* glass surfaces. Everything above sets layout; this sets the look. */
 :root{--bg:#1a3a30;--ink:#fff;--ink2:rgba(255,255,255,.8);--line:rgba(255,255,255,.17);--soft:rgba(255,255,255,.13);--up:#b3c6ff;--down:#ffb09a;--hi:#6fe3a4;--mid:#ffcf66;--lo:#ff8f86;--c-rec:#6fe3a4;--c-run:#9db6ff;--c-race:#ffb057;--c-body:#c3baff;--c-str:#ff9f86}
-body{background:none}.wrap{padding-top:16px;max-width:1288px}
-.nav{position:sticky;top:max(16px,env(safe-area-inset-top));width:100%;height:56px;margin:0 0 48px;flex-wrap:nowrap;gap:8px;padding:0 8px 0 22px;z-index:5}.nav h1{white-space:nowrap;font-size:16px}.nav nav{gap:2px}.nav nav a{padding:0 16px;min-height:40px;line-height:40px;border-radius:20px;font-size:15px;color:#fff}.nav nav a:hover{background:rgba(255,255,255,.12)}.nav nav a[aria-current]{background:rgba(255,255,255,.92);color:var(--navy)}
+body{background:none}.wrap{padding-top:28px;max-width:1288px}
 :is(.hero>div,.vit>div,.act>div,.hab,.two>div,.goals>div,.sm>div,#rank,.main>div,#p,.gaps>div,details){position:relative;border-radius:28px;padding:28px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%),rgba(14,42,33,.56);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17),inset 0 1px 0 rgba(255,255,255,.22),0 18px 44px rgba(4,20,14,.24)}
 .hero{height:auto;min-height:0;padding:0;justify-content:normal;align-items:stretch;gap:18px}.hero>div:last-child{display:flex;flex-direction:column;justify-content:flex-end}
 .vit,.act,.two,.sm,.gaps{gap:18px}.vit{margin-top:18px}.act{align-items:stretch}.main{gap:18px}.sm{margin-top:32px}details{margin-top:18px;padding-block:10px}
@@ -85,15 +84,11 @@ section{margin-top:88px;padding-top:0}.st{background:var(--line)}.st i,.wk i{bac
 .fld input,select{background:rgba(255,255,255,.13);color:#fff}select option{color:#111}.fld input::placeholder{color:rgba(255,255,255,.7)}.go,#cp{background:rgba(255,255,255,.92);color:var(--navy)}
 #g .hub text{stroke:#24506a}.mt .name{background:#21453a}#q{background:rgba(14,42,33,.56);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}#q::placeholder{color:#fff}.rk:hover b,.lk:hover b{color:#fff;text-decoration:underline;text-underline-offset:4px}
 #rank{padding-block:10px}.two{margin-top:24px}.hab{margin-top:18px}#hab{margin-top:14px}.hab .hb:last-child{padding-bottom:0}h3.tt{color:var(--ink);font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-.02em}@media(max-width:899px){.hab{margin-top:12px}}
-@media(max-width:899px){.nav{margin-bottom:24px}.hero,.vit,.act,.two{gap:12px}section{margin-top:64px}}
-@media(max-width:599px){:is(.hero>div,.vit>div,.act>div,.hab,.two>div,.goals>div,.sm>div,#rank,.main>div,#p,.gaps>div,details){padding:22px;border-radius:24px}.nav{padding-left:16px}.nav h1{font-size:14px}.nav nav a{padding:0 10px;font-size:14px}.main>div{padding:16px 6px}.wrap{padding-top:12px}}
-.nav nav{overflow-x:auto;scrollbar-width:none;border-radius:22px}.nav nav a{flex:none}@media(max-width:640px){.nav h1{display:none}.nav{padding:0 8px!important}.nav nav{width:100%;justify-content:space-between}.nav nav a{padding:0 9px!important}}
+@media(max-width:899px){.hero,.vit,.act,.two{gap:12px}section{margin-top:64px}}
+@media(max-width:599px){:is(.hero>div,.vit>div,.act>div,.hab,.two>div,.goals>div,.sm>div,#rank,.main>div,#p,.gaps>div,details){padding:22px;border-radius:24px}.main>div{padding:16px 6px}.wrap{padding-top:20px}}
 @media(prefers-reduced-transparency:reduce){:is(.hero>div,.vit>div,.act>div,.hab,.two>div,.goals>div,.sm>div,#rank,.main>div,#p,.gaps>div,details){background:#1a3a30;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
-<a class="home mark" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Sai Parameshwar</a>
-<header class="nav g"><h1><a href="/" style="color:inherit">Sai Parameshwar</a></h1><nav aria-label="Health pages"><a href="../index.html#today">Today</a><a href="../index.html#recovery">Recovery</a><a href="../index.html#running">Running</a><a href="#trends">Trends</a><a href="#graph">Graph</a></nav></header>
-
-<main class="view" id="v-trends"><h2 class="vh">Month by month</h2><p class="mut" style="margin-top:16px">The large number is December, through the 25th. Pace is outdoors at 145 to 165 bpm.</p><div class="sm" id="sm"></div><details><summary>See every month</summary><div class="scroll"><table class="mt" id="mt"></table></div></details>
+<main class="view" id="v-trends"><h1 class="vh">Month by month</h1><p class="mut" style="margin-top:16px">The large number is December, through the 25th. Pace is outdoors at 145 to 165 bpm.</p><div class="sm" id="sm"></div><details><summary>See every month</summary><div class="scroll"><table class="mt" id="mt"></table></div></details>
 <section><h2>Strongest connections</h2><p class="mut">Scored from 0, no link, to 1, lockstep. Moving together doesn't prove that one causes the other.</p><div id="rank"></div></section>
 <section><h2>What helps me, and what costs me</h2><div class="two"><div><h3 class="tt">My long runs land on low mornings</h3><p class="mut" style="margin-top:12px">Average HRV by morning. Tuesday is my best day of the week. Saturday and Sunday are my worst, yet Sunday carries about 65% more training load than any other day. Bars start at 34 ms.</p><div class="wk" id="week"></div></div>
 <div><h3 class="tt">My easy days aren't that easy</h3><p class="mut" style="margin-top:12px">Since October, 22 of my 28 outdoor runs over 2 miles averaged in zone 3.</p><div class="pc"><div><h3>Easy outside, under 153 bpm</h3><div class="n">10:46<small class="mut"> /mi or slower</small></div></div><div><h3>Easy on the treadmill</h3><div class="n">11:22<small class="mut"> /mi or slower</small></div></div><div><h3>Where most outdoor runs land</h3><div class="n">10:01<small class="mut"> /mi, zone 3</small></div></div></div></div></div>
@@ -103,7 +98,7 @@ section{margin-top:88px;padding-top:0}.st{background:var(--line)}.st i,.wk i{bac
 <div><h3>Faster 5K</h3><p class="mut">My best so far, May 9</p><div class="n">26:27</div><p class="mut">About 8:30 a mile</p></div>
 <div><h3>3:30 marathon</h3><p class="mut">Long term</p><div class="n">3:30</div><p class="mut">8:01 a mile</p></div></div></section>
 </main>
-<main class="view" id="v-graph" hidden><header class="top"><div><h2 class="vh">How it all connects</h2><p class="mut">A year of Garmin data, from December 22, 2025 to December 25, 2026. Pick a point or a line.</p></div><div class="find"><input id="q" type="search" list="ql" placeholder="Search" aria-label="Find a node"><datalist id="ql"></datalist></div></header>
+<main class="view" id="v-graph" hidden><header class="top"><div><h1 class="vh">How it all connects</h1><p class="mut">A year of Garmin data, from December 22, 2025 to December 25, 2026. Pick a point or a line.</p></div><div class="find"><input id="q" type="search" list="ql" placeholder="Search" aria-label="Find a node"><datalist id="ql"></datalist></div></header>
 <div class="tabs" id="chips"></div>
 <div class="main"><div><svg id="g" role="group" aria-label="Knowledge graph"></svg>
 <div class="key"><span><svg><path d="M1 3H23" stroke="var(--up)" stroke-width="2.5" stroke-linecap="round"/></svg>Rise together</span><span><svg><path d="M2 3H23" stroke="var(--down)" stroke-width="2.5" stroke-dasharray=".1 5.5" stroke-linecap="round"/></svg>One up, one down</span><span><svg><path d="M1 3H23" stroke="var(--ink2)" stroke-opacity=".5"/></svg>Event or context</span></div></div>
@@ -179,7 +174,7 @@ const K={"eff":{"sleep7":[2.8,124,42.5,39.7,4.0],"two7":[2.9,52,43.2,40.3,3.2],"
 const HN={two7:['Two nights of 7+ hours in a row'],sleep7:['One night of 7+ hours'],rest:['A full rest day'],lift:['Lifting without running','No clear effect, so lift days are cheap'],evening:['Running after 5 PM'],am:['Running before 10 AM','I sleep 6.2 hours before these, 6.9 before late runs'],hard:['A hard training day','Load of 150 or more'],sleep6:['Under 6 hours of sleep','My biggest cost, and it happened on 75 nights']};
 $('hab').innerHTML=Object.keys(HN).map(k=>[k,...K.eff[k]]).sort((a,b)=>b[1]-a[1]).map(([k,d,n])=>{const w=Math.abs(d)/5*50,c=k=='lift'?'#5b616d':d>0?'var(--hi)':'var(--lo)';return`<div class="hb"><span><b>${HN[k][0]}</b><span class="mut">${HN[k][1]||n+' mornings'}</span></span><span class="tr"><i style="${d>0?'left:50%':'right:50%'};width:${w}%;background:${c}"></i></span><span class="val">${d>0?'+':'−'}${Math.abs(d).toFixed(1)} ms</span></div>`}).join('');
 $('week').innerHTML=K.week.map(w=>`<div class="${w[0]=='Tue'?'b':/S/.test(w[0])?'w':''}"><em>${Math.round(w[1])}</em><i style="height:${(w[1]-34)*13}px"></i>${w[0]}</div>`).join('');
-const route=()=>{const v=location.hash=='#graph'?'graph':'trends';document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!='v-'+v);document.querySelectorAll('.nav nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(v=='graph')build()};
+const route=()=>{const v=location.hash=='#graph'?'graph':'trends';document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!='v-'+v);document.querySelectorAll('.health-nav nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(v=='graph')build()};
 addEventListener('hashchange',route);
 chips();panel();route();const ro=new ResizeObserver(()=>{if(svg.clientWidth&&(svg.clientWidth!=W||svg.clientHeight!=H))build()});ro.observe(svg);
 }
