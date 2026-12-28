@@ -45,13 +45,13 @@ body{min-height:100svh;font-size:17px;
 .word>.mid{position:relative;width:var(--aw);height:var(--H);display:flex;align-items:center;justify-content:center}
 .a{opacity:0;transform:scale(.5);transition:opacity .3s ease,transform 1s var(--ease)}
 .win{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);transform:translate(-50%,-50%);overflow:hidden;
-  background:url(/assets/name-tall.jpg) 50% 37%/cover,#a8546a url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASoUABQAPpE+mkkloyKhKAqosBIJQBhQAYthfZzAioyBoi9a6Z9mHlGzOAAA/vpofL/E37A4WvUlPCCQgy6w/PSR6Izhj/mccLHHHLIH870r+gXtR3Ateea/AFVkdDaLJvqPjyhMsXv8P94Se7WtDgSmhT6YMZdbGb9A/zeZrfS9q2xu/d8ilFwPSkX31f6vYqPnG3M39QH4GI4fJCkXl4z6mtqLgQPQ+iiqAMusAqARaBkL0KAAAA==) 50% 37%/cover;border-radius:999px;clip-path:inset(0 round 999px);
-  transition:clip-path 1s var(--ease),opacity .3s ease}
-.win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 37%;opacity:0;transition:opacity .3s ease}
-.win video.on{opacity:1}
+  background:url(/assets/name-tall.jpg) 50% 37%/var(--W) auto,#a8546a url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASoUABQAPpE+mkkloyKhKAqosBIJQBhQAYthfZzAioyBoi9a6Z9mHlGzOAAA/vpofL/E37A4WvUlPCCQgy6w/PSR6Izhj/mccLHHHLIH870r+gXtR3Ateea/AFVkdDaLJvqPjyhMsXv8P94Se7WtDgSmhT6YMZdbGb9A/zeZrfS9q2xu/d8ilFwPSkX31f6vYqPnG3M39QH4GI4fJCkXl4z6mtqLgQPQ+iiqAMusAqARaBkL0KAAAA==) 50% 37%/cover;border-radius:999px;isolation:isolate;
+  transition:width 1s var(--ease),height 1s var(--ease),opacity .3s ease} /* sized, not clipped: Safari can draw a moving clip-path over video as a square */
+.win :is(video,img){position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);max-width:none;transform:translate(-50%,-50%);object-fit:cover;object-position:50% 37%;opacity:0;transition:opacity .3s ease}
+.win :is(video,img).on{opacity:1}
 .closed .s,.closed .i{transform:none}
 .closed .a{opacity:1;transform:none}
-.closed .win{opacity:0;clip-path:inset(31% var(--side) round 999px)}
+.closed .win{opacity:0;width:var(--aw);height:calc(var(--H)*.38)}
 
 main{width:var(--col);padding:20px 20px 0;text-align:center}
 ul{list-style:none;display:grid;gap:12px;margin-top:8px}
@@ -99,11 +99,27 @@ li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.
   const wait = ms => new Promise(r => setTimeout(r, ms));
   document.querySelectorAll('li').forEach((li, k) => li.style.setProperty('--n', k + 1));
 
-  /* the still picture stays up if the phone blocks autoplay, as Low Power Mode does */
   vid.addEventListener('playing', () => vid.classList.add('on'));
   /* the clip's last half second dissolves into its first, so restarting there hides the seam */
   vid.addEventListener('ended', () => { vid.currentTime = .5; vid.play().catch(() => {}); });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(() => {});
+  /* Low Power Mode blocks video but still moves pictures, so the same clip steps in as an animated picture.
+     It also covers a video that hasn't started after 4 seconds. A tap on the window can still start the real one. */
+  let moving = null;
+  function picture() {
+    if (moving || vid.classList.contains('on')) return;
+    moving = new Image(); moving.alt = '';
+    moving.onload = () => moving.classList.add('on');
+    moving.src = '/assets/name-tall.webp';
+    vid.before(moving);
+  }
+  const play = () => vid.play().catch(e => { if (e.name === 'NotAllowedError') picture(); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    play(); setTimeout(picture, 4000);
+    /* phones pause the video when someone opens a link or switches apps, so start it again when they come back */
+    const back = () => { if (!document.hidden && vid.paused) play(); };
+    document.addEventListener('visibilitychange', back); addEventListener('pageshow', back);
+  }
+  word.addEventListener('click', play);
 
   /* fit the window between S and I, and find how far down the middle of the screen is */
   function size() {

@@ -60,7 +60,7 @@ const $=id=>document.getElementById(id);
   function set(on) {
     if (on === open) return;
     open = on; word.classList.toggle('open', on); word.setAttribute('aria-expanded', on);
-    if (on) { if (vid.currentTime) vid.currentTime = 0; vid.play().catch(() => {}); rescue(); }
+    if (on) { if (vid.currentTime) vid.currentTime = 0; vid.play().catch(e => { if (e.name === 'NotAllowedError') picture(); }); rescue(); }
   }
 
   /* the video in the window */
@@ -70,6 +70,16 @@ const $=id=>document.getElementById(id);
   vid.addEventListener('playing', () => vid.classList.add('on'));
   vid.addEventListener('ended', () => { vid.currentTime = LOOP; vid.play().catch(() => {}); });
   vid.src = FILM;
+  /* Low Power Mode blocks video but still moves pictures, so the same clip steps in as an animated picture */
+  const still = word.querySelector('.win img');
+  let moving = null;                                         /* settles true once the animated picture is showing */
+  const picture = () => moving ??= (async () => {
+    const src = FILM.replace('.mp4', '.webp'), img = new Image();
+    img.src = src;
+    try { await img.decode(); } catch { return false; }
+    word.querySelector('.win source')?.remove(); still.src = src;
+    return true;
+  })();
   /* Chrome can sit on a dead connection to the site for minutes. Asking without credentials uses a fresh one. */
   let asking = false;
   function rescue() {
@@ -94,10 +104,10 @@ const $=id=>document.getElementById(id);
     const me = ++turn;
     if (document.hidden) await new Promise(done => document.addEventListener('visibilitychange', done, { once: true }));
     if (me !== turn) return;
-    /* open at once over the still, and start counting when the video really moves. If it never does (Low Power Mode, a dead connection), the still shows for a moment and the window closes. */
-    const moving = new Promise(done => vid.addEventListener('playing', () => done(true), { once: true }));
+    /* open at once over the still, and start counting when the video really moves. In Low Power Mode the animated picture plays once instead. On a dead connection the still shows for a moment. Then the window closes. */
+    const started = new Promise(done => vid.addEventListener('playing', () => done(true), { once: true }));
     if (open) { vid.currentTime = 0; vid.play().catch(() => {}); } else set(true);
-    const blocked = vid.play().then(() => moving, e => e.name === 'NotAllowedError' ? wait(2500) : moving);
+    const blocked = vid.play().then(() => started, e => e.name === 'NotAllowedError' ? Promise.race([picture(), wait(3000)]).then(ok => wait(ok ? 3400 : 1500)) : started);
     await Promise.race([blocked, wait(8000)]);
     try { localStorage.setItem(SEEN, '1'); } catch {}
     if (me !== turn) return;
