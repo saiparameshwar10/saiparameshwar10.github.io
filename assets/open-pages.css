@@ -1,0 +1,53 @@
+/* The open layout for the project and marathon pages: no cards. Loads after glass.css and open.css. */
+main .g{border-radius:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}main .g:before{content:none}
+main a.g:hover,main a.g:active{transform:none}
+main .grid{gap:clamp(56px,6vw,88px) clamp(32px,5vw,72px)}
+main .pill{border:0;padding:0;font-size:16px}main .pill i,main .phase i{display:none}
+main .in>h2,.vs h2,.fig h2,main .mid-h h3{font-weight:500;font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.04em;max-width:20ch}
+main .in>h2+.sub{margin:calc(-1*clamp(12px,3vw,40px)) 0 clamp(40px,5vw,64px);font-size:18px}
+.text h2,.end h2,.how h3,.notes h3,.ev h3,.got h3,.pc h3{font-weight:500;font-size:clamp(22px,2vw,27px);line-height:1.2;letter-spacing:-.025em}
+/* page top: clear picture, big name */
+.top{min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;padding-block:0 16svh}
+.top h1{font-size:clamp(44px,8vw,116px);line-height:.95;letter-spacing:-.055em;max-width:13ch}.top .lede{max-width:34ch;margin-top:28px;font-size:clamp(19px,1.9vw,25px);text-shadow:0 1px 16px rgba(8,30,22,.5)}.top .meta{color:#fff;margin-top:18px;text-shadow:0 1px 12px rgba(8,30,22,.6)}
+.top .big1{font-weight:200;font-size:clamp(72px,15vw,220px);line-height:.88;letter-spacing:-.06em;margin-left:-.05em;max-width:none}
+.top .go{align-self:flex-start;margin-top:26px;font-size:clamp(19px,1.9vw,25px);font-weight:500;text-shadow:0 1px 16px rgba(8,30,22,.5)}
+.top+.in{margin-top:clamp(40px,6vw,80px)}
+/* project pages */
+.story+.in{margin-top:clamp(110px,13vw,190px)!important}
+.story{align-items:start}.fig{top:112px}.fig h2{font-size:clamp(26px,2.5vw,34px);margin-bottom:32px}
+.text{gap:clamp(48px,5vw,72px)}.text p,.how p,.end p{font-size:17px;line-height:1.6;max-width:62ch}.text h2{margin-bottom:12px}
+.how .hb,.how .rows{margin-top:26px}
+.pitch{gap:clamp(28px,6vw,88px);font-size:clamp(19px,1.7vw,23px);line-height:1.45;letter-spacing:-.01em}
+.diagram{margin-top:clamp(72px,9vw,120px)}section .diagram{margin-top:0}
+.mid-h{margin:clamp(96px,12vw,170px) 0 clamp(36px,4vw,56px)}.mid-h p{font-size:18px;margin-top:12px}
+.ev h3{min-height:2.4em}.ev.pk h3{min-height:3.4em}.ev .ring,.vs .ring{width:auto;margin:14px 0 22px}main .ring svg{display:none}main .ring div{position:static;display:block;text-align:left;font-size:16px;line-height:1.4}main .ring b{display:block;font-size:clamp(76px,8.4vw,122px);line-height:.95;letter-spacing:-.065em;margin-bottom:10px}main .ring b small{font-size:.42em}
+.ev.tp .sm{text-align:left;margin-top:-14px}
+.vs{gap:clamp(32px,6vw,96px)}.vs .ring{margin:0}.vs .ring b{font-size:clamp(110px,15vw,210px)}.vs p{font-size:18px}
+.got.grid{margin-top:clamp(80px,9vw,130px)!important}.got .n{white-space:nowrap;font-size:clamp(46px,4.6vw,64px);margin:16px 0 18px}
+.pk.on{box-shadow:none}.pk.on h3:after{content:"";display:block;width:44px;height:3px;background:var(--g);margin-top:12px}.pk h3:after{content:"";display:block;width:44px;height:3px;background:rgba(255,255,255,.35);margin-top:12px}.pk li{font-size:18px;border:0;padding:7px 0}
+.vs.one h2{font-weight:300;font-size:clamp(38px,6vw,88px);line-height:1.04;letter-spacing:-.05em;max-width:none}
+.hb i,.dv i{height:4px;border-radius:0}.hb i:before,.dv i:before,.dv .p:before,.dv .m:before{border-radius:0}
+.chart p{margin-bottom:28px}.key{font-size:15px;margin-top:22px}
+.text .out{margin-top:0}.out a.t,.text .out a.t{all:unset}
+@media(max-width:860px){main .grid{column-gap:16px}.fig{top:0}.vs{grid-template-columns:minmax(0,1fr)}.vs>div:first-child{grid-column:auto}}
+@media(max-width:620px){.top{padding-bottom:12svh}.ev.s3{grid-column:1/-1}.ev h3,.ev.pk h3{min-height:0}.ev:not(.pk) .ring b{font-size:92px}.bodyfig img{height:auto;min-height:0;width:min(66vw,280px)}.vs .ring{width:auto}}
+
+/* marathons: the list */
+.ra{position:relative;display:block;text-decoration:none}main .ra h2{margin:0;max-width:none;font-weight:500;font-size:clamp(36px,5.2vw,72px);line-height:1;letter-spacing:-.045em}.ra .dt{font-size:clamp(18px,1.6vw,21px);margin-top:16px}
+.ra .num{font-weight:200;font-size:clamp(150px,25vw,360px);line-height:.8;letter-spacing:-.07em;margin:clamp(48px,6vw,88px) 0 0 -.05em}.ra .num small{display:block;font-size:clamp(20px,2vw,28px);font-weight:400;letter-spacing:-.01em;line-height:1.3;margin:28px 0 0 .3em}
+.ra .t2{display:inline-block;margin-top:24px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-decoration-thickness:1px;text-underline-offset:.28em;font-size:17px}.ra:hover .t2{text-decoration-color:#fff}
+.aus{padding:clamp(80px,9vw,130px) 0 clamp(180px,20vw,300px);overflow:hidden}.aus .in{position:relative;z-index:1}.aus .mini{position:absolute;left:0;bottom:0;width:100%;height:clamp(260px,34vw,520px);-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}
+.dalr{padding-top:clamp(110px,13vw,190px)}.dalr .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}.dalr .route{display:block;width:100%;height:auto}.dalr .num{font-size:clamp(84px,11.4vw,164px);margin-top:clamp(36px,4vw,56px)}
+@media(max-width:860px){.dalr .in{grid-template-columns:minmax(0,1fr)}.dalr .route{order:2}}
+
+/* marathons: a race page */
+.ahero{padding-bottom:0;min-height:0}.ahero .top{min-height:calc(100svh - 72px);padding-bottom:9svh}.ahero h1{max-width:none;font-size:clamp(40px,6.4vw,92px)}.ahero h1 span{color:#fff}.ahero p{text-shadow:0 1px 16px rgba(8,30,22,.5)}.ahero.dal h1{font-size:clamp(38px,5vw,72px)}.cd{margin-top:clamp(32px,5vw,64px);text-shadow:0 2px 40px rgba(8,30,22,.35)}
+.stats{gap:40px clamp(24px,4vw,56px);padding:clamp(56px,7vw,96px) 0 0!important}.stats>div,.stats>div+div{padding:0;border:0}.stats h3{font-size:17px;color:#fff}.stats .n{font-size:clamp(52px,6.6vw,96px);line-height:.95;margin-top:12px}
+.day{padding:22px 0}.day .w b{font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em}.day .w p{font-size:16px}.day .mi{font-size:clamp(38px,4.2vw,58px);line-height:1}
+.tag{background:none;color:var(--g);padding:0;font-size:14px}
+.bars{height:clamp(240px,32vw,420px);align-items:stretch}.bar i,main .b16 .bar i{max-width:none;border-radius:0;background:rgba(255,255,255,.34)}.bar.cur i,main .b16 .bar.cur i{background:var(--g);box-shadow:none}.bar.race i,main .b16 .bar.race i{background:var(--gold)}.bar{align-items:flex-start}.bar .v{font-weight:200;font-size:clamp(22px,3.4vw,46px);line-height:1}.bx{text-align:left}
+.wks{margin-top:clamp(64px,8vw,110px);padding:0}.wk{padding:26px 0}.wk h4{font-size:20px;letter-spacing:-.02em}.wk .tot{font-size:50px}
+.pc .n{font-size:clamp(64px,8vw,116px);line-height:.95;margin:18px 0 22px}.pc .n small{display:block;margin:12px 0 0;letter-spacing:0;line-height:1.3}.pc p{font-size:17px;line-height:1.55}
+.notes ul{font-size:17px;gap:14px}.notes li{padding:0}.notes li:before{content:none}
+.tl .t{font-size:clamp(32px,3.4vw,46px);margin:10px 0 16px}.tl p{font-size:17px}
+@media(max-width:620px){.stats .n{font-size:52px}.stats .n small{font-size:14px}.day{padding:18px 0}.pc .n{font-size:88px}}

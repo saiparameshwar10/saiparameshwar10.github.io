@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/base.css?v=6">
 <link rel="stylesheet" href="/assets/glass.css?v=16">
+<link rel="stylesheet" href="/assets/open.css?v=1">
+<link rel="stylesheet" href="/assets/open-pages.css?v=1">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -22,11 +24,10 @@
 </head><body>
 <a class="to-main" href="#main">Skip to content</a>
 <div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
-<nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai<span class="ln">&nbsp;Parameshwar</span></a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/#work">Projects</a></li><li><a href="/marathons/" aria-current="page">Marathons</a></li><li><a href="/health/">Health</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
+<nav class="nav g" aria-label="Main"><a class="mark" href="/">Sai<span class="ln">&nbsp;Parameshwar</span></a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/#work">Projects</a></li><li><a href="/marathons/" aria-current="page">Marathons</a></li><li class="x"><a href="#contact">Contact</a></li></ul></nav>
 <main id="main">
-<div class="in top"><h1>Marathons</h1><p class="lede">Every 26.2 I've trained for, with the plan behind it.</p></div>
-<div class="in grid">
-<a class="g c race s7" href="/marathons/austin/"><svg class="mini" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<div class="in top"><h1 class="big1">Marathons</h1><p class="lede">Every 26.2 I've trained for, with the plan behind it.</p></div>
+<a class="ra aus" href="/marathons/austin/"><div class="in"><h2>Austin Marathon</h2><p class="dt">Sunday, February 14, 2027</p><div class="num" id="cd">7<small>weeks to go</small></div><span class="t2">See my 7-week plan</span></div><svg class="mini" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><pattern id="win" width="9" height="13" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#fff4d6" opacity=".13"/></pattern>
 <pattern id="win2" width="31" height="47" patternUnits="userSpaceOnUse" patternTransform="translate(4 6)"><rect x="2" y="3" width="3" height="4" fill="#ffd79a" opacity=".75"/></pattern>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0b2a22" stop-opacity=".9"/></linearGradient></defs>
@@ -35,12 +36,11 @@
 <use href="#city" fill="url(#win)" stroke="none"/>
 <use href="#city" fill="url(#win2)" stroke="none" class="lit"/>
 <rect y="380" width="1440" height="40" fill="url(#fade)"/>
-</svg><div><span class="pill"><i></i>Up next, 7-week plan</span></div><h2>Austin Marathon</h2><p>Sunday, February 14, 2027</p><div class="n" id="cd">7<small>weeks to go</small></div></a>
-<a class="g c race s5" href="/marathons/dallas/"><img class="route" src="/assets/dallas-route.webp" width="851" height="704" alt="My route, from downtown Dallas out around White Rock Lake and back"><div><span class="pill" style="--k:var(--gold)"><i></i>Finished, 16-week plan</span></div><h2>Dallas Marathon</h2><p>Sunday, December 13, 2026</p><div class="n">4:24:46<small>finish time</small></div></a>
-</div>
+</svg></a>
+<a class="ra dalr" href="/marathons/dallas/"><div class="in"><img class="route" src="/assets/dallas-route.webp" width="851" height="704" alt="My route, from downtown Dallas out around White Rock Lake and back"><div><h2>Dallas Marathon</h2><p class="dt">Sunday, December 13, 2026</p><div class="num">4:24:46<small>finish time</small></div><span class="t2">See my 16-week plan</span></div></div></a>
 </main>
-<footer id="contact"><section><div class="in"><div class="g end-c"><div><h2>Let's talk</h2><p>Always happy to talk AI or running.</p></div><div class="out"><a href="#contact" id="mail">Contact me</a><a href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></section></footer>
-<script src="/assets/site.js?v=3"></script>
+<footer id="contact" class="bye"><div class="in"><h2>Let's talk</h2><p class="say2">Always happy to talk AI or running.</p><div class="ln2"><a class="t" href="#contact" id="mail">Contact me</a><a class="t" href="https://linkedin.com/in/saiparameshwar" target="_blank" rel="noopener">LinkedIn</a><a class="t" href="https://github.com/saiparameshwar10" target="_blank" rel="noopener">GitHub</a></div></div><div class="in"><div class="foot"><span>Sai Parameshwar, Austin, Texas</span><span>2026</span></div></div></footer>
+<script src="/assets/site.js?v=4"></script>
 <script>
 {const t=new Date(),d=Math.round((new Date(2027,1,14)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5),e=document.getElementById('cd');
 if(d>13)e.innerHTML=Math.round(d/7)+'<small>weeks to go</small>';else if(d>1)e.innerHTML=d+'<small>days to go</small>';else if(d===1)e.innerHTML='1<small>day to go</small>';else if(d===0)e.innerHTML='Today<small>7:00 AM start</small>';else e.innerHTML='26.2<small>done</small>';}

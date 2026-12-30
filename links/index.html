@@ -54,11 +54,11 @@ body{min-height:100svh;font-size:17px;
 .closed .win{opacity:0;width:var(--aw);height:calc(var(--H)*.38)}
 
 main{width:var(--col);padding:20px 20px 0;text-align:center}
-ul{list-style:none;display:grid;gap:10px;margin-top:8px}
-a.btn{display:flex;flex-direction:column;justify-content:center;padding:14px 18px;min-height:64px;border-radius:32px;text-decoration:none;transition:transform .2s var(--ease),background-color .2s}
-a.btn:hover{background-color:rgba(44,92,72,.6)}a.btn:active{transform:scale(.98)}
-a.btn strong{display:block;font-weight:500;font-size:18px;line-height:1.25}a.btn span{display:block;font-size:14px;line-height:1.4;color:var(--soft);margin-top:2px}
-a.btn.lead{background:rgba(255,255,255,.92);color:var(--navy)}a.btn.lead span{color:#3f5c50}a.btn.lead:hover{background:#fff}
+ul{list-style:none;display:grid;gap:6px;margin-top:18px}
+/* plain big links, no buttons */
+a.btn{display:block;padding:11px 8px;font-size:clamp(23px,6.6vw,30px);line-height:1.2;letter-spacing:-.03em;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1px;text-underline-offset:.26em;text-shadow:0 1px 18px rgba(8,30,22,.55);text-wrap:balance;transition:text-decoration-color .2s}
+a.btn:hover,a.btn:active{text-decoration-color:#fff}a.btn strong{font-weight:500}
+.scene:after{background:rgba(7,36,37,.34);opacity:1}
 
 /* links rise in one after another once the word is on its way up */
 li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.45s + var(--n,0)*.07s)}
@@ -86,12 +86,11 @@ li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.
 </h1>
 <main>
   <ul>
-    <li><a class="btn lead" href="https://www.instagram.com/movingwithsai/"><strong>Fitness page</strong></a></li>
-    <li><a class="btn g" href="https://bit.ly/sai-strava"><strong>Strava</strong></a></li>
-    <li><a class="btn g" href="/marathons/austin/"><strong>Austin Marathon Training Plan</strong></a></li>
-    <li><a class="btn g" href="/marathons/dallas/"><strong>Dallas Marathon Training Plan</strong></a></li>
-    <li><a class="btn g" href="/health/"><strong>My health dashboard</strong></a></li>
-    <li><a class="btn g" href="mailto:sai.parameshwar.2001@gmail.com"><strong>Email me</strong></a></li>
+    <li><a class="btn" href="https://www.instagram.com/movingwithsai/"><strong>Fitness page</strong></a></li>
+    <li><a class="btn" href="https://bit.ly/sai-strava"><strong>Strava</strong></a></li>
+    <li><a class="btn" href="/marathons/austin/"><strong>Austin Marathon Training Plan</strong></a></li>
+    <li><a class="btn" href="/marathons/dallas/"><strong>Dallas Marathon Training Plan</strong></a></li>
+    <li><a class="btn" href="mailto:sai.parameshwar.2001@gmail.com"><strong>Email me</strong></a></li>
   </ul>
 </main>
 <script>

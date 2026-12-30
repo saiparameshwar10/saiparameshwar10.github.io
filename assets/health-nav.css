@@ -14,3 +14,39 @@ html{scroll-padding-top:144px}
 .health-nav{position:relative;top:0;width:auto;max-width:none;margin-inline:16px}.health-nav nav{justify-content:space-between}.health-nav nav a{padding:0 10px;font-size:14px}}
 @media(max-width:430px){.site-nav{padding-left:16px}.site-nav .mark{font-size:14px}.site-nav ul{gap:0}.site-nav ul a{padding:0 8px}}
 @media(max-width:385px){.site-nav .mark{font-size:15px}.site-nav .surname{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.site-nav ul a{padding:0 11px}.health-nav nav{gap:0}.health-nav nav a{padding:0 8px}}
+
+/* Dec 30: health left the main menu; the dashboard is reached from its project page. This also covers a rebuild from the Mac that still has the old menu. */
+.site-nav li:has(>a[href="/health/"]){display:none}
+.site-nav ul a[href="/#work"]{background:rgba(255,255,255,.92);color:var(--navy);font-weight:500}
+
+/* The open look: no cards, on a darker picture. These come after style.css and site.css; body makes them win over the inline styles on Trends. */
+body .scene:after{background:rgba(7,36,37,.7);opacity:1}
+body .site-nav.g{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%),rgba(10,42,40,.74)}
+body .health-nav.g{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}body .health-nav.g:before{content:none}
+@media(min-width:621px){body .health-nav.g{background:rgba(10,42,40,.74);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}}
+body .health-nav nav a[aria-current]{background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}
+/* dashboard */
+body .app .g{border-radius:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}body .app .g:before{content:none}
+.app{max-width:1232px}
+.app h1{font-size:clamp(40px,4.4vw,60px);line-height:1;letter-spacing:-.045em}.app h1 span{color:#fff}
+.app h2{font-size:18px;font-weight:500;letter-spacing:-.01em;text-transform:none}.app .pill{border:0;padding:0;font-size:15px;color:var(--soft)}
+.app .n{font-size:clamp(60px,6.4vw,92px);letter-spacing:-.06em;line-height:.95}.app .s{font-size:16px}
+.app .pg{gap:clamp(56px,6vw,88px) clamp(32px,4.4vw,64px)}#rc{margin-top:clamp(56px,7vw,96px)}
+.app .ring,.app .pg .ring,.app .tz .ring{width:auto;margin:14px 0 22px}.app .ring svg{display:none}.app .ring div{position:static;display:block;text-align:left;font-size:16px}.app .ring b,.app .tz .ring b{font-size:clamp(110px,11vw,160px);line-height:.88;letter-spacing:-.07em;margin:0 0 12px -.04em}
+.app .tube,.app .tz .tube{height:6px;border:0;border-radius:0;overflow:visible;background:var(--track)}.tube i{border-radius:0;box-shadow:none;background:var(--load)}.tube u{top:-6px;bottom:-6px;background:rgba(255,255,255,.2)}
+.app :is(.bb,.bars) i{border-radius:0;max-width:none}.app :is(.hb i,.hb u,.ms i,.ms u,.key){border-radius:0}.app .hb i,.app .ms i{height:4px}
+.app .ms button:hover,.app .ms button[aria-pressed=true]{background:none;text-decoration:underline;text-underline-offset:4px}
+.app .tn{gap:24px}.app .tn button{flex:none;border:0;background:none;padding:0;min-height:44px;font-size:16px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:.28em}.app .tn button:hover{text-decoration-color:#fff}
+.app #pl{border:0;background:none}.app #pl svg{width:26px}.dd i{border-radius:0}
+.app #mb,.app #mb:hover{background:none}.app #mb:hover b{text-decoration:underline;text-underline-offset:4px}.app .fv:before{content:none}.app .fv{color:var(--k)}
+.app .foot{margin-top:clamp(48px,6vw,80px);max-width:90ch;font-size:15px}
+/* trends and graph */
+body :is(.hero>div,.vit>div,.act>div,.hab,.two>div,.goals>div,.sm>div,#rank,.main>div,#p,.gaps>div,details){border-radius:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+body .wrap{max-width:1232px;padding-inline:24px}
+.view>.vh{font-size:clamp(40px,6.4vw,92px);line-height:.98;letter-spacing:-.05em}.view h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.04em}
+body .sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:clamp(56px,6vw,80px) clamp(32px,4.4vw,64px);margin-top:clamp(48px,6vw,80px)}body .sm .n{font-size:clamp(60px,6.4vw,88px);letter-spacing:-.06em;line-height:1}body .sm h3,body .goals h3{font-size:18px;color:#fff}body .sm .n small{font-size:18px!important}
+.wrap section{margin-top:clamp(110px,13vw,190px)}body details{margin-top:48px}
+body .two,body .goals{gap:clamp(56px,6vw,88px) clamp(32px,5vw,72px);margin-top:clamp(40px,5vw,64px)}body .hab{margin-top:clamp(72px,9vw,120px)}body .goals .n{font-size:clamp(56px,5.6vw,80px)}body .pc .n{font-size:56px}
+body .wk i,body .bar,body .bar i,body .hb .tr i{border-radius:0}body .hb .tr{height:4px}
+body .mt .name{background:#143b3a}
+@media(max-width:620px){.app{padding-inline:16px}body .wrap{padding-inline:16px}.app .stage{margin-top:0}.app .mz,.app .side{row-gap:48px}}
