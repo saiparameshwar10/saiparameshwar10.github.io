@@ -1,0 +1,32 @@
+/* The open layout (home page): no cards. Loads after glass.css. The picture is clear at the top and bottom, and turns dark behind the reading. */
+.scene:after{background:rgba(7,36,37,.7);transition:opacity .7s}
+.deep .nav{--fill:rgba(10,42,40,.74)} /* text now runs under the bar with nothing behind it */
+section{padding-top:clamp(96px,12vw,176px)}
+.in{max-width:1200px}
+h2{font-size:clamp(26px,2.5vw,34px);letter-spacing:-.03em;text-shadow:none}.in>h2{margin-bottom:clamp(36px,5vw,64px)}
+a.t{text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-decoration-thickness:1px;text-underline-offset:.28em;transition:text-decoration-color .2s}a.t:hover{text-decoration-color:#fff}
+.ab{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,88px);align-items:end}
+.ab img{display:block;width:100%;height:auto;border-radius:3px}
+.ab .a1{font-size:clamp(26px,3.1vw,42px);line-height:1.18;letter-spacing:-.03em;text-wrap:pretty}
+.ab .a2{font-size:18px;line-height:1.6;color:rgba(255,255,255,.86);margin-top:28px;max-width:56ch}.ab .a2+.a2{margin-top:16px}
+.big{font-weight:500;font-size:clamp(36px,5.2vw,72px);line-height:1;letter-spacing:-.045em;text-wrap:balance}.big a{text-decoration:none}
+.p1{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin:26px 0 24px;max-width:44ch}
+.p1 .match{max-width:500px;margin-left:auto}.cap{font-size:14px;color:var(--soft);margin-top:18px}.p1 .cap{max-width:500px;margin-left:auto}.cap b{font-weight:500;color:#fff}.cap .r{color:var(--gold)}
+.p2{margin-top:clamp(110px,13vw,190px)}
+.p2 .hd2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(32px,6vw,96px);align-items:end}.p2 .lead{margin:0 0 20px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,5vw,72px);align-items:end}
+.ladder li{border-top:2px solid rgba(255,255,255,.9);padding:14px 16px 0 0;height:var(--h)}.ladder li:not(:last-child){border-color:rgba(255,255,255,.4)}
+.ladder b{display:block;font-weight:200;font-size:clamp(56px,8.4vw,122px);line-height:.95;letter-spacing:-.065em}.ladder small{font-size:.42em;letter-spacing:0;margin-left:.06em}.ladder span{display:block;margin-top:10px;font-size:16px;line-height:1.35}
+.more2{margin-top:clamp(72px,9vw,120px);font-size:clamp(20px,2vw,26px)}
+.row{display:grid;grid-template-columns:3fr 9fr;gap:24px clamp(24px,4vw,64px)}.row>h2{margin:0}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}.jobs li+li{margin-top:44px}.jobs h3{font-size:clamp(22px,2vw,27px);letter-spacing:-.025em}.jobs .o{color:var(--soft)}.jobs .y{color:var(--soft);text-align:right;padding-top:5px}.jobs p:last-child{grid-column:1/-1;max-width:62ch;margin-top:8px;font-size:17px}
+.know{margin-top:64px;display:grid;gap:18px;font-size:17px}.know div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px}.know dt{color:var(--soft)}
+.bye{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:22svh;margin-top:clamp(96px,12vw,176px)}
+.bye h2{font-weight:200;font-size:clamp(76px,15vw,220px);line-height:.88;letter-spacing:-.06em;margin:0;text-shadow:0 2px 40px rgba(8,30,22,.35)}.bye .in{width:100%}
+.bye .say2{font-size:clamp(19px,1.9vw,24px);margin-top:28px;text-shadow:0 1px 16px rgba(8,30,22,.5)}.bye .ln2{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:14px;font-size:clamp(19px,1.9vw,24px);font-weight:500;text-shadow:0 1px 16px rgba(8,30,22,.5)}.bye .ln2 a{min-height:44px;display:inline-flex;align-items:center}
+.bye .foot{padding-top:0;text-shadow:0 1px 10px rgba(8,30,22,.7)}
+@media(max-width:860px){.ab,.p1,.p2 .hd2,.row{grid-template-columns:minmax(0,1fr)}.ab img{width:100vw;max-width:none;margin-left:-24px;border-radius:0}.p1 .match,.p1 .cap{margin-left:0}.row{gap:32px}}
+@media(max-width:620px){.ab img{margin-left:-16px}.lead{margin-top:18px}
+.ladder{grid-template-columns:minmax(0,1fr)}.ladder li,.ladder li:not(:last-child){height:auto;width:var(--w);border-top-width:2px;padding:10px 0 26px;display:flex;align-items:baseline;gap:14px}.ladder b{font-size:58px;min-width:2.15em}.ladder span{margin:0}
+.jobs li{grid-template-columns:minmax(0,1fr)}.jobs .y{text-align:left;padding:0;grid-row:auto}.know div{grid-template-columns:minmax(0,1fr)}.know{gap:22px}}
