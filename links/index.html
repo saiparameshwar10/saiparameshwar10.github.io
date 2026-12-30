@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="/assets/base.css?v=6">
-<link rel="preload" as="image" href="/assets/name-tall.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/name-tall.jpg?v=2" fetchpriority="high">
 <script>
 /* Play the opening once per browser; skip it when someone comes back from a link or prefers less motion.
    Without JavaScript the class is never added and the finished page shows straight away. */
@@ -45,7 +45,7 @@ body{min-height:100svh;font-size:17px;
 .word>.mid{position:relative;width:var(--aw);height:var(--H);display:flex;align-items:center;justify-content:center}
 .a{opacity:0;transform:scale(.5);transition:opacity .3s ease,transform 1s var(--ease)}
 .win{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);transform:translate(-50%,-50%);overflow:hidden;
-  background:url(/assets/name-tall.jpg) 50% 37%/var(--W) auto,#a8546a url(data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASoUABQAPpE+mkkloyKhKAqosBIJQBhQAYthfZzAioyBoi9a6Z9mHlGzOAAA/vpofL/E37A4WvUlPCCQgy6w/PSR6Izhj/mccLHHHLIH870r+gXtR3Ateea/AFVkdDaLJvqPjyhMsXv8P94Se7WtDgSmhT6YMZdbGb9A/zeZrfS9q2xu/d8ilFwPSkX31f6vYqPnG3M39QH4GI4fJCkXl4z6mtqLgQPQ+iiqAMusAqARaBkL0KAAAA==) 50% 37%/cover;border-radius:999px;isolation:isolate;
+  background:url(/assets/name-tall.jpg?v=2) 50% 37%/var(--W) auto,#947b6b url(data:image/webp;base64,UklGRjIBAABXRUJQVlA4ICYBAABQBgCdASoUABQAPpFCm0olo6IhqAgAsBIJYgCxHzQ2bcZ/oALju+qhw7wv+ZEn2RoGELfNoNifsLuQgAD+6gHBa+5Xq3CuAJNJaUspfpww4A32I0lVHOWTt5xpIdKLzMXmW/ItPs8mF+edgVY2bMprijuF8RNyncHoDB7GTp4ZOBOs3DiuyIs4pOuoQqLtUdfj7eC/g2LsrJifzsw5sfAW/NW5Lw66/XN/Aiy0VIM8muIiaI+zlzsVP4Ia644oMHZUN7Rv0AWooNaVaT6PlsHuHP4Mp8qEMhrxVFy51ENbRvPKHe6x4Lp5FvHebs4pNTHNiMZQH6rpb84+6PXQtK6UD5bawbTaNto193+D1ro9eDP4KyVF/3ro5+tDFM1ASDdC+p4AAAA=) 50% 37%/cover;border-radius:999px;isolation:isolate;
   transition:width 1s var(--ease),height 1s var(--ease),opacity .3s ease} /* sized, not clipped: Safari can draw a moving clip-path over video as a square */
 .win :is(video,img){position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);max-width:none;transform:translate(-50%,-50%);object-fit:cover;object-position:50% 37%;opacity:0;transition:opacity .3s ease}
 .win :is(video,img).on{opacity:1}
@@ -79,7 +79,7 @@ li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.
 <h1 class="word" id="word" aria-label="Sai">
   <span class="s" aria-hidden="true">S</span>
   <span class="mid" aria-hidden="true">
-    <span class="win"><video id="vid" src="/assets/name-tall.mp4" muted playsinline preload="auto"></video></span>
+    <span class="win"><video id="vid" src="/assets/name-tall.mp4?v=2" muted playsinline preload="auto"></video></span>
     <span class="a">A</span>
   </span>
   <span class="i" aria-hidden="true">I</span>
@@ -101,8 +101,9 @@ li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.
   document.querySelectorAll('li').forEach((li, k) => li.style.setProperty('--n', k + 1));
 
   vid.addEventListener('playing', () => vid.classList.add('on'));
-  /* the clip's last half second dissolves into its first, so restarting there hides the seam */
-  vid.addEventListener('ended', () => { vid.currentTime = .5; vid.play().catch(() => {}); });
+  /* the photos flash through twice, then the window rests on the first one. A tap plays them again. */
+  let rounds = 0;
+  vid.addEventListener('ended', () => { vid.currentTime = 0; if (++rounds % 2) vid.play().catch(() => {}); });
   /* Low Power Mode blocks video but still moves pictures, so the same clip steps in as an animated picture.
      It also covers a video that hasn't started after 4 seconds. A tap on the window can still start the real one. */
   let moving = null;
@@ -110,17 +111,18 @@ li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.
     if (moving || vid.classList.contains('on')) return;
     moving = new Image(); moving.alt = '';
     moving.onload = () => moving.classList.add('on');
-    moving.src = '/assets/name-tall.webp';
+    moving.src = '/assets/name-tall.webp?v=2';
     vid.before(moving);
   }
   const play = () => vid.play().catch(e => { if (e.name === 'NotAllowedError') picture(); });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!RM) {
     play(); setTimeout(picture, 4000);
     /* phones pause the video when someone opens a link or switches apps, so start it again when they come back */
     const back = () => { if (!document.hidden && vid.paused) play(); };
     document.addEventListener('visibilitychange', back); addEventListener('pageshow', back);
   }
-  word.addEventListener('click', play);
+  if (!RM) word.addEventListener('click', () => { if (vid.paused) play(); });
 
   /* fit the window between S and I, and find how far down the middle of the screen is */
   function size() {
