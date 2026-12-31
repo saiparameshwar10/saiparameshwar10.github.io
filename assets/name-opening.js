@@ -4,7 +4,7 @@
    const op = nameOpening(word);   the bubble alone, centered on the screen; add it before the first paint
    await op.play(media);           bubble to AI, then S; media is the video or picture showing in the bubble
    op.clear();                     back to the page's own word; also how a tap skips ahead */
-const PHOTOS = 1600;   /* how long the photos flash: the first eight, a fifth of a second each. Don't speed the cuts up, faster flashing can trigger seizures */
+const PHOTOS = 800;   /* how long the photos flash: the first four, a fifth of a second each. Don't speed the cuts up, faster flashing can trigger seizures */
 const photosDone = vid => new Promise(done => { const look = () => vid.ended || vid.currentTime * 1000 >= PHOTOS - 20 ? done() : requestAnimationFrame(look); look(); });
 
 function nameOpening(word) {
@@ -33,7 +33,7 @@ function nameOpening(word) {
   }
   word.classList.add('op');
   place();
-  document.fonts.load(getComputedStyle(A).font, 'AI').then(place, () => {}).then(() => setTimeout(prepare, 500));
+  document.fonts.load(getComputedStyle(A).font, 'AI').then(place, () => {}).then(() => setTimeout(prepare, 200));
 
   const run = (el, frames, opts) => { const a = el.animate(frames, { fill: 'both', ...opts }); moves.push(a); return a; };
 
@@ -121,7 +121,7 @@ function nameOpening(word) {
     };
     draw(0); word.append(show); extra.push(show);
     win.style.visibility = 'hidden';
-    const LONG = 750, t0 = performance.now();
+    const LONG = 480, t0 = performance.now();
     for (let p = 0; p < 1 && !over;) { const now = await new Promise(requestAnimationFrame); p = clamp((now - t0) / LONG); draw(p); }
     if (over) return;
   }
@@ -129,7 +129,7 @@ function nameOpening(word) {
   /* the S buds out of the A like a drop, pulls free to the left, and snaps into place while AI rocks back to make room */
   async function split(shift) {
     const { fs, k, pw, ph, show, mask, c, mc, letters, letterS, sx, ax, img, px } = prepare();
-    const T = 640, trail = Object.assign(document.createElement('canvas'), { width: pw, height: ph }), tc = trail.getContext('2d');
+    const T = 500, trail = Object.assign(document.createElement('canvas'), { width: pw, height: ph }), tc = trail.getContext('2d');
     const back = (t, o) => (t = clamp(t) - 1) * t * ((o + 1) * t + o) + 1, far = 1e4, u = fs * k;
     const oy = ph / 2 + u * .02;
     const draw = t => {
@@ -159,7 +159,7 @@ function nameOpening(word) {
     /* hand over to the real letters */
     for (const el of [S, A, I]) run(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 80 });
     run(show, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, delay: 50 });
-    await wait(170);
+    await wait(110);
   }
 
   return {
@@ -168,7 +168,7 @@ function nameOpening(word) {
       place();
       const a = A.getBoundingClientRect(), i = I.getBoundingClientRect(), shift = (a.left + i.right) / 2 - cx;
       await melt(media, shift); if (over) return;
-      await wait(200); if (over) return;
+      await wait(90); if (over) return;
       await split(shift);
     },
     clear() {
