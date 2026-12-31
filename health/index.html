@@ -6,32 +6,30 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%232f7d57'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=6d644dc9"><link rel="stylesheet" href="site.css?v=6d644dc9"><link rel="stylesheet" href="/assets/health-nav.css?v=2">
+<link rel="stylesheet" href="style.css?v=fig1"><link rel="stylesheet" href="site.css?v=fig1"><link rel="stylesheet" href="/assets/health-nav.css?v=3">
+<script>if(!/^#(running|trends|graph)$/.test(location.hash))for(const f of["body.js","head-data.js"])document.head.append(Object.assign(document.createElement("link"),{rel:"preload",as:"script",href:f}))</script>
 <script>if(/^#(trends|graph)$/.test(location.hash))location.replace('trends/index.html'+location.hash)</script></head><body>
 <!-- Made by the health dashboard on Sai's Mac. Edit it there: changes made here are overwritten. -->
 <div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
 <nav class="site-nav g" aria-label="Main"><a class="mark" href="/" onclick="try{sessionStorage.setItem('play-name-video','1')}catch{}">Sai<span class="surname">&nbsp;Parameshwar</span></a><ul><li class="x"><a href="/#about">About</a></li><li><a href="/projects/garmin-dashboard/" aria-current="true">Projects</a></li><li><a href="/marathons/">Marathons</a></li><li class="x"><a href="/#contact">Contact</a></li></ul></nav>
-<div class="health-nav g"><nav class="tabs" aria-label="Health pages"><a href="#today">Today</a><a href="#recovery">Recovery</a><a href="#running">Running</a><a href="trends/index.html#trends">Trends</a><a href="trends/index.html#graph">Graph</a></nav></div>
+<div class="health-nav g"><nav class="tabs" aria-label="Health pages"><a href="#today">Today</a><a href="#running">Running</a><a href="trends/index.html#trends">Trends</a><a href="trends/index.html#graph">Graph</a></nav></div>
 <div class="app"><div id="warn" hidden></div><span id="dot" hidden></span>
-<main id="top"><div class="mz tz"><header class="top"><div><p class="d" id="date"></p><h1><span id="rh" style="color:inherit"></span><br><span id="th"></span></h1></div>
+<main id="top"><div class="mz"><header class="top"><div><p class="d" id="date"></p><h1><span id="rh" style="color:inherit"></span><br><span id="th"></span></h1><p class="facts"><span>Drag to spin</span><span>Tap a muscle to see why</span></p></div>
 <div class="r"><p class="sync" id="sync"></p></div></header>
-<div class="stage"><canvas class="gl"></canvas><canvas id="b3" role="img" aria-label="3D figure of a man with each muscle colored by estimated fatigue"></canvas><p id="ld">Loading the body</p></div>
-<a class="g" id="mb" href="#recovery"><b id="tn"></b><span class="fv" id="tv"></span><span id="tf"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-<section class="c g" id="ready"><div class="h"><h2>Readiness</h2><span class="pill" id="rb"></span></div><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="90" fill="none" stroke="var(--track)" stroke-width="13"/><circle id="ra" cx="102" cy="102" r="90" fill="none" stroke="var(--band)" stroke-width="13" stroke-linecap="round" pathLength="100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 9px var(--band))"/></svg><div><b id="rv"></b><span id="ro">of 100</span></div></div>
+<div class="stage" tabindex="0" role="application" aria-label="3D figure. Use the left and right arrow keys to spin it."><canvas class="gl"></canvas><canvas id="b3" role="img" aria-label="3D figure of a man with each muscle colored by estimated fatigue"></canvas><p id="ld">Loading the body</p></div>
+<div class="tn"><button id="fr">Front</button><button id="bk">Back</button></div>
+<section class="c g" id="tl"><button id="pl" aria-label="Play the last 28 days"></button><div><div class="dd" id="dd"></div><input type="range" id="tm" min="0" max="28" step="any" value="28" aria-label="Day"></div><div><p id="dl"></p><p id="wo"></p></div></section>
+<section class="c g" id="fat"><div class="h"><h2>Most fatigued</h2></div><div class="ms" id="ml"></div><div class="key"></div><div class="ax"><span>Fresh</span><span>Fatigued</span></div></section>
+<section class="c g" id="mi"><div class="h"><h2 id="mn"></h2><span class="pill" id="mp"></span></div><div class="n" id="mv"></div><p class="s" id="mf"></p><svg id="ms" viewBox="0 0 290 64" role="img" aria-label="Fatigue over the last 28 days" style="display:block;width:100%;margin-top:12px;overflow:visible"></svg><div class="ax"><span>28 days ago</span><span>Today</span></div><dl id="mx"></dl></section></div>
+<div class="pg" id="rc"><section class="c g" id="ready"><div class="h"><h2>Readiness</h2><span class="pill" id="rb"></span></div><div class="ring"><svg viewBox="0 0 204 204" aria-hidden="true"><circle cx="102" cy="102" r="90" fill="none" stroke="var(--track)" stroke-width="13"/><circle id="ra" cx="102" cy="102" r="90" fill="none" stroke="var(--band)" stroke-width="13" stroke-linecap="round" pathLength="100" transform="rotate(-90 102 102)" style="filter:drop-shadow(0 0 9px var(--band))"/></svg><div><b id="rv"></b><span id="ro">of 100</span></div></div>
 <dl id="rd"></dl><p class="s" id="rw"></p></section>
-<div class="side"><section class="c g" id="load"><div class="h"><h2>Load target</h2><span class="pill" id="lp"></span></div><div class="n" id="lv"></div>
-<div class="tube"><u id="lu"></u><i id="li"></i></div><p class="s" id="lt"></p></section></div></div>
-<p class="foot">From my Garmin. Readiness is my own formula, not a Garmin score, and none of this is medical advice. 3D body: <a href="https://www.z-anatomy.com">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></main>
-<main id="mus" hidden><div class="mz"><header class="top"><div><p class="d" id="md"></p><h1 id="mh"></h1><p class="facts"><span>Drag to turn</span><span>Tap a muscle to see why</span></p></div>
-</header>
-<section class="c g"><div class="h"><h2>Most fatigued</h2></div><div class="ms" id="ml"></div><div class="key"></div><div class="ax"><span>Fresh</span><span>Fatigued</span></div></section>
-<section class="c g" id="mi"><div class="h"><h2 id="mn"></h2><span class="pill" id="mp"></span></div><div class="n" id="mv"></div><p class="s" id="mf"></p><svg id="ms" viewBox="0 0 290 64" role="img" aria-label="Fatigue over the last 28 days" style="display:block;width:100%;margin-top:12px;overflow:visible"></svg><div class="ax"><span>28 days ago</span><span>Today</span></div><dl id="mx"></dl><div class="tn"><button id="fr">Front</button><button id="bk">Back</button></div></section>
-<section class="c g" id="tl"><button id="pl" aria-label="Play the last 28 days"></button><div><div class="dd" id="dd"></div><input type="range" id="tm" min="0" max="28" step="any" value="28" aria-label="Day"></div><div><p id="dl"></p><p id="wo"></p></div></section></div>
-<div class="pg" id="rc"><section class="c g"><div class="h"><h2>HRV</h2><span class="pill" id="hp"></span></div><div class="n" id="hn"></div><p class="s" id="hs"></p><svg class="ch" data-k="hrv"></svg></section>
+<section class="c g" id="load"><div class="h"><h2>Load target</h2><span class="pill" id="lp"></span></div><div class="n" id="lv"></div>
+<div class="tube"><u id="lu"></u><i id="li"></i></div><p class="s" id="lt"></p></section>
+<section class="c g"><div class="h"><h2>HRV</h2><span class="pill" id="hp"></span></div><div class="n" id="hn"></div><p class="s" id="hs"></p><svg class="ch" data-k="hrv"></svg></section>
 <section class="c g"><div class="h"><h2>Resting HR</h2><span class="pill" id="rp"></span></div><div class="n" id="rn"></div><p class="s" id="rs"></p><svg class="ch" data-k="rhr"></svg></section></div>
-<p class="foot"><span id="un"></span> Fatigue is an estimate: it adds up sets, or miles for legs, and halves every two days.<br>3D body adapted from <a href="https://www.z-anatomy.com">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, based on BodyParts3D, © The Database Center for Life Science.</p></main>
+<p class="foot">From my Garmin. Readiness is my own formula, not a Garmin score, and none of this is medical advice. <span id="un"></span> Fatigue is an estimate: it adds up sets, or miles for legs, and halves every two days.<br>3D body adapted from <a href="https://www.z-anatomy.com">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, based on BodyParts3D, © The Database Center for Life Science.</p></main>
 <main id="run" hidden></main>
 </div><div id="tip"></div>
-<script src="data.js?v=401eaee9"></script><script src="body3d.js?v=6d644dc9"></script><script src="head.js?v=6d644dc9"></script><script src="app.js?v=6d644dc9"></script><script src="running.js?v=6d644dc9"></script><script src="muscles.js?v=6d644dc9"></script>
+<script src="data.js?v=401eaee9"></script><script src="body3d.js?v=fig1"></script><script src="head.js?v=fig1"></script><script src="app.js?v=fig1"></script><script src="running.js?v=fig1"></script><script src="muscles.js?v=fig1"></script>
 <script data-goatcounter="https://saiparameshwar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

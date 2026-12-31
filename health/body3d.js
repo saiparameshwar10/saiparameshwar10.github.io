@@ -49,8 +49,8 @@ function Body3D(cv,glow){
  const va=gl.createVertexArray();gl.bindVertexArray(va);const vb=gl.createBuffer(),ib=gl.createBuffer(),nv=D.verts*16;gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,raw.subarray(0,nv),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,raw.subarray(nv),gl.STATIC_DRAW);
  [[0,3,gl.SHORT,true,0],[1,2,gl.UNSIGNED_BYTE,false,6],[2,4,gl.BYTE,true,8],[3,3,gl.BYTE,true,12]].forEach(([l,c,t,m,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,t,m,16,o)});
  gl.bindVertexArray(null);const head=window.HEAD?Head3D(gl,sh):null;gl.enable(gl.DEPTH_TEST);const U=n=>gl.getUniformLocation(pr,n),u={};['rot','zoom','cy','asp','sel','mir','mono','em','pulse','lay'].forEach(n=>u[n]=U(n));const uf=U('f[0]');
- const pos=new Int16Array(raw.buffer,0,D.verts*8),st={rot:0,zoom:1.02,cy:.90,sel:0,mono:0,pulse:0,f:new Float32Array(18)},g2=glow&&glow.getContext('2d');
- function draw(){const r=Math.min(devicePixelRatio||1,2),W=Math.round(cv.clientWidth*r),H=Math.round(cv.clientHeight*r);if(!W||!H)return;if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
+ const pos=new Int16Array(raw.buffer,0,D.verts*8),st={rot:0,zoom:1.02,cy:.90,sel:0,mono:0,pulse:0,res:1,f:new Float32Array(18)},g2=glow&&glow.getContext('2d');
+ function draw(){const r=Math.min(devicePixelRatio||1,2)*st.res,W=Math.round(cv.clientWidth*r),H=Math.round(cv.clientHeight*r);if(!W||!H)return;if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
   gl.viewport(0,0,W,H);gl.useProgram(pr);for(const n of['rot','zoom','cy','sel','mir','mono','pulse'])gl.uniform1f(u[n],st[n]);gl.uniform1f(u.asp,W/H);gl.uniform1fv(uf,st.f);gl.clearColor(0,0,0,0);
   gl.disable(gl.BLEND);gl.colorMask(true,true,true,true);gl.clearDepth(1);gl.depthFunc(gl.LEQUAL);
   const body=(from,to)=>{gl.uniform1f(u.mir,-1);if(from<D.muscle)gl.drawElements(gl.TRIANGLES,D.muscle,gl.UNSIGNED_INT,0);gl.uniform1f(u.mir,1);gl.drawElements(gl.TRIANGLES,to-from,gl.UNSIGNED_INT,from*4)},use=(e,l)=>{gl.useProgram(pr);gl.bindVertexArray(va);gl.uniform1f(u.em,e);gl.uniform1f(u.lay,l)};
@@ -60,7 +60,8 @@ function Body3D(cv,glow){
    gl.clearDepth(0);gl.clear(gl.DEPTH_BUFFER_BIT);use(0,1);two(()=>body(0,D.index),G);if(head)head(st,W/H,true,f=>two(f,G));
    gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);use(0,2);two(()=>body(D.muscle,D.index));
    gl.clear(gl.DEPTH_BUFFER_BIT);use(0,3);two(()=>body(0,D.index));if(head)head(st,W/H,false,two);gl.disable(gl.BLEND)};
-  if(g2){go(1);glow.width=W>>2;glow.height=H>>2;g2.drawImage(cv,0,0,W>>2,H>>2)}go(0)}
+  // The glow is blurred anyway, so it is drawn at a quarter of the size.
+  if(g2){const w=W>>2,h=H>>2;gl.viewport(0,0,w,h);go(1);if(glow.width!=w||glow.height!=h){glow.width=w;glow.height=h}else g2.clearRect(0,0,w,h);g2.drawImage(cv,0,H-h,w,h,0,0,w,h);gl.viewport(0,0,W,H)}go(0)}
  // Nearest visible point under the pointer decides the muscle.
  function pick(x,y){const W=cv.clientWidth,H=cv.clientHeight,c=Math.cos(st.rot),s=Math.sin(st.rot),k=2.04794/32767;let best=0,bz=-9;for(let i=0;i<D.verts;i++)for(const m of raw[i*16+11]?[1,-1]:[1]){const a=pos[i*8]*k*m,b=pos[i*8+1]*k-st.cy,d=pos[i*8+2]*k,X=c*a+s*d,Z=-s*a+c*d,z=5-Z,px=(X*st.zoom*5/z/(W/H)+1)*W/2,py=(1-b*st.zoom*5/z)*H/2;if(Math.abs(px-x)<5&&Math.abs(py-y)<5&&Z>bz){bz=Z;best=raw[i*16+6]}}return best}
  return{draw,pick,state:st,names:D.names}}

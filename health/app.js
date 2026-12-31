@@ -1,4 +1,4 @@
-{// Today's cards and the two Recovery charts, from data.js. Missing values say so; nothing is filled in.
+{// Today's cards and the two charts, from data.js. Missing values say so; nothing is filled in.
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),local=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const H=self.HEALTH??={first:'2000-01-01',today:null,now:27,sync:{},ready:{score:null,missing:['data']},hrv:{days:[]},rhr:{days:[]},sleep:{},load:null,workouts:[],problems:[]};
 const date=(s,o)=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',o)},clock=d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
@@ -48,7 +48,7 @@ self.charts=()=>document.querySelectorAll('.ch').forEach(s=>{const k=s.dataset.k
   line+=p;if(j>i)area+=p+`L${X(j)} ${h}L${X(i)} ${h}Z`;i=j}
  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=`<defs><linearGradient id="f${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--${k})" stop-opacity=".42"/><stop offset="1" stop-color="var(--${k})" stop-opacity=".03"/></linearGradient></defs>${U?`<rect x="0" y="${Y(U.mean+U.sd)}" width="${w}" height="${Y(U.mean-U.sd)-Y(U.mean+U.sd)}" rx="7" fill="#fff" fill-opacity=".13"/>`:''}<path d="${area}" fill="url(#f${k})"/><path d="${line}" fill="none" stroke="var(--${k})" stroke-width="2" stroke-linecap="round"/>${a.at(-1)==null?'':`<circle cx="${X(a.length-1)}" cy="${Y(a.at(-1))}" r="5" fill="#fff" style="filter:drop-shadow(0 0 7px var(--${k}))"/>`}`;
  s.onpointermove=e=>{const i=Math.max(0,Math.min(a.length-1,Math.round((e.offsetX-2)/(w-8)*(a.length-1)))),g=a.length-1-i;tip(e,(g?g+(g==1?' day ago':' days ago'):'Today')+': '+(a[i]==null?'no data':Math.round(a[i])+' '+S[k][0]))};s.onpointerleave=()=>$('tip').style.opacity=0});
-self.layout=()=>{if(!$('mus').hidden)charts()};new ResizeObserver(layout).observe(document.body);
+self.layout=()=>{if(!$('top').hidden)charts()};new ResizeObserver(layout).observe(document.body);
 
 
 // Pick up a newer sync, or a new day, while the page stays open.
