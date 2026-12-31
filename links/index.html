@@ -1,71 +1,44 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sai Parameshwar, links</title>
-<meta name="claude:search" content="A phone-first links page. The word SAI fills the screen, opens into a video window, moves to the top, and a short list of link buttons appears below it.">
+<meta name="claude:search" content="A links page for an AI and fitness Instagram, with a small photo intro at the top.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#24506a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='14' rx='7' fill='%232f7d57'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/base.css?v=6">
-<link rel="preload" as="image" href="/assets/name-tall.jpg?v=2" fetchpriority="high">
-<script>
-/* Play the opening once per browser; skip it when someone comes back from a link or prefers less motion.
-   Without JavaScript the class is never added and the finished page shows straight away. */
-{
-  const nav = performance.getEntriesByType('navigation')[0];
-  let seen = false;
-  try { seen = localStorage.getItem('links-opening-seen'); } catch {}
-  if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches && nav?.type !== 'back_forward')
-    document.documentElement.classList.add('intro', 'closed');
-}
-</script>
 <style>
-@font-face{font-family:"Sai Word";font-weight:200;src:url(data:font/woff2;base64,d09GMgABAAAAAAO0AA8AAAAABuwAAANZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgRQcKAZgP1NUQVREAEwRCAqCKIIGCwwAATYCJAMUBCAFhD4HIBu7BcgEHvj3yj83udkCygqehaZgunJmCuHL+utv/8yZrfwA5OevqffFzq9xwFO5/+/6bU23KAuKCsLWeWIDT3QCsqW1nWh7MR8DD5VyBNAf4ygICWp4D/QlgjRkTp6tmrG1i8w2Qjea9a10m+HsCCGH67+NotZ6s4PeqeJLJQq9EVGFgFG5NKJQWYH1i/Wb9TulhoSt92X4ajzZ06vs7FVLqtL/Taieh/HDDwWGnsEeqIxzKLlIyeBvtDZlszIFKI4Pi1lEiTScrqMoVrn4uKR2w16ZbeMCOlXqd/8/Iy0yQ3josPu2OEOVazyq0/cUBFIUhoeUT2ZBY5PzaCebnUab8EMwHHn6kPCnGiIkiI/kBs4yBXU+GUPiqCQBHFm3VUEnk0Kq4Bh5m/XRumCdt86tozmlAmFZDEpBq0X7wmNA5TowrwxVPP9KpJSytyoj+2mD5NwBWv+ZQa2BM1qCm/u19mvua+9fPX3AtH5aP2lsdrvt+Uddrn5benrEqktuu9vtFqt6evptcbk8c4653X03P2HlRVeNy+Vi5ZMnAdcGXPvG+/by27122u6vtw1ff3+97f56RqlXM+TV2PI3qeVvjEHjtm1g9rWoa+QNKp2fltsisqP9Yu1zojLjq70iMsJ9AmeFTx9ROtQIDc2Ni4+zN0YVlbamJtYFZg8OLa0JT6ueWZ7uP7TKxzZkzsi2pKDiyNT0ye3hAPyIAMSdu2visltmD0r5rbeqfgnw6WxDFcCnXwefthKs8D5esh/ggcKjUR93W585VsJ/s/t4zeh3PtGU6QQoCxjFD8xW5pHE34/zuMZCBjML7YEQnNXPyt71cIOyj44fEn1zTqDzNacwkJecShyn5mU/pzGWrZwHOm3sQOKIs8U+3iDGjWQ4Izk/+tMX/F+L71bSSTsGHRTixKCNZmrJZSFOTAxsNNNIE04mU0+J3+ikCwdJhCurk2Xr6aBBxTtwrkBqjQ7qCaMTk0L+bMuhVoeujux5EwfN/FedSMJIIIKI1DUZO5VkY5toLVQp08PzaMPAHOleh2wAyUWYtUadKCKIIoZb1RTVD6xQWI5JJy0UalU0k3m4EKCWgy0PwCjaSHNv6TzmEkYt7tFw5kMmWEFbfx8gHUsI/DVgu846QBQOAAAA)}
-:root{  --ease:cubic-bezier(.33,1,.68,1);--glide:cubic-bezier(.65,0,.2,1);
-  --col:min(100vw,520px);--fs:min(calc(var(--col)*.3),17svh)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:clip}
-body{min-height:100svh;font-size:17px;
-  display:flex;flex-direction:column;align-items:center;padding:28px 0 40px}
-
-/* the word: same window as the home page, with the open state as the resting state */
-.word{--aw:.8em;--W:1.45em;--H:1.45em;--gap:.06em;--side:calc((var(--W) - var(--aw))/2);
-  position:relative;display:flex;align-items:center;justify-content:center;
-  margin:0;font-family:"Sai Word",Geist,"Helvetica Neue",Arial,sans-serif;font-weight:200;font-size:var(--fs);line-height:.8;letter-spacing:-.02em;user-select:none;-webkit-user-select:none;
-  transform:translateY(var(--drop,0px));transition:transform .95s var(--glide)}
-.word>span{display:block;white-space:nowrap;transition:transform 1s var(--ease)}
-.s{transform:translateX(calc(-1*(var(--side) + var(--gap))))}
-.i{transform:translateX(calc(var(--side) + var(--gap)))}
-.word>.mid{position:relative;width:var(--aw);height:var(--H);display:flex;align-items:center;justify-content:center}
-.a{opacity:0;transform:scale(.5);transition:opacity .3s ease,transform 1s var(--ease)}
-.win{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);transform:translate(-50%,-50%);overflow:hidden;
-  background:url(/assets/name-tall.jpg?v=2) 50% 37%/var(--W) auto,#947b6b url(data:image/webp;base64,UklGRjIBAABXRUJQVlA4ICYBAABQBgCdASoUABQAPpFCm0olo6IhqAgAsBIJYgCxHzQ2bcZ/oALju+qhw7wv+ZEn2RoGELfNoNifsLuQgAD+6gHBa+5Xq3CuAJNJaUspfpww4A32I0lVHOWTt5xpIdKLzMXmW/ItPs8mF+edgVY2bMprijuF8RNyncHoDB7GTp4ZOBOs3DiuyIs4pOuoQqLtUdfj7eC/g2LsrJifzsw5sfAW/NW5Lw66/XN/Aiy0VIM8muIiaI+zlzsVP4Ia644oMHZUN7Rv0AWooNaVaT6PlsHuHP4Mp8qEMhrxVFy51ENbRvPKHe6x4Lp5FvHebs4pNTHNiMZQH6rpb84+6PXQtK6UD5bawbTaNto193+D1ro9eDP4KyVF/3ro5+tDFM1ASDdC+p4AAAA=) 50% 37%/cover;border-radius:999px;isolation:isolate;
-  transition:width 1s var(--ease),height 1s var(--ease),opacity .3s ease} /* sized, not clipped: Safari can draw a moving clip-path over video as a square */
-.win :is(video,img){position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);max-width:none;transform:translate(-50%,-50%);object-fit:cover;object-position:50% 37%;opacity:0;transition:opacity .3s ease}
-.win :is(video,img).on{opacity:1}
-.closed .s,.closed .i{transform:none}
-.closed .a{opacity:1;transform:none}
-.closed .win{opacity:0;width:var(--aw);height:calc(var(--H)*.38)}
-
-main{width:var(--col);padding:20px 20px 0;text-align:center}
-ul{list-style:none;display:grid;gap:6px;margin-top:18px}
-/* plain big links, no buttons */
-a.btn{display:block;padding:11px 8px;font-size:clamp(23px,6.6vw,30px);line-height:1.2;letter-spacing:-.03em;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1px;text-underline-offset:.26em;text-shadow:0 1px 18px rgba(8,30,22,.55);text-wrap:balance;transition:text-decoration-color .2s}
-a.btn:hover,a.btn:active{text-decoration-color:#fff}a.btn strong{font-weight:500}
-.scene:after{background:rgba(7,36,37,.34);opacity:1}
-
-/* links rise in one after another once the word is on its way up */
-li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.45s + var(--n,0)*.07s)}
-.intro li{opacity:0;transform:translateY(18px);visibility:hidden}
-.measuring *{transition:none!important}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Same look as the home page: open type over the forest, no cards. */
+.scene:after{background:rgba(7,36,37,.38);opacity:1}
+.in{max-width:1200px;margin:auto;padding:0 max(24px,env(safe-area-inset-left))}
+.note{padding-top:10px;padding-bottom:max(20px,env(safe-area-inset-bottom));font-size:14px;text-shadow:0 1px 10px rgba(8,30,22,.7)}
+section.in{padding-top:clamp(104px,13vw,190px)}
+h1{font-weight:200;font-size:min(30vw,16svh,140px);line-height:.8;letter-spacing:-.06em;margin-left:-.04em;text-shadow:0 2px 40px rgba(8,30,22,.35)}
+@font-face{font-family:"Sai Word";font-weight:200 1000;src:url(data:font/woff2;base64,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)}
+h1{font-family:"Sai Word",Nunito,Geist,sans-serif;font-weight:400;letter-spacing:-.02em!important}h1 b{font-weight:700}
+/* the opening: small, at the top, while the links are already showing: the photo bubble turns into AI and the s comes out of it */
+.word{position:relative;display:flex;width:max-content}.word .mid{position:relative;display:block}.word :is(.s,.a,.i){display:block}
+.win{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);border-radius:999px;overflow:hidden;display:none}
+.win{background:#947b6b url(data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBACdASoUAAsAPpE4l0eloyIhMAgAsBIJZACdMoFWADlCHjsbhtCmHFSAmwAA/vFVOHMGHWmfFAqrzkHbPr9A84YDfj7+BiGE3X3Md45iICEnH3JJ3QpwSs2JEsat7Exz3jo4u7m6b75wA+Ta6rscxjLfagx8NCxlCiZz93cflwBNYquRJ+y7Qamb9RT3eFq9QSUGGO8pC8bksQ+mbcjufRAv/I4fbT/OVhcDJKFw3KLoq4zK1y11TNRYioDHV898kkGwFeEoHfKSdAA=) 50% 45%/cover}
+@media(max-aspect-ratio:9/10){.win{background-image:url(data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAQBQCdASoUABAAPpE4l0eloyIhMAgAsBIJYgCdMoAlnv2D36o3sua1369h4hHxIC8AAP74bVvYC/njVEObKK4DyWTYzCcbXsf+Lj/VQmgk3wP46HRWZ3HmgHGduzp+O6b6UBGn7HKmxgXyb279pWYUvXpmcRc9LBfcNkaGk+kxUlc5ots8hqCNTkVxjJL3QB4nEUpeNtj2VAHP7oX8M6xjIjRosTZFL6+fXucfzYdGc0w/xf+NPTOUIuoB57FnYQ5b4iWtn465cEURg0tribDm/jHPN+hMAAA=);background-position:50% 37%}}
+.win :is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 45%}@media(max-aspect-ratio:9/10){.win :is(img,video){object-position:50% 37%}}
+.win:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.win video{opacity:0}.win video.on{opacity:1}
+.word.op{z-index:5}.word.op .win{display:block;transform:translate(calc(-50% + var(--ox,0px)),-50%)}.word.op :is(.s,.a,.i){opacity:0}
+/* made for a phone inside Instagram: one screen, big links, each row easy to hit with a thumb */
+body{min-height:100svh;display:flex;flex-direction:column;max-width:480px;margin:auto}.in{width:100%}
+.hero{padding-top:max(36px,4.6svh);padding-bottom:max(22px,3.4svh)}main{flex:1;display:flex}
+.links{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.links a{display:block;padding:10px 0;text-decoration:none;text-shadow:0 1px 18px rgba(8,30,22,.6);-webkit-tap-highlight-color:transparent}
+.links b{display:block;font-weight:500;font-size:min(11.2vw,6.1svh,50px);line-height:1.05;letter-spacing:-.045em;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.14em;transition:text-decoration-color .2s}
+.links a:hover b,.links a:active b{text-decoration-color:#fff}.links span{display:block;margin-top:5px;font-size:17px;line-height:1.35}
+.note button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.note button:focus-visible{outline:2px solid;outline-offset:3px}
 </style>
+<script src="/assets/name-opening.js?v=1"></script>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -73,87 +46,56 @@ li{transition:opacity .5s ease,transform .6s var(--ease);transition-delay:calc(.
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zzq87vl5n3");
 </script>
-</head>
-<body>
+</head><body>
+<a class="to-main" href="#latest">Skip to content</a>
 <div class="scene" aria-hidden="true"><img src="/assets/forest.webp" alt=""></div>
-<h1 class="word" id="word" aria-label="Sai">
-  <span class="s" aria-hidden="true">S</span>
-  <span class="mid" aria-hidden="true">
-    <span class="win"><video id="vid" src="/assets/name-tall.mp4?v=2" muted playsinline preload="auto"></video></span>
-    <span class="a">A</span>
-  </span>
-  <span class="i" aria-hidden="true">I</span>
-</h1>
-<main>
-  <ul>
-    <li><a class="btn" href="https://www.instagram.com/movingwithsai/"><strong>Fitness page</strong></a></li>
-    <li><a class="btn" href="https://bit.ly/sai-strava"><strong>Strava</strong></a></li>
-    <li><a class="btn" href="/marathons/austin/"><strong>Austin Marathon Training Plan</strong></a></li>
-    <li><a class="btn" href="/marathons/dallas/"><strong>Dallas Marathon Training Plan</strong></a></li>
-    <li><a class="btn" href="mailto:sai.parameshwar.2001@gmail.com"><strong>Email me</strong></a></li>
-  </ul>
-</main>
+<header class="in hero" data-stay data-small><h1 class="word" id="word" aria-label="sAI"><span class="s" aria-hidden="true">s</span><span class="mid" aria-hidden="true"><span class="win"><picture><img src="/assets/photos-tall.jpg?v=1" alt=""></picture><video id="vid" muted playsinline preload="auto"></video></span><b class="a">A</b></span><b class="i" aria-hidden="true">I</b></h1></header>
 <script>
 {
-  const root = document.documentElement, word = document.getElementById('word'), vid = document.getElementById('vid');
-  const A = word.querySelector('.a'), S = word.querySelector('.s'), I = word.querySelector('.i');
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  document.querySelectorAll('li').forEach((li, k) => li.style.setProperty('--n', k + 1));
-
+  const word = document.getElementById('word'), vid = document.getElementById('vid'), root = document.documentElement;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));
+  const FILM = '/assets/photos-tall', still = word.querySelector('.win img');
+  let op = null, turn = 0;
   vid.addEventListener('playing', () => vid.classList.add('on'));
-  /* the photos flash through twice, then the window rests on the first one. A tap plays them again. */
-  let rounds = 0;
-  vid.addEventListener('ended', () => { vid.currentTime = 0; if (++rounds % 2) vid.play().catch(() => {}); });
-  /* Low Power Mode blocks video but still moves pictures, so the same clip steps in as an animated picture.
-     It also covers a video that hasn't started after 4 seconds. A tap on the window can still start the real one. */
-  let moving = null;
-  function picture() {
-    if (moving || vid.classList.contains('on')) return;
-    moving = new Image(); moving.alt = '';
-    moving.onload = () => moving.classList.add('on');
-    moving.src = '/assets/name-tall.webp?v=2';
-    vid.before(moving);
-  }
-  const play = () => vid.play().catch(e => { if (e.name === 'NotAllowedError') picture(); });
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!RM) {
-    play(); setTimeout(picture, 4000);
-    /* phones pause the video when someone opens a link or switches apps, so start it again when they come back */
-    const back = () => { if (!document.hidden && vid.paused) play(); };
-    document.addEventListener('visibilitychange', back); addEventListener('pageshow', back);
-  }
-  if (!RM) word.addEventListener('click', () => { if (vid.paused) play(); });
-
-  /* fit the window between S and I, and find how far down the middle of the screen is */
-  function size() {
-    root.classList.add('measuring');
-    const fs = parseFloat(getComputedStyle(word).fontSize), col = Math.min(root.clientWidth, 520);
-    const W = Math.max(1.45, (col - 40 - S.offsetWidth - I.offsetWidth) / fs - .12);
-    word.style.setProperty('--aw', `${A.offsetWidth / fs}em`);
-    word.style.setProperty('--W', `${W}em`);
-    const drop = innerHeight / 2 - word.offsetTop - word.offsetHeight / 2;
-    word.style.setProperty('--drop', root.classList.contains('intro') ? `${drop}px` : '0px');
-    word.getBoundingClientRect();
-    root.classList.remove('measuring');
-  }
+  vid.src = FILM + '.mp4?v=1';
+  /* back to the plain name */
   function land() {
-    try { localStorage.setItem('links-opening-seen', '1'); } catch {}
-    root.classList.remove('closed', 'intro'); word.style.setProperty('--drop', '0px');
+    if (!op) return;
+    op.clear(); op = null; vid.pause();
   }
-
-  async function start() {
-    await Promise.race([document.fonts.load('200 100px "Sai Word"', 'SAI').catch(() => {}), wait(300)]);
-    size();
-    document.fonts.ready.then(size);
-    addEventListener('resize', size);
-    if (!root.classList.contains('intro')) return;
-    addEventListener('pointerdown', land, { once: true });   /* a tap skips ahead */
-    await wait(150); root.classList.remove('closed');         /* the A opens */
-    await wait(1900); land();                                 /* up to the top, links appear */
+  async function show() {
+    if (RM) return;
+    land(); word.getAnimations().forEach(a => a.cancel());
+    const me = ++turn;
+    scrollTo(0, 0); op = nameOpening(word);
+    if (vid.currentTime) vid.currentTime = 0;
+    const started = new Promise(r => vid.addEventListener('playing', () => r(true), { once: true }));
+    const blocked = vid.play().then(() => started, async e => {               /* Low Power Mode: the same photos as an animated picture */
+      if (e.name !== "NotAllowedError") return wait(1500);
+      const img = new Image(); img.src = FILM + '.webp?v=1';
+      const ok = await Promise.race([img.decode().then(() => true, () => false), wait(3000)]);
+      if (ok) { still.closest('picture').querySelector('source')?.remove(); still.src = img.src; }
+      await wait(ok ? PHOTOS : 1500);
+    });
+    await Promise.race([blocked, wait(4000)]);
+    if (me !== turn) return;
+    if (!vid.paused) await Promise.race([photosDone(vid), wait(7000)]);
+    if (me !== turn) return;
+    await op.play(vid.classList.contains('on') && vid.readyState > 1 ? vid : still.complete && still.naturalWidth ? still : null);
+    if (me === turn) land();
   }
-  start();
+  addEventListener('resize', () => op?.place());
+  /* a tap or a key skips ahead */
+  for (const type of ['pointerdown', 'keydown']) document.addEventListener(type, () => { if (op) { turn++; land(); } }, true);
+  if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') show();   /* not again when someone comes back from a link */
 }
 </script>
+<main class="in"><ul class="links">
+<li><a data-goatcounter-click="links-marathon-plans" href="/marathons/"><b>Marathon plans</b><span>My training for Dallas and Austin</span></a></li>
+<li><a data-goatcounter-click="links-strava" href="https://bit.ly/sai-strava"><b>Strava</b><span>My runs</span></a></li>
+<li><a data-goatcounter-click="links-health-dashboard" href="/projects/garmin-dashboard/"><b>Health dashboard</b><span>Turns my Garmin data into training advice</span></a></li>
+<li><a data-goatcounter-click="links-my-website" href="/"><b>My website</b><span>What I'm building with AI</span></a></li>
+<li><a data-goatcounter-click="links-linkedin" href="https://linkedin.com/in/saiparameshwar"><b>LinkedIn</b><span>Let's connect</span></a></li>
+</ul></main>
 <script data-goatcounter="https://saiparameshwar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body>
-</html>
+</body></html>
